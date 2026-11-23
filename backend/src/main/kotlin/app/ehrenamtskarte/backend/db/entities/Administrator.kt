@@ -21,7 +21,7 @@ import org.jetbrains.exposed.v1.jdbc.transactions.transaction
 
 object Administrators : IntIdTable() {
     val email = varchar("email", 254)
-    val projectId = reference("projectId", Projects)
+    val projectId = optReference("projectId", Projects)
     val regionId = optReference("regionId", Regions)
     val role = varchar("role", 32)
     val passwordHash = binary("passwordHash").nullable()
@@ -37,15 +37,20 @@ object Administrators : IntIdTable() {
             Role.NO_RIGHTS,
             Role.PROJECT_STORE_MANAGER,
             Role.EXTERNAL_VERIFIED_API_USER,
+            Role.PROJECT_CREATOR,
         )
         val regionCompatibleRoles = listOf(Role.REGION_MANAGER, Role.REGION_ADMIN, Role.NO_RIGHTS)
-        check("roleRegionCombinationConstraint") {
+        check("role_region_constraint") {
             regionId.isNull().and(role.inList(noRegionCompatibleRoles.map { it.db_value })) or
                 regionId.isNotNull().and(role.inList(regionCompatibleRoles.map { it.db_value }))
         }
         check("deletedIfAndOnlyIfNoRights") {
             (deleted eq Op.TRUE and (role eq Role.NO_RIGHTS.db_value)) or
                 (deleted eq Op.FALSE and (role neq Role.NO_RIGHTS.db_value))
+        }
+        check("role_project_constraint") {
+            (projectId.isNull() and (role eq Role.PROJECT_CREATOR.db_value)) or
+                (projectId.isNotNull() and (role neq Role.PROJECT_CREATOR.db_value))
         }
         uniqueIndex(customIndexName = "email_lower_idx", functions = listOf(email.lowerCase()))
     }
@@ -58,6 +63,11 @@ class AdministratorEntity(id: EntityID<Int>) : IntEntity(id) {
     var projectId by Administrators.projectId
     var regionId by Administrators.regionId
     var role by Administrators.role
+
+    /**
+     * Null for administrators created via the admin portal (`createAdministrator`)
+     * until they set a password via the welcome mail or the password reset link.
+     */
     var passwordHash by Administrators.passwordHash
     var passwordResetKeyHash by Administrators.passwordResetKeyHash
     var passwordResetKeyExpiry by Administrators.passwordResetKeyExpiry
@@ -65,14 +75,14 @@ class AdministratorEntity(id: EntityID<Int>) : IntEntity(id) {
     var notificationOnVerification by Administrators.notificationOnVerification
     var deleted by Administrators.deleted
 
-    val project by ProjectEntity referencedOn Administrators.projectId
+    val project by ProjectEntity optionalReferencedOn Administrators.projectId
 
     fun hasRole(role: Role, vararg other: Role): Boolean =
         this.role == role.db_value || other.any { this.role == it.db_value }
 
-    fun isInProject(project: String): Boolean = this.project.project == project
+    fun isInProject(project: String): Boolean = this.project?.project == project
 
-    fun isInProject(projectId: Int): Boolean = this.projectId.value == projectId
+    fun isInProject(projectId: Int): Boolean = this.projectId?.value == projectId
 
     fun isInRegion(regionId: Int): Boolean = this.regionId?.value == regionId
 }
@@ -116,7 +126,7 @@ fun AdministratorEntity.mayCreateUser(
     newAdminRole: Role,
     newAdminRegion: RegionEntity?,
 ): Boolean {
-    if (projectId.value != newAdminProjectId || newAdminRole == Role.NO_RIGHTS) {
+    if (!isInProject(newAdminProjectId) || newAdminRole == Role.NO_RIGHTS) {
         return false
     }
     if (hasRole(Role.PROJECT_ADMIN)) {
@@ -157,7 +167,7 @@ fun AdministratorEntity.mayEditUser(
 }
 
 fun AdministratorEntity.mayDeleteUser(existingAdmin: AdministratorEntity): Boolean {
-    if (projectId != existingAdmin.projectId) {
+    if (projectId == null || projectId != existingAdmin.projectId) {
         return false
     }
     if (hasRole(Role.PROJECT_ADMIN)) {
@@ -167,7 +177,7 @@ fun AdministratorEntity.mayDeleteUser(existingAdmin: AdministratorEntity): Boole
 }
 
 fun AdministratorEntity.mayUpdateStoresInProject(projectId: Int): Boolean =
-    this.projectId.value == projectId && hasRole(Role.PROJECT_STORE_MANAGER)
+    isInProject(projectId) && hasRole(Role.PROJECT_STORE_MANAGER)
 
 fun AdministratorEntity.mayViewFreinetAgencyInformationInRegion(regionId: Int): Boolean =
     hasRole(Role.REGION_ADMIN) && isInRegion(regionId) && isInProject(EAK_BAYERN_PROJECT)
