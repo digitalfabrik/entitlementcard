@@ -41,17 +41,23 @@ object AdministratorsRepository {
             }
 
     fun insert(
-        project: String,
+        project: String?,
         email: String,
         password: String?,
         role: Role,
         regionId: Int? = null,
     ): AdministratorEntity {
-        val projectEntity = ProjectEntity.find { Projects.project eq project }.firstOrNull()
-            ?: throw ProjectNotFoundException(project)
+        // Only project creators are not bound to a project
+        if ((role == Role.PROJECT_CREATOR) != (project == null)) {
+            throw InvalidRoleException()
+        }
+
+        val projectEntity = project?.let {
+            ProjectEntity.find { Projects.project eq it }.firstOrNull() ?: throw ProjectNotFoundException(it)
+        }
 
         val region = regionId?.let {
-            RegionsRepository.findByIdInProject(project, it) ?: throw RegionNotFoundException()
+            project?.let { p -> RegionsRepository.findByIdInProject(p, it) } ?: throw RegionNotFoundException()
         }
 
         if (role in setOf(Role.REGION_ADMIN, Role.REGION_MANAGER) && region == null) {
@@ -70,7 +76,7 @@ object AdministratorsRepository {
 
         return AdministratorEntity.new {
             this.email = email
-            this.projectId = projectEntity.id
+            this.projectId = projectEntity?.id
             this.regionId = region?.id
             this.passwordHash = passwordHash
             this.role = role.db_value
