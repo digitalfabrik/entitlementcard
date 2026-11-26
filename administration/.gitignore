@@ -25,5 +25,8 @@ src-gen/
 /blob-report/
 /playwright/.cache/
 
-# Generated user manual (see docs/user-manual.md)
-/user-manual/
+# Generated user manual chapters and site (see docs/user-manual.md)
+/user-manual/docs/*/
+!/user-manual/docs/.vitepress/
+/user-manual/docs/.vitepress/cache/
+/user-manual/docs/.vitepress/dist/
