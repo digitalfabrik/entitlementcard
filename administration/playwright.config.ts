@@ -20,6 +20,8 @@ export default defineConfig({
   /* Snapshots (e.g. of generated PDFs) are stored next to the tests.
    * They are shared by all platforms, as the PDFs are rendered identically on Linux (CI) and macOS. */
   snapshotPathTemplate: '{testDir}/{testFileDir}/snapshots/{arg}{ext}',
+  /* Snapshots (e.g. of generated PDFs) are stored next to the tests, separately per platform */
+  snapshotPathTemplate: '{testDir}/{testFileDir}/snapshots/{arg}{-snapshotSuffix}{ext}',
   /* Shared settings for all the projects below. See https://playwright.dev/docs/api/class-testoptions. */
   use: {
     baseURL: 'http://localhost:3000',
