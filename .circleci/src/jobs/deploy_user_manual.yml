@@ -1,0 +1,26 @@
+# Deploys the user manual built by e2e_administration to GitHub Pages
+# (gh-pages branch, https://digitalfabrik.github.io/entitlementcard/), see docs/user-manual.md
+docker:
+  # Python is only needed for requesting the Deliverino access token
+  - image: cimg/python:3.11
+resource_class: small
+steps:
+  - prepare_workspace
+  - run:
+      name: Install python dependencies
+      command: pip install --user "PyJWT[crypto]" requests
+  - run:
+      name: Deploy user manual to GitHub Pages
+      working_directory: ~/attached_workspace/administration/user-manual/docs/.vitepress/dist
+      # The gh-pages branch only contains the latest version of the user manual
+      command: |
+        TOKEN=$(~/project/.circleci/scripts/get_access_token.py)
+        # Serve the files as they are, without processing them with Jekyll
+        touch .nojekyll
+        git init --initial-branch gh-pages
+        git config user.name "deliverino[bot]"
+        git config user.email "deliverino[bot]@users.noreply.github.com"
+        git add --all
+        git commit --message "Deploy user manual for ${CIRCLE_SHA1}"
+        git push --force "https://x-access-token:${TOKEN}@github.com/${CIRCLE_PROJECT_USERNAME}/${CIRCLE_PROJECT_REPONAME}.git" gh-pages
+  - notify
