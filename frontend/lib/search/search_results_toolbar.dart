@@ -3,12 +3,13 @@ import 'package:flutter/material.dart';
 
 class SearchResultsToolbar extends StatelessWidget implements PreferredSizeWidget {
   static const double _verticalPadding = 4;
-  static const double height = kMinInteractiveDimension + 2 * _verticalPadding;
+  static const double height = 2 * kMinInteractiveDimension + 2 * _verticalPadding;
 
+  final Widget filterButton;
   final Widget sortingButton;
   final int? totalCount;
 
-  const SearchResultsToolbar({super.key, required this.sortingButton, this.totalCount});
+  const SearchResultsToolbar({super.key, required this.filterButton, required this.sortingButton, this.totalCount});
 
   @override
   Size get preferredSize => const Size.fromHeight(height);
@@ -24,15 +25,26 @@ class SearchResultsToolbar extends StatelessWidget implements PreferredSizeWidge
         bottom: false,
         child: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 16, vertical: _verticalPadding),
-          child: Row(
+          child: Column(
             children: [
-              sortingButton,
-              const Spacer(),
-              if (totalCount != null)
-                Text(
-                  context.t.search.resultCount(n: totalCount),
-                  style: theme.textTheme.bodyMedium?.copyWith(color: theme.colorScheme.onSurfaceVariant),
+              SizedBox(
+                height: kMinInteractiveDimension,
+                child: Align(alignment: AlignmentDirectional.centerStart, child: filterButton),
+              ),
+              SizedBox(
+                height: kMinInteractiveDimension,
+                child: Row(
+                  children: [
+                    sortingButton,
+                    const Spacer(),
+                    if (totalCount != null)
+                      Text(
+                        context.t.search.resultCount(n: totalCount),
+                        style: theme.textTheme.bodyMedium?.copyWith(color: theme.colorScheme.onSurfaceVariant),
+                      ),
+                  ],
                 ),
+              ),
             ],
           ),
         ),

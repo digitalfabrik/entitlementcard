@@ -1,5 +1,7 @@
 import 'package:ehrenamtskarte/category_assets.dart';
 import 'package:ehrenamtskarte/graphql_gen/schema.graphql.dart';
+import 'package:ehrenamtskarte/search/category_filter_sheet.dart';
+import 'package:ehrenamtskarte/search/filter_chip_button.dart';
 import 'package:ehrenamtskarte/search/results_loader.dart';
 import 'package:ehrenamtskarte/search/scroll_to_top_button.dart';
 import 'package:ehrenamtskarte/search/search_results_toolbar.dart';
@@ -28,6 +30,9 @@ class _SearchPageState extends State<SearchPage> {
   Input$CoordinatesInput? _coordinates;
   SortingMode _sortingMode = SortingMode.alphabetically;
   int? _totalCount;
+
+  // The category filter sheet is a separate route, which is not rebuilt by this page, so it listens to this instead.
+  final ValueNotifier<int?> _totalCountNotifier = ValueNotifier(null);
 
   @override
   void initState() {
@@ -82,11 +87,19 @@ class _SearchPageState extends State<SearchPage> {
       slivers: [
         SliverSearchAppBar(
           onChanged: (text) => setState(() => searchFieldText = _effectiveSearchText(text)),
-          onCategoryPress: _onCategoryPress,
           textEditingController: _searchController,
-          selectedCategoryIds: _selectedCategoryIds,
           footer: SearchResultsToolbar(
             totalCount: _totalCount,
+            filterButton: FilterChipButton(
+              activeFilterCount: _selectedCategoryIds.length,
+              onPressed: () => showCategoryFilterSheet(
+                context: context,
+                selectedCategoryIds: _selectedCategoryIds,
+                totalCount: _totalCountNotifier,
+                onCategoryPress: _onCategoryPress,
+                onReset: () => setState(() => _selectedCategoryIds.clear()),
+              ),
+            ),
             sortingButton: SortingButton(
               setCoordinates: (position) => setState(() {
                 _coordinates = Input$CoordinatesInput(lat: position.latitude, lng: position.longitude);
@@ -108,6 +121,7 @@ class _SearchPageState extends State<SearchPage> {
           hasActiveFilters: _hasActiveFilters,
           onResetFilters: _resetFilters,
           onTotalCountChanged: (totalCount) {
+            _totalCountNotifier.value = totalCount;
             if (totalCount != _totalCount) setState(() => _totalCount = totalCount);
           },
         ),
@@ -157,6 +171,7 @@ class _SearchPageState extends State<SearchPage> {
   void dispose() {
     _searchController.dispose();
     _scrollController.dispose();
+    _totalCountNotifier.dispose();
     super.dispose();
   }
 }
