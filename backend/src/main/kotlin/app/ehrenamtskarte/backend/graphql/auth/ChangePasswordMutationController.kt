@@ -2,7 +2,7 @@ package app.ehrenamtskarte.backend.graphql.auth
 
 import app.ehrenamtskarte.backend.db.repositories.AdministratorsRepository
 import app.ehrenamtskarte.backend.graphql.exceptions.InvalidCredentialsException
-import app.ehrenamtskarte.backend.shared.exceptions.UnauthorizedException
+import app.ehrenamtskarte.backend.shared.crypto.PasswordCrypto
 import com.expediagroup.graphql.generator.annotations.GraphQLDescription
 import graphql.schema.DataFetchingEnvironment
 import org.jetbrains.exposed.v1.jdbc.transactions.transaction
@@ -20,18 +20,19 @@ class ChangePasswordMutationController {
         @Argument newPassword: String,
         dfe: DataFetchingEnvironment,
     ): Boolean {
-        val authContext = dfe.requireAuthContext()
+        val admin = dfe.requireAuthContext().admin
 
         transaction {
-            val administratorEntity =
-                AdministratorsRepository.findByAuthData(authContext.project, email, currentPassword)
-                    ?: throw InvalidCredentialsException()
+            val passwordHash = admin.passwordHash
 
-            if (administratorEntity.id.value != authContext.adminId) {
-                throw UnauthorizedException()
+            if (!admin.email.equals(email, ignoreCase = true) ||
+                passwordHash == null ||
+                !PasswordCrypto.verifyPassword(currentPassword, passwordHash)
+            ) {
+                throw InvalidCredentialsException()
             }
 
-            AdministratorsRepository.changePassword(administratorEntity, newPassword)
+            AdministratorsRepository.changePassword(admin, newPassword)
         }
         return true
     }
