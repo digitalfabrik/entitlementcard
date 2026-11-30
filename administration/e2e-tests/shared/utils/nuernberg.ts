@@ -75,14 +75,16 @@ export async function verifyPassPdf(
     expect(pdfText.pages).toHaveLength(pages.length)
 
     const screenshot = await parser.getScreenshot({ imageDataUrl: false })
-    for (let i = 0; i < pages.length; i++) {
-      await verifyPdfPage(
-        pdfText.pages[i].text,
-        Buffer.from(screenshot.pages[i].data),
-        pages[i].applicant,
-        pages[i].snapshot,
-      )
-    }
+    await Promise.all(
+      pages.map(({ applicant, snapshot }, i) =>
+        verifyPdfPage(
+          pdfText.pages[i].text,
+          Buffer.from(screenshot.pages[i].data),
+          applicant,
+          snapshot,
+        ),
+      ),
+    )
   } finally {
     await parser.destroy()
   }
