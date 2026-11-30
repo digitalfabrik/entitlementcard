@@ -53,7 +53,11 @@ class _SearchPageState extends State<SearchPage> {
         children: [
           FocusTraversalOrder(
             order: const NumericFocusOrder(1),
-            child: Semantics(container: true, sortKey: OrdinalSortKey(1), child: _buildResults()),
+            child: Semantics(
+              container: true,
+              sortKey: OrdinalSortKey(1),
+              child: ColoredBox(color: Theme.of(context).colorScheme.surfaceDim, child: _buildResults()),
+            ),
           ),
           PositionedDirectional(
             end: kFloatingActionButtonMargin,

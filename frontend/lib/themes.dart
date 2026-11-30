@@ -51,6 +51,7 @@ ThemeData get lightTheme {
       secondary: primaryColor,
       surface: backgroundColor,
       surfaceContainerHighest: const Color(0xffefefef),
+      surfaceDim: const Color(0xfff5f5f5),
       outlineVariant: const Color(0xffeeeeee),
       surfaceTint: Colors.white54,
       error: const Color(0xffcc0000),
@@ -128,6 +129,7 @@ ThemeData get darkTheme {
       secondary: primaryColor,
       surface: backgroundColor,
       surfaceContainerHighest: const Color(0xff262626),
+      surfaceDim: const Color(0xff080808),
       // Used for subtle borders and dividers. If unset, Flutter falls back to onSurface (white).
       outlineVariant: const Color(0xFF505050),
       surfaceTint: Colors.white,
