@@ -14,6 +14,8 @@ class V0038_AddProjectConfig : Migration() {
     override val migrate: Statement = {
         exec(
             """
+            alter table "projects" rename column "project" to "label";
+            alter table "projects" add constraint "projects_label_unique" unique ("label");
             """.trimIndent(),
         )
     }

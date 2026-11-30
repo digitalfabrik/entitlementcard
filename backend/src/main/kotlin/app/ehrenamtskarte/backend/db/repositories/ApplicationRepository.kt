@@ -68,7 +68,7 @@ object ApplicationRepository {
             .single()
             .let { ProjectEntity.wrapRow(it) }
 
-        val projectDirectory = File(applicationData, project.project)
+        val projectDirectory = File(applicationData, project.label)
         val applicationDirectory = File(projectDirectory, newApplication.id.toString())
 
         return try {
