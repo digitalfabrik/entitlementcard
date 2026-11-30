@@ -177,7 +177,7 @@
   },
   "search": {
     "filter": "Filter",
-    "filterByCategories": "Nach Kategorien filtern",
+    "categories": "Kategorien",
     "resetCategories": "Alle zurücksetzen",
     "scrollToTop": "Nach oben",
     "noResultsTitle": "Keine passenden Ergebnisse",
@@ -187,6 +187,7 @@
     "searchHint": "Suchen",
     "clearSearch": "Suche löschen",
     "title": "Angebote",
+    "sortByTitle": "Sortieren nach",
     "sortBy": "Sortierung",
     "sortNearby": "In meiner Nähe",
     "sortAlphabetically": "Alphabetisch",

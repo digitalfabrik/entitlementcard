@@ -2,6 +2,8 @@ import 'package:collection/collection.dart';
 import 'package:ehrenamtskarte/build_config/build_config.dart' show buildConfig;
 import 'package:ehrenamtskarte/category_assets.dart' show categoryAssets, CategoryAsset;
 import 'package:ehrenamtskarte/l10n/translations.g.dart';
+import 'package:ehrenamtskarte/search/search_page.dart' show SortingMode;
+import 'package:ehrenamtskarte/search/sorting_button.dart' show SortingModeLabel;
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
@@ -17,13 +19,16 @@ List<CategoryAsset> _filterableCategories(BuildContext context) {
   ];
 }
 
-/// Opens a bottom sheet to select the categories to filter by.
-/// Changes are applied immediately via [onCategoryPress] and [onReset].
+/// Opens a bottom sheet to select the categories to filter by and the sorting.
+/// Changes are applied immediately via [onCategoryPress], [onSortingModeSelected] and [onReset].
 Future<void> showCategoryFilterSheet({
   required BuildContext context,
   required Set<int> selectedCategoryIds,
   required ValueListenable<int?> totalCount,
+  required ValueListenable<SortingMode> sortingMode,
+  required ValueListenable<bool> isRequestingLocation,
   required void Function(CategoryAsset, bool) onCategoryPress,
+  required ValueChanged<SortingMode> onSortingModeSelected,
   required VoidCallback onReset,
 }) {
   return showModalBottomSheet<void>(
@@ -34,7 +39,10 @@ Future<void> showCategoryFilterSheet({
     builder: (context) => CategoryFilterSheet(
       initialSelectedCategoryIds: selectedCategoryIds,
       totalCount: totalCount,
+      sortingMode: sortingMode,
+      isRequestingLocation: isRequestingLocation,
       onCategoryPress: onCategoryPress,
+      onSortingModeSelected: onSortingModeSelected,
       onReset: onReset,
     ),
   );
@@ -45,14 +53,24 @@ class CategoryFilterSheet extends StatefulWidget {
 
   /// The number of results for the current filters. Null, if it is not known yet.
   final ValueListenable<int?> totalCount;
+
+  /// The current sorting. It is only changed by the opener, e.g. after the location was determined.
+  final ValueListenable<SortingMode> sortingMode;
+
+  /// Whether the location is currently requested to sort by distance.
+  final ValueListenable<bool> isRequestingLocation;
   final void Function(CategoryAsset, bool) onCategoryPress;
+  final ValueChanged<SortingMode> onSortingModeSelected;
   final VoidCallback onReset;
 
   const CategoryFilterSheet({
     super.key,
     required this.initialSelectedCategoryIds,
     required this.totalCount,
+    required this.sortingMode,
+    required this.isRequestingLocation,
     required this.onCategoryPress,
+    required this.onSortingModeSelected,
     required this.onReset,
   });
 
@@ -92,16 +110,17 @@ class _CategoryFilterSheetState extends State<CategoryFilterSheet> {
           Row(
             children: [
               Expanded(
-                child: Semantics(
-                  header: true,
-                  child: Text(t.search.filterByCategories, style: theme.textTheme.titleMedium),
-                ),
+                child: Semantics(header: true, child: Text(t.search.categories, style: theme.textTheme.titleMedium)),
               ),
               const SizedBox(width: 12),
-              TextButton(onPressed: _reset, child: Text(t.search.resetCategories)),
+              TextButton(
+                onPressed: _reset,
+                style: TextButton.styleFrom(tapTargetSize: MaterialTapTargetSize.shrinkWrap),
+                child: Text(t.search.resetCategories),
+              ),
             ],
           ),
-          const SizedBox(height: 16),
+          const SizedBox(height: 4),
           Wrap(
             spacing: 8,
             children: categories.map((category) {
@@ -127,6 +146,36 @@ class _CategoryFilterSheetState extends State<CategoryFilterSheet> {
             }).toList(),
           ),
           const SizedBox(height: 24),
+          Semantics(header: true, child: Text(t.search.sortByTitle, style: theme.textTheme.titleMedium)),
+          const SizedBox(height: 8),
+          ListenableBuilder(
+            listenable: Listenable.merge([widget.sortingMode, widget.isRequestingLocation]),
+            builder: (context, _) => RadioGroup<SortingMode>(
+              groupValue: widget.sortingMode.value,
+              onChanged: (sortingMode) {
+                if (sortingMode != null && !widget.isRequestingLocation.value) {
+                  widget.onSortingModeSelected(sortingMode);
+                }
+              },
+              child: Column(
+                children: SortingMode.values
+                    .map(
+                      (sortingMode) => RadioListTile<SortingMode>(
+                        value: sortingMode,
+                        title: Text(sortingMode.label(context), style: theme.textTheme.bodyLarge),
+                        contentPadding: EdgeInsets.zero,
+                        visualDensity: VisualDensity.compact,
+                        // Shown while the location is requested to sort by distance.
+                        secondary: sortingMode == SortingMode.byDistance && widget.isRequestingLocation.value
+                            ? const SizedBox.square(dimension: 20, child: CircularProgressIndicator(strokeWidth: 2))
+                            : null,
+                      ),
+                    )
+                    .toList(),
+              ),
+            ),
+          ),
+          const SizedBox(height: 8),
           FilledButton(
             onPressed: () => Navigator.of(context).pop(),
             child: ValueListenableBuilder(
