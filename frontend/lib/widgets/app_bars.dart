@@ -138,8 +138,6 @@ const _searchBarHeight = 44.0;
 class SliverSearchAppBar extends StatefulWidget {
   final ValueChanged<String> onChanged;
   final TextEditingController textEditingController;
-
-  /// Shown below the search bar, if the app bar is expanded.
   final PreferredSizeWidget footer;
 
   final Debouncer debouncer = Debouncer(delay: const Duration(milliseconds: 50));

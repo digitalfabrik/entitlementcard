@@ -2,8 +2,9 @@ import 'package:ehrenamtskarte/l10n/translations.g.dart';
 import 'package:flutter/material.dart';
 
 class SearchResultsToolbar extends StatelessWidget implements PreferredSizeWidget {
-  static const double _verticalPadding = 4;
-  static const double height = 2 * kMinInteractiveDimension + 2 * _verticalPadding;
+  static const double _rowHeight = 40;
+  static const double _topPadding = 8;
+  static const double height = _topPadding + 2 * _rowHeight;
 
   final Widget filterButton;
   final Widget sortingButton;
@@ -24,15 +25,15 @@ class SearchResultsToolbar extends StatelessWidget implements PreferredSizeWidge
         top: false,
         bottom: false,
         child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: _verticalPadding),
+          padding: const EdgeInsets.fromLTRB(16, _topPadding, 16, 0),
           child: Column(
             children: [
               SizedBox(
-                height: kMinInteractiveDimension,
+                height: _rowHeight,
                 child: Align(alignment: AlignmentDirectional.centerStart, child: filterButton),
               ),
               SizedBox(
-                height: kMinInteractiveDimension,
+                height: _rowHeight,
                 child: Row(
                   children: [
                     sortingButton,
