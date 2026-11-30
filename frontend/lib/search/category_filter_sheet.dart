@@ -61,8 +61,20 @@ class CategoryFilterSheet extends StatefulWidget {
 }
 
 class _CategoryFilterSheetState extends State<CategoryFilterSheet> {
-  // The sheet is a separate route and is not rebuilt by its opener, so it keeps track of the selection itself.
   late final Set<int> _selectedCategoryIds = {...widget.initialSelectedCategoryIds};
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    // The sheet is opened in the navigator of the search tab. Close it, if the user switches to another tab,
+    // so it is not still open when coming back. The tabs are shown in an IndexedStack, which reports hidden tabs here.
+    if (!Visibility.of(context)) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        final route = ModalRoute.of(context);
+        if (mounted && route != null && route.isActive) Navigator.of(context).removeRoute(route);
+      });
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
