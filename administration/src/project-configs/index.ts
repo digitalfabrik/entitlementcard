@@ -26,33 +26,88 @@ import { config as nuernbergConfig } from './nuernberg/config'
 import { config as showcaseConfig } from './showcase/config'
 
 export type ProjectConfig = {
+  /**
+   * Load from `projectConfig.uiName`
+   */
   name: string
+  /**
+   * TODO Do we want custom color palette per project?
+   */
   colorPalette: PaletteOptions
+  /**
+   * Now: `label`
+   */
   projectId: string
+  /**
+   * Load from `project.sharedPublisherText`
+   */
   publisherText: string
   applicationFeature?: {
     applicationJsonToPersonalData: (
       json: JsonField<'Array'>,
     ) => { forenames?: string; surname?: string } | null
     applicationJsonToCardQuery: (json: JsonField<'Array'>) => string | null
+    /**
+     * Load from `project config.adminApiRemoteAccess`
+     */
     applicationUsableWithApiToken: boolean
+    /**
+     * Load from `project config.adminApplicationCsvExport`
+     */
     csvExport: boolean
   }
+  /**
+   * Load from `project config.adminStaticQrCode`
+   */
   staticQrCodesEnabled: boolean
+  /**
+   * Load from `project.adminCardConfig`
+   */
   card: CardConfig
+  /**
+   * Load from `project.sharedDataPrivacyHeadline`
+   */
   dataPrivacyHeadline: string
+  /**
+   * Load from `project.sharedDataPrivacyContent`
+   */
   dataPrivacyContent: () => ReactElement
+  /**
+   * Redundant with `project.sharedDataPrivacyContent`
+   */
   dataPrivacyAdditionalBaseContent?: () => ReactElement
+  /**
+   * Keep as is, add a default for unified projects
+   */
   pdf: PdfConfig
+  /**
+   * Load from `project.adminTimeZoneDefault`
+   */
   timezone: string
+  /**
+   * Load from `project.adminActivityLogConfig`
+   */
   activityLogConfig?: ActivityLogConfig
   activation?: {
+    // TODO Make sure, we have all props from build-config
     activationText: (
+      /**
+       * Always called with {ProjectConfig.name}
+       */
       applicationName: string,
+      /**
+       * Always called with {ProjectConfig.downloadLink}
+       */
       downloadLink: string,
+      /**
+       * Always called with {src/cards/getCustomDeepLinkFromActivationCode.ts#getCustomSchemeDeepLinkFromCode}
+       */
       deepLink: string,
       t: TFunction,
     ) => ReactElement
+    /**
+     * Load from `project.appDownloadLink`
+     */
     downloadLink: string
   }
   csvExport:
@@ -64,14 +119,41 @@ export type ProjectConfig = {
     | {
         enabled: false
       }
+  /**
+   * Load from `project.adminCardStatistics`
+   */
   cardStatistics: CardStatistics
+  /**
+   * Load from `project.adminFreinetCsvImportEnabled`
+   */
   freinetCSVImportEnabled: boolean
+  /**
+   * Load from `project.adminFreinetDataTransferEnabled`
+   */
   freinetDataTransferEnabled: boolean
+  /**
+   * Load from `project.adminCardCreation`
+   */
   cardCreation: boolean
+  /**
+   * Load from `project.adminCardSelfService`
+   */
   selfServiceEnabled: boolean
+  /**
+   * Load from `project.adminStoreManagement`
+   */
   storesManagement: StoresManagementConfig
+  /**
+   * Load from `project.adminUserImportApi`
+   */
   userImportApiEnabled: boolean
+  /**
+   * TODO What is this exactly
+   */
   showBirthdayExtensionHint: boolean
+  /**
+   * Load from `project.sharedAppLocales`
+   */
   locales: string[]
 }
 
@@ -144,13 +226,31 @@ export type InfoParams = {
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 export type CardConfig<T extends readonly Extension<any>[] = readonly Extension<any>[]> = {
+  /**
+   * Load from `project.adminCardCvsImportConfig.defaultNameColumnName`
+   */
   nameColumnName: string
+  /**
+   * Load from `project.adminCardCvsImportConfig.defaultExpiryColumnName`
+   */
   expiryColumnName: string
+  /**
+   * Load from `project.adminCardCvsImportConfig.adminCardExtensionsConfig`
+   */
   extensionColumnNames: (string | null)[]
+  /**
+   * Load from `project.adminCardConfig.defaultValidity`
+   */
   defaultValidity: Temporal.Duration
+  /**
+   * Load from `project.adminCvsDefaults.adminCardExtensionsConfig`
+   */
   extensions: T
 }
 
+/**
+ * Move this into admin theme
+ */
 export type StatisticsTheme = {
   colorCardCreated: string
   colorActivatedCard: string
@@ -161,6 +261,9 @@ export type StatisticsTheme = {
 export type CardStatistics =
   | {
       enabled: true
+      /**
+       * We ditch this and incorporate it in the admin theme
+       */
       theme: StatisticsTheme
     }
   | {

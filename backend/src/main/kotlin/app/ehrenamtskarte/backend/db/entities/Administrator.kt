@@ -80,7 +80,7 @@ class AdministratorEntity(id: EntityID<Int>) : IntEntity(id) {
     fun hasRole(role: Role, vararg other: Role): Boolean =
         this.role == role.db_value || other.any { this.role == it.db_value }
 
-    fun isInProject(project: String): Boolean = this.project?.name == project
+    fun isInProject(project: String): Boolean = this.project?.label == project
 
     fun isInProject(projectId: Int): Boolean = this.projectId?.value == projectId
 
