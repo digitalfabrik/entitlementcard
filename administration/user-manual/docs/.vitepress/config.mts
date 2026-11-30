@@ -76,6 +76,8 @@ export default defineConfig({
   lang: 'de-DE',
   base: '/entitlementcard/',
   themeConfig: {
+    // The full title is too long for the navigation bar and would cover the search
+    siteTitle: 'Benutzerhandbuch',
     sidebar: projects.map(projectSidebar),
     search: { provider: 'local' },
     socialLinks: [{ icon: 'github', link: 'https://github.com/digitalfabrik/entitlementcard' }],
