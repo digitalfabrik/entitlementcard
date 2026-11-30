@@ -122,6 +122,7 @@ class AcceptingStoresMutationService {
                 ?: throw RegionNotUniqueException()
             val existingStore =
                 AcceptingStoreEntity.findById(storeId)
+                    ?.takeIf { it.projectId.value == authContext.projectId }
                     ?: throw StoreNotFoundException()
             AcceptingStoresRepository.editStore(existingStore, mapCsvToStore(store))
         }
