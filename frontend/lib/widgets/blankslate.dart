@@ -2,14 +2,14 @@ import 'package:flutter/material.dart';
 
 /// Shown by the search results loader in place of the results, e.g. when there are no results or loading failed.
 /// Consists of an icon, a title, a description and an optional action button.
-class ResultsLoaderStatusView extends StatelessWidget {
+class Blankslate extends StatelessWidget {
   final IconData icon;
   final String title;
   final String description;
   final String? actionLabel;
   final VoidCallback? onAction;
 
-  const ResultsLoaderStatusView({
+  const Blankslate({
     super.key,
     required this.icon,
     required this.title,

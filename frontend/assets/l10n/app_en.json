@@ -70,8 +70,8 @@
   },
   "common": {
     "cancel": "Cancel",
-    "checkConnection": "Please check internet connection.",
-    "connectionFailed": "No connection possible",
+    "checkConnection": "Please check your internet connection and try again.",
+    "connectionFailed": "No internet connection",
     "done": "Done",
     "moreActions": "More actions",
     "next": "Next",

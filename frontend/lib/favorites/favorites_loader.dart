@@ -1,7 +1,7 @@
 import 'dart:math';
 
 import 'package:ehrenamtskarte/graphql_gen/graphql_queries/stores/accepting_stores_by_physical_store_ids.graphql.dart';
-import 'package:ehrenamtskarte/search/results_loader_status_view.dart';
+import 'package:ehrenamtskarte/widgets/blankslate.dart';
 import 'package:flutter/material.dart';
 import 'package:graphql_flutter/graphql_flutter.dart';
 import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
@@ -167,7 +167,7 @@ class FavoritesLoaderState extends State<FavoritesLoader> {
 
   Widget _buildErrorWithRetry(BuildContext context) {
     final t = context.t;
-    return ResultsLoaderStatusView(
+    return Blankslate(
       icon: Icons.wifi_off,
       title: t.favorites.loadingFailed,
       description: t.common.checkConnection,
@@ -178,7 +178,7 @@ class FavoritesLoaderState extends State<FavoritesLoader> {
 
   Widget _buildNoItemsFoundIndicator(BuildContext context) {
     final t = context.t;
-    return ResultsLoaderStatusView(
+    return Blankslate(
       icon: Icons.favorite_border,
       title: t.favorites.noFavoritesTitle,
       description: t.favorites.noFavoritesFound,
