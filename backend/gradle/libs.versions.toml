@@ -16,7 +16,7 @@ spring-dependencymanagement = { id = "io.spring.dependency-management", version 
 [versions]
 
 graphql = "10.2.2"
-jetbrains-exposed = "1.6.0"
+jetbrains-exposed = "1.6.1"
 junixsocket = "2.11.1"
 kotlin = "2.4.21"
 kotlinx-coroutines = "1.11.0"
