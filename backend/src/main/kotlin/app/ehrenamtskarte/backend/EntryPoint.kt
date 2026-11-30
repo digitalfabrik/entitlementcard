@@ -170,7 +170,7 @@ class Import : CliktCommand("import") {
     }
 }
 
-class CreateAdmin : CliktCommand("create-admin") {
+class CreateAdmin : CliktCommand("users-create-admin") {
     private val config by requireObject<BackendConfiguration>()
 
     private val project by argument()
