@@ -1,0 +1,1 @@
+import{_ as n,o as t,c as r,a2 as a}from"./chunks/framework.DAL25h-m.js";const b=JSON.parse('{"title":"Benutzerhandbuch","description":"","frontmatter":{},"headers":[],"relativePath":"index.md","filePath":"index.md"}'),i={name:"index.md"};function s(d,e,l,u,o,c){return t(),r("div",null,[...e[0]||(e[0]=[a("",5)])])}const g=n(i,[["render",s]]);export{b as __pageData,g as default};
