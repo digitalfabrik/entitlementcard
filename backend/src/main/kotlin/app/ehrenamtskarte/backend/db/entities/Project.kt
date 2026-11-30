@@ -6,11 +6,12 @@ import org.jetbrains.exposed.v1.dao.IntEntity
 import org.jetbrains.exposed.v1.dao.IntEntityClass
 
 object Projects : IntIdTable() {
-    val project = varchar("project", 50).uniqueIndex()
+    // TODO Should we lift (or raise) the length limit here?
+    val label = varchar("label", 50).uniqueIndex()
 }
 
 class ProjectEntity(id: EntityID<Int>) : IntEntity(id) {
     companion object : IntEntityClass<ProjectEntity>(Projects)
 
-    var project by Projects.project
+    var label by Projects.label
 }

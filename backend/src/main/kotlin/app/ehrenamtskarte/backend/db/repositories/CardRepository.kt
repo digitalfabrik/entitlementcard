@@ -40,7 +40,7 @@ object CardRepository {
     fun findByHash(project: String, cardInfoHash: ByteArray): CardEntity? {
         val query = (Projects innerJoin Regions innerJoin Cards)
             .select(Cards.columns)
-            .where(Projects.project eq project and (Cards.cardInfoHash eq cardInfoHash))
+            .where(Projects.label eq project and (Cards.cardInfoHash eq cardInfoHash))
             .singleOrNull()
         return if (query == null) null else CardEntity.wrapRow(query)
     }

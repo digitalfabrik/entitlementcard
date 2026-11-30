@@ -7,6 +7,7 @@ class V0038_AddProjectConfig : Migration() {
     override val migrate: Statement = {
         exec(
             """
+            alter table "projects" rename column "project" to "label";
             """.trimIndent(),
         )
     }

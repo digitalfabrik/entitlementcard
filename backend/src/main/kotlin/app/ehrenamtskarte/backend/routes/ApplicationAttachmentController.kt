@@ -42,7 +42,7 @@ class ApplicationAttachmentController(
 
         val (admin, application) = transaction {
             val projectEntity = ProjectEntity
-                .find { Projects.project eq project }
+                .find { Projects.label eq project }
                 .singleOrNull() ?: throw ProjectNotFoundException(project)
             val admin = AdministratorEntity
                 .findById(jwtPayload.adminId) ?: throw UnauthorizedException()
@@ -51,7 +51,7 @@ class ApplicationAttachmentController(
             val applicationEntity = ApplicationEntity.findById(applicationId)
                 ?: throw NotFoundException()
 
-            RegionsRepository.findByIdInProject(projectEntity.project, applicationEntity.regionId.value)
+            RegionsRepository.findByIdInProject(projectEntity.label, applicationEntity.regionId.value)
                 ?: throw NotFoundException()
 
             Pair(admin, applicationEntity)

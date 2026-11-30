@@ -40,7 +40,7 @@ object AdministratorsRepository {
             .select(Administrators.columns)
             .where(
                 (LowerCase(Administrators.email) eq email.lowercase()) and
-                    ((Projects.project eq project) or Administrators.projectId.isNull()) and
+                    ((Projects.label eq project) or Administrators.projectId.isNull()) and
                     (Administrators.deleted eq false),
             )
             .firstOrNull()
@@ -65,7 +65,7 @@ object AdministratorsRepository {
         }
 
         val projectEntity = project?.let {
-            ProjectEntity.find { Projects.project eq it }.firstOrNull() ?: throw ProjectNotFoundException(it)
+            ProjectEntity.find { Projects.label eq it }.firstOrNull() ?: throw ProjectNotFoundException(it)
         }
 
         val region = regionId?.let {
@@ -129,7 +129,7 @@ object AdministratorsRepository {
         (Administrators innerJoin Projects)
             .select(Administrators.columns)
             .where {
-                (Projects.project eq project) and (Administrators.notificationOnApplication eq true) and
+                (Projects.label eq project) and (Administrators.notificationOnApplication eq true) and
                     (Administrators.regionId eq regionId) and
                     (Administrators.deleted eq false)
             }
@@ -140,7 +140,7 @@ object AdministratorsRepository {
         (Administrators innerJoin Projects)
             .select(Administrators.columns)
             .where {
-                (Projects.project eq project) and (Administrators.notificationOnVerification eq true) and
+                (Projects.label eq project) and (Administrators.notificationOnVerification eq true) and
                     (Administrators.regionId eq regionId) and
                     (Administrators.deleted eq false)
             }
