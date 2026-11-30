@@ -10,9 +10,9 @@ fun insertOrUpdateProjects(config: BackendConfiguration) {
 
         // Create missing projects in database
         config.projects.forEach { projectConfig ->
-            if (dbProjects.none { it.project == projectConfig.id }) {
+            if (dbProjects.none { it.label == projectConfig.id }) {
                 ProjectEntity.new {
-                    project = projectConfig.id
+                    label = projectConfig.id
                 }
             }
         }

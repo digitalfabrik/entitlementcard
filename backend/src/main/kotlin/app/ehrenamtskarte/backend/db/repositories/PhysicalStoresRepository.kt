@@ -14,7 +14,7 @@ object PhysicalStoresRepository {
     fun findByIdsInProject(project: String, ids: List<Int>): List<PhysicalStoreEntity?> {
         val query = (Projects innerJoin AcceptingStores innerJoin PhysicalStores)
             .select(PhysicalStores.columns)
-            .where { Projects.project eq project and (PhysicalStores.id inList ids) }
+            .where { Projects.label eq project and (PhysicalStores.id inList ids) }
         return PhysicalStoreEntity.wrapRows(query).sortByKeys({ it.id.value }, ids)
     }
 

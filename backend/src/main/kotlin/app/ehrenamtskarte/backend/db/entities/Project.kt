@@ -6,11 +6,21 @@ import org.jetbrains.exposed.v1.dao.IntEntity
 import org.jetbrains.exposed.v1.dao.IntEntityClass
 
 object Projects : IntIdTable() {
-    val project = varchar("project", 50).uniqueIndex()
+    /**
+     * Generic short identifier, like `bayern.ehrenamtskarte.app` (renamed to label to not clash with `id`)
+     *
+     * Originally from:
+     *   - from `backend:Project.project`
+     *   - from `backend:ProjectConfig.id`
+     *   - from `administration:ProjectConfig`
+     *
+     * TODO Should we lift or raise the length limit here?
+     */
+    val label = varchar("label", 50).uniqueIndex()
 }
 
 class ProjectEntity(id: EntityID<Int>) : IntEntity(id) {
     companion object : IntEntityClass<ProjectEntity>(Projects)
 
-    var project by Projects.project
+    var label by Projects.label
 }
