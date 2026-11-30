@@ -19,7 +19,7 @@ class SearchResultsToolbar extends StatelessWidget implements PreferredSizeWidge
     final theme = Theme.of(context);
     final totalCount = this.totalCount;
     return ColoredBox(
-      color: theme.colorScheme.surface,
+      color: theme.colorScheme.surfaceDim,
       child: SafeArea(
         top: false,
         bottom: false,
