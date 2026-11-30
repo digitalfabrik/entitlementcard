@@ -87,6 +87,25 @@ internal class EditAcceptingStoreTest : IntegrationTest() {
     }
 
     @Test
+    fun `should return an error response if the store belongs to another project`() {
+        val store = TestData.createAcceptingStore(name = "Store in Bayern", projectId = 1, regionId = 1)
+        val response = postGraphQL(
+            editStoreMutation(
+                store = CSVAcceptanceStoreBuilder.build(name = "Store with new name"),
+                storeId = store.id.value,
+            ),
+            projectStoreManager.getJwtToken(),
+        )
+
+        assertEquals(HttpStatus.OK, response.statusCode)
+        assertEquals("Error STORE_NOT_FOUND occurred.", response.toErrorObject().message)
+
+        transaction {
+            assertEquals("Store in Bayern", AcceptingStoreEntity.findById(store.id)?.name)
+        }
+    }
+
+    @Test
     fun `should return no error if optional fields are removed`() {
         val store = TestData.createAcceptingStore()
         val response = postGraphQL(
