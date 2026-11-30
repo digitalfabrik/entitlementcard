@@ -57,8 +57,8 @@
   },
   "common": {
     "cancel": "Abbrechen",
-    "checkConnection": "Bitte Internetverbindung prüfen.",
-    "connectionFailed": "Keine Verbindung möglich",
+    "checkConnection": "Bitte überprüfen Sie Ihre Internetverbindung und versuchen Sie es erneut.",
+    "connectionFailed": "Keine Internetverbindung",
     "done": "Fertig",
     "moreActions": "Weitere Aktionen",
     "next": "Weiter",
@@ -212,10 +212,11 @@
   },
   "favorites": {
     "title": "Favoriten",
+    "noFavoritesTitle": "Noch keine Favoriten",
     "noFavoritesFound": "Sie haben noch keine Akzeptanzstellen zu Ihren Favoriten hinzugefügt.",
     "favoriteHasBeenAdded": "Die Akzeptanzstelle wurde zu den Favoriten hinzugefügt.",
     "favoriteHasBeenRemoved": "Die Akzeptanzstelle wurde aus den Favoriten entfernt.",
-    "loadingFailed": "Fehler beim Laden der Favoriten.",
+    "loadingFailed": "Fehler beim Laden der Favoriten",
     "updateFailed": "Fehler bei der Aktualisierung der Favoriten."
   }
 }
