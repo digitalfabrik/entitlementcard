@@ -19,13 +19,9 @@ const getDeepLinkFromQrCode = (
   const buildConfigProjectId = buildConfig.common.projectId
   // Custom link schemes do not work in browsers or PDFs, so use the staging link scheme also for development
   const host = isProduction ? buildConfigProjectId.production : buildConfigProjectId.staging
-  const deepLink = `${HTTPS_SCHEME}://${host}/${ACTIVATION_PATH}/${ACTIVATION_FRAGMENT}#${encodeURIComponent(
-    uint8ArrayToBase64(qrCodeContent),
-  )}`
-  if (!isProduction) {
-    console.log(deepLink)
-  }
-  return deepLink
+  const fragment = encodeURIComponent(uint8ArrayToBase64(qrCodeContent))
+
+  return `${HTTPS_SCHEME}://${host}/${ACTIVATION_PATH}/${ACTIVATION_FRAGMENT}#${fragment}`
 }
 
 export default getDeepLinkFromQrCode

@@ -90,7 +90,7 @@ export const bayernCommon: CommonBuildConfigType = {
   disclaimerText,
   maxCardAmount: 1,
   activationPath: ACTIVATION_PATH,
-  deepLinking: {
+  appDeepLinkConfig: {
     projectName: 'bayern',
     customScheme: 'ehrenamtbayern',
     android: {

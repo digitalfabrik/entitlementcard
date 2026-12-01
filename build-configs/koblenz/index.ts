@@ -4,7 +4,7 @@ import {
   KOBLENZ_STAGING_ID,
   QUERY_PARAM_BIRTHDAY,
   QUERY_PARAM_KOBLENZ_REFERENCE_NUMBER,
-  QUERY_PARAM_NAME,
+  QUERY_PARAM_NAME
 } from '../constants/index.js'
 import BuildConfigType, { CommonBuildConfigType } from '../types.js'
 import disclaimerText from './disclaimerText.js'
@@ -97,7 +97,7 @@ export const koblenzCommon: CommonBuildConfigType = {
   disclaimerText,
   maxCardAmount: 5,
   activationPath: ACTIVATION_PATH,
-  deepLinking: {
+  appDeepLinkConfig: {
     projectName: 'koblenz',
     customScheme: 'koblenzpass',
     android: {

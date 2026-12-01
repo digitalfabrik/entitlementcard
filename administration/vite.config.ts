@@ -30,9 +30,9 @@ export default defineConfig(
         react(),
         generateFile(
           buildFilesFromConfigs([
-            buildConfigBayern.common.deepLinking,
-            buildConfigNuernberg.common.deepLinking,
-            buildConfigKoblenz.common.deepLinking,
+            buildConfigBayern.common.appDeepLinkConfig,
+            buildConfigNuernberg.common.appDeepLinkConfig,
+            buildConfigKoblenz.common.appDeepLinkConfig,
           ]),
         ),
       ],

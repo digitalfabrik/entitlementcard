@@ -1,8 +1,4 @@
-import {
-  ACTIVATION_PATH,
-  NUERNBERG_PRODUCTION_ID,
-  NUERNBERG_STAGING_ID,
-} from '../constants/index.js'
+import { ACTIVATION_PATH, NUERNBERG_PRODUCTION_ID, NUERNBERG_STAGING_ID } from '../constants/index.js'
 import BuildConfigType, { CommonBuildConfigType } from '../types.js'
 import disclaimerText from './disclaimerText.js'
 import publisherText from './publisherText.js'
@@ -94,7 +90,7 @@ export const nuernbergCommon: CommonBuildConfigType = {
   disclaimerText,
   maxCardAmount: 5,
   activationPath: ACTIVATION_PATH,
-  deepLinking: {
+  appDeepLinkConfig: {
     projectName: 'nuernberg',
     customScheme: 'nuernbergpass',
     android: {

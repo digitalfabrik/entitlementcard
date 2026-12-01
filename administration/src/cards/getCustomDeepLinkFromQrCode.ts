@@ -9,11 +9,12 @@ import type { PdfQrCode } from './pdf/elements'
 
 const getCustomDeepLinkFromQrCode = (projectConfig: ProjectConfig, qrCode: PdfQrCode): string => {
   const qrCodeContent = toBinary(QrCodeSchema, create(QrCodeSchema, { qrCode }))
-  const { deepLinking, projectId } = getBuildConfig(projectConfig.projectId).common
-  const { production: host } = projectId
-  const { customScheme } = deepLinking
-  return `${customScheme}://${host}/${ACTIVATION_PATH}/${ACTIVATION_FRAGMENT}#${encodeURIComponent(
-    uint8ArrayToBase64(qrCodeContent),
-  )}`
+  const buildConfig = getBuildConfig(projectConfig.projectId)
+  const host = buildConfig.common.projectId.production
+  const scheme = buildConfig.common.appDeepLinkConfig.customScheme
+  const fragment = encodeURIComponent(uint8ArrayToBase64(qrCodeContent))
+
+  return `${scheme}://${host}/${ACTIVATION_PATH}/${ACTIVATION_FRAGMENT}#${fragment}`
 }
+
 export default getCustomDeepLinkFromQrCode

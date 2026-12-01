@@ -36,6 +36,8 @@ export type MapAttribution = {
 
 export type CommonBuildConfigType = {
   appName: string
+  /** Deeplink settings for the app */
+  appDeepLinkConfig: DeepLinkingConfig
   appIcon: string
   projectId: {
     showcase: string
@@ -113,7 +115,6 @@ export type CommonBuildConfigType = {
   disclaimerText: string
   maxCardAmount: number
   activationPath: string
-  deepLinking: DeepLinkingConfig
 }
 
 export type AndroidBuildConfigType = CommonBuildConfigType & {
