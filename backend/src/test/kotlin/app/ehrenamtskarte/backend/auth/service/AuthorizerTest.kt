@@ -426,16 +426,16 @@ internal class AuthorizerTest : IntegrationTest() {
     @Test
     fun testMayUpdateFreinetAgencyInformationInRegion() {
         transaction {
-            assertTrue(bayernRegionAdmin.mayViewFreinetAgencyInformationInRegion(bayernRegionId))
-            assertFalse(bayernProjectAdmin.mayViewFreinetAgencyInformationInRegion(16))
-            assertFalse(bayernRegionAdmin.mayViewFreinetAgencyInformationInRegion(5))
-            assertFalse(bayernRegionManager.mayViewFreinetAgencyInformationInRegion(bayernRegionId))
-            assertFalse(bayernRegionManager.mayViewFreinetAgencyInformationInRegion(5))
-            assertFalse(koblenzProjectAdmin.mayViewFreinetAgencyInformationInRegion(2))
-            assertFalse(koblenzRegionAdmin.mayViewFreinetAgencyInformationInRegion(koblenzRegionId))
-            assertFalse(koblenzRegionManager.mayViewFreinetAgencyInformationInRegion(2))
-            assertFalse(koblenzRegionManager.mayViewFreinetAgencyInformationInRegion(koblenzRegionId))
-            assertFalse(nuernbergStoreManager.mayViewFreinetAgencyInformationInRegion(5))
+            assertTrue(bayernRegionAdmin.mayUpdateFreinetAgencyInformationInRegion(bayernRegionId))
+            assertFalse(bayernProjectAdmin.mayUpdateFreinetAgencyInformationInRegion(16))
+            assertFalse(bayernRegionAdmin.mayUpdateFreinetAgencyInformationInRegion(5))
+            assertFalse(bayernRegionManager.mayUpdateFreinetAgencyInformationInRegion(bayernRegionId))
+            assertFalse(bayernRegionManager.mayUpdateFreinetAgencyInformationInRegion(5))
+            assertFalse(koblenzProjectAdmin.mayUpdateFreinetAgencyInformationInRegion(2))
+            assertFalse(koblenzRegionAdmin.mayUpdateFreinetAgencyInformationInRegion(koblenzRegionId))
+            assertFalse(koblenzRegionManager.mayUpdateFreinetAgencyInformationInRegion(2))
+            assertFalse(koblenzRegionManager.mayUpdateFreinetAgencyInformationInRegion(koblenzRegionId))
+            assertFalse(nuernbergStoreManager.mayUpdateFreinetAgencyInformationInRegion(5))
             assertFalse(projectCreator.mayUpdateFreinetAgencyInformationInRegion(bayernRegionId))
         }
     }
