@@ -1,7 +1,5 @@
 import 'package:ehrenamtskarte/category_assets.dart';
 import 'package:ehrenamtskarte/graphql_gen/schema.graphql.dart';
-import 'package:ehrenamtskarte/l10n/translations.g.dart';
-import 'package:ehrenamtskarte/location/determine_position.dart';
 import 'package:ehrenamtskarte/search/category_filter_sheet.dart';
 import 'package:ehrenamtskarte/search/filter_chip_button.dart';
 import 'package:ehrenamtskarte/search/results_loader.dart';
@@ -30,18 +28,18 @@ class _SearchPageState extends State<SearchPage> {
   String? searchFieldText;
   final Set<int> _selectedCategoryIds = {};
   Input$CoordinatesInput? _coordinates;
+  SortingMode _sortingMode = SortingMode.alphabetically;
   int? _totalCount;
 
   final ValueNotifier<int?> _totalCountNotifier = ValueNotifier(null);
-  final ValueNotifier<SortingMode> _sortingMode = ValueNotifier(SortingMode.alphabetically);
-  final ValueNotifier<bool> _isRequestingLocation = ValueNotifier(false);
 
   @override
   void initState() {
     super.initState();
     _scrollController.addListener(_onScroll);
-    // Sort by distance right away, if the location permission was already granted.
-    WidgetsBinding.instance.addPostFrameCallback((_) => _determinePosition(userInteract: false));
+    WidgetsBinding.instance.addPostFrameCallback((timeStamp) {
+      setState(() => _sortingMode = _coordinates == null ? SortingMode.alphabetically : SortingMode.byDistance);
+    });
   }
 
   @override
@@ -101,24 +99,28 @@ class _SearchPageState extends State<SearchPage> {
                 context: context,
                 selectedCategoryIds: _selectedCategoryIds,
                 totalCount: _totalCountNotifier,
-                sortingMode: _sortingMode,
-                isRequestingLocation: _isRequestingLocation,
                 onCategoryPress: _onCategoryPress,
-                onSortingModeSelected: _onSortingModeSelected,
                 onReset: () => setState(() => _selectedCategoryIds.clear()),
               ),
             ),
             sortingButton: SortingButton(
-              sortingMode: _sortingMode.value,
-              isRequestingLocation: _isRequestingLocation.value,
-              onSelected: _onSortingModeSelected,
+              setCoordinates: (position) => setState(() {
+                _coordinates = Input$CoordinatesInput(lat: position.latitude, lng: position.longitude);
+                _sortingMode = SortingMode.byDistance;
+              }),
+              setSortingMode: (sortingMode) {
+                if (sortingMode == SortingMode.alphabetically || _coordinates != null) {
+                  setState(() => _sortingMode = sortingMode);
+                }
+              },
+              sortingMode: _sortingMode,
             ),
           ),
         ),
         SliverResultsLoader(
           searchText: searchFieldText,
           categoryIds: _selectedCategoryIds.toList(),
-          coordinates: _sortingMode.value == SortingMode.byDistance ? _coordinates : null,
+          coordinates: _sortingMode == SortingMode.byDistance ? _coordinates : null,
           hasActiveFilters: _hasActiveFilters,
           onResetFilters: _resetFilters,
           onTotalCountChanged: (totalCount) {
@@ -160,61 +162,6 @@ class _SearchPageState extends State<SearchPage> {
     });
   }
 
-  void _onSortingModeSelected(SortingMode sortingMode) {
-    switch (sortingMode) {
-      case SortingMode.alphabetically:
-        setState(() => _sortingMode.value = SortingMode.alphabetically);
-      case SortingMode.byDistance:
-        // Request the location again, as it might have changed or the permission might have been granted meanwhile.
-        _determinePosition(userInteract: true);
-    }
-  }
-
-  /// Determines the position of the user and sorts by distance, if successful.
-  /// If [userInteract] is true, the location permission is requested, if it was not granted yet.
-  Future<void> _determinePosition({required bool userInteract}) async {
-    setState(() => _isRequestingLocation.value = true);
-    final RequestedPosition requestedPosition;
-    if (userInteract) {
-      requestedPosition = await determinePosition(context, requestIfNotGranted: true);
-    } else {
-      requestedPosition = await determinePosition(
-        context,
-        requestIfNotGranted: false,
-      ).timeout(const Duration(milliseconds: 2000), onTimeout: () => RequestedPosition.unknown());
-    }
-    if (!mounted) return;
-
-    if (userInteract && requestedPosition.locationStatus == LocationStatus.deniedForever) {
-      _showLocationAccessDeactivated();
-    }
-
-    final position = requestedPosition.position;
-    setState(() {
-      _isRequestingLocation.value = false;
-      if (position != null) {
-        _coordinates = Input$CoordinatesInput(lat: position.latitude, lng: position.longitude);
-        _sortingMode.value = SortingMode.byDistance;
-      }
-    });
-  }
-
-  void _showLocationAccessDeactivated() {
-    final t = context.t;
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(
-        behavior: SnackBarBehavior.floating,
-        content: Text(t.location.locationAccessDeactivated),
-        action: SnackBarAction(
-          label: t.common.settings,
-          onPressed: () async {
-            await openSettingsToGrantPermissions(context);
-          },
-        ),
-      ),
-    );
-  }
-
   void _resetFilters() {
     _searchController.clear();
     setState(() {
@@ -228,8 +175,6 @@ class _SearchPageState extends State<SearchPage> {
     _searchController.dispose();
     _scrollController.dispose();
     _totalCountNotifier.dispose();
-    _sortingMode.dispose();
-    _isRequestingLocation.dispose();
     super.dispose();
   }
 }

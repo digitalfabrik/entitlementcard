@@ -1,37 +1,46 @@
 import 'package:ehrenamtskarte/l10n/translations.g.dart';
+import 'package:ehrenamtskarte/location/determine_position.dart';
 import 'package:ehrenamtskarte/search/search_page.dart';
 import 'package:flutter/material.dart';
-
-extension SortingModeLabel on SortingMode {
-  String label(BuildContext context) {
-    final t = context.t;
-    return switch (this) {
-      SortingMode.byDistance => t.search.sortNearby,
-      SortingMode.alphabetically => t.search.sortAlphabetically,
-    };
-  }
-}
+import 'package:geolocator/geolocator.dart';
 
 class SortingButton extends StatefulWidget {
+  final void Function(Position position) setCoordinates;
+  final void Function(SortingMode sortingMode) setSortingMode;
   final SortingMode sortingMode;
-
-  /// Whether the location is currently requested, e.g. to sort by distance.
-  final bool isRequestingLocation;
-  final ValueChanged<SortingMode> onSelected;
 
   const SortingButton({
     super.key,
+    required this.setCoordinates,
+    required this.setSortingMode,
     required this.sortingMode,
-    required this.isRequestingLocation,
-    required this.onSelected,
   });
 
   @override
   State<StatefulWidget> createState() => _SortingButtonState();
 }
 
+enum LocationRequestStatus { requesting, requestSuccessful, requestFailed }
+
 class _SortingButtonState extends State<SortingButton> {
+  LocationRequestStatus _locationStatus = LocationRequestStatus.requestSuccessful;
   bool _isMenuOpen = false;
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((timeStamp) {
+      _determinePosition(false);
+    });
+  }
+
+  String _label(BuildContext context, SortingMode sortingMode) {
+    final t = context.t;
+    return switch (sortingMode) {
+      SortingMode.byDistance => t.search.sortNearby,
+      SortingMode.alphabetically => t.search.sortAlphabetically,
+    };
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -39,7 +48,8 @@ class _SortingButtonState extends State<SortingButton> {
     final theme = Theme.of(context);
     final colorScheme = theme.colorScheme;
     final foregroundColor = colorScheme.onSurface;
-    final isRequesting = widget.isRequestingLocation;
+    final isRequesting = _locationStatus == LocationRequestStatus.requesting;
+    final currentLabel = _label(context, widget.sortingMode);
 
     return MenuAnchor(
       onOpen: () => setState(() => _isMenuOpen = true),
@@ -62,7 +72,7 @@ class _SortingButtonState extends State<SortingButton> {
             visible: isSelected,
             child: Icon(Icons.check, color: colorScheme.onSurface),
           ),
-          child: Text(mode.label(context), style: TextStyle(color: colorScheme.onSurface)),
+          child: Text(_label(context, mode), style: TextStyle(color: colorScheme.onSurface)),
         );
       }).toList(),
       builder: (context, controller, _) => Tooltip(
@@ -84,10 +94,7 @@ class _SortingButtonState extends State<SortingButton> {
                       : Icon(Icons.sort, color: foregroundColor),
                 ),
                 const SizedBox(width: 12),
-                Text(
-                  widget.sortingMode.label(context),
-                  style: theme.textTheme.bodyLarge?.copyWith(color: foregroundColor, height: 1),
-                ),
+                Text(currentLabel, style: theme.textTheme.bodyLarge?.copyWith(color: foregroundColor, height: 1)),
                 const SizedBox(width: 4),
                 Icon(_isMenuOpen ? Icons.keyboard_arrow_up : Icons.keyboard_arrow_down, color: foregroundColor),
               ],
@@ -100,6 +107,54 @@ class _SortingButtonState extends State<SortingButton> {
 
   void _onSelected(SortingMode sortingMode) {
     setState(() => _isMenuOpen = false);
-    widget.onSelected(sortingMode);
+    switch (sortingMode) {
+      case SortingMode.alphabetically:
+        widget.setSortingMode(SortingMode.alphabetically);
+      case SortingMode.byDistance:
+        _determinePosition(true);
+    }
+  }
+
+  void _showFeatureDisabled() {
+    final messengerState = ScaffoldMessenger.of(context);
+    final t = context.t;
+    messengerState.showSnackBar(
+      SnackBar(
+        behavior: SnackBarBehavior.floating,
+        content: Text(t.location.locationAccessDeactivated),
+        action: SnackBarAction(
+          label: t.common.settings,
+          onPressed: () async {
+            await openSettingsToGrantPermissions(context);
+          },
+        ),
+      ),
+    );
+  }
+
+  Future<void> _determinePosition(bool userInteract) async {
+    setState(() => _locationStatus = LocationRequestStatus.requesting);
+    final RequestedPosition requestedPosition;
+    if (userInteract) {
+      requestedPosition = await determinePosition(context, requestIfNotGranted: true);
+    } else {
+      requestedPosition = await determinePosition(
+        context,
+        requestIfNotGranted: false,
+      ).timeout(const Duration(milliseconds: 2000), onTimeout: () => RequestedPosition.unknown());
+    }
+    if (!mounted) return;
+
+    if (userInteract && requestedPosition.locationStatus == LocationStatus.deniedForever) {
+      _showFeatureDisabled();
+    }
+
+    final position = requestedPosition.position;
+    if (position != null) {
+      widget.setCoordinates(position);
+      setState(() => _locationStatus = LocationRequestStatus.requestSuccessful);
+    } else {
+      setState(() => _locationStatus = LocationRequestStatus.requestFailed);
+    }
   }
 }

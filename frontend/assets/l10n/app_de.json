@@ -178,7 +178,7 @@
   "search": {
     "filter": "Filter",
     "categories": "Kategorien",
-    "resetCategories": "Alle zurücksetzen",
+    "resetCategories": "Auswahl aufheben",
     "scrollToTop": "Nach oben",
     "noResultsTitle": "Keine passenden Ergebnisse",
     "noResultsDescription": "Wir konnten keine Ergebnisse zu Ihren Suchfiltern finden. Bitte passen Sie Ihre Einstellungen an.",
@@ -187,7 +187,6 @@
     "searchHint": "Suchen",
     "clearSearch": "Suche löschen",
     "title": "Angebote",
-    "sortByTitle": "Sortieren nach",
     "sortBy": "Sortierung",
     "sortNearby": "In meiner Nähe",
     "sortAlphabetically": "Alphabetisch",
