@@ -9,6 +9,7 @@ import app.ehrenamtskarte.backend.db.entities.TOTP_SECRET_LENGTH
 import app.ehrenamtskarte.backend.db.entities.mayCreateCardInRegion
 import app.ehrenamtskarte.backend.db.entities.mayDeleteCardInRegion
 import app.ehrenamtskarte.backend.db.entities.maySendMailsInRegion
+import app.ehrenamtskarte.backend.db.entities.mayUpdateApplicationsInRegion
 import app.ehrenamtskarte.backend.db.repositories.CardRepository
 import app.ehrenamtskarte.backend.db.repositories.UserEntitlementsRepository
 import app.ehrenamtskarte.backend.graphql.auth.requireAuthContext
@@ -272,6 +273,16 @@ class CardMutationController(
         val projectConfig = backendConfiguration.getProjectConfig(authContext.project)
 
         val activationCodes = transaction {
+            val applicationToMarkAsProcessed = applicationIdToMarkAsProcessed?.let { applicationId ->
+                val application = ApplicationEntity.findById(applicationId)
+                    ?: throw InvalidInputException("Application not found")
+
+                if (!authContext.admin.mayUpdateApplicationsInRegion(application.regionId.value)) {
+                    throw ForbiddenException()
+                }
+                application
+            }
+
             encodedCardInfos.map { encodedCardInfo ->
                 val cardInfo = parseEncodedCardInfo(encodedCardInfo)
 
@@ -291,11 +302,7 @@ class CardMutationController(
                     )
                 }
             }.also {
-                if (applicationIdToMarkAsProcessed != null) {
-                    ApplicationEntity.findByIdAndUpdate(applicationIdToMarkAsProcessed) {
-                        it.status = ApplicationEntity.Status.ApprovedCardCreated
-                    }
-                }
+                applicationToMarkAsProcessed?.status = ApplicationEntity.Status.ApprovedCardCreated
             }
         }
 
