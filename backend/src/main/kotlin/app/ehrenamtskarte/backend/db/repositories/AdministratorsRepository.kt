@@ -16,6 +16,8 @@ import org.jetbrains.exposed.v1.core.LowerCase
 import org.jetbrains.exposed.v1.core.and
 import org.jetbrains.exposed.v1.core.eq
 import org.jetbrains.exposed.v1.core.inList
+import org.jetbrains.exposed.v1.core.isNull
+import org.jetbrains.exposed.v1.core.or
 import org.jetbrains.exposed.v1.jdbc.select
 import java.time.Instant
 import java.time.Period
@@ -28,30 +30,46 @@ object AdministratorsRepository {
     fun emailAlreadyExists(email: String) =
         !AdministratorEntity.find { LowerCase(Administrators.email) eq email.lowercase() }.empty()
 
-    fun findByAuthData(project: String, email: String, password: String): AdministratorEntity? =
-        (Administrators innerJoin Projects)
+    /**
+     * Finds the non-deleted administrator with the given email, who either belongs to the given project
+     * or is not bound to any project (e.g. PROJECT_CREATOR).
+     * This allows administrators without a project to sign in or reset their password from every project.
+     */
+    fun findByEmail(project: String, email: String): AdministratorEntity? =
+        (Administrators leftJoin Projects)
             .select(Administrators.columns)
-            .where((Projects.project eq project) and (LowerCase(Administrators.email) eq email.lowercase()))
+            .where(
+                (LowerCase(Administrators.email) eq email.lowercase()) and
+                    ((Projects.project eq project) or Administrators.projectId.isNull()) and
+                    (Administrators.deleted eq false),
+            )
             .firstOrNull()
-            ?.let {
-                val user = AdministratorEntity.wrapRow(it)
-                val passwordHash = user.passwordHash
+            ?.let { AdministratorEntity.wrapRow(it) }
 
-                user.takeIf { passwordHash != null && PasswordCrypto.verifyPassword(password, passwordHash) }
-            }
+    fun findByAuthData(project: String, email: String, password: String): AdministratorEntity? =
+        findByEmail(project, email)?.takeIf {
+            val passwordHash = it.passwordHash
+            passwordHash != null && PasswordCrypto.verifyPassword(password, passwordHash)
+        }
 
     fun insert(
-        project: String,
+        project: String?,
         email: String,
         password: String?,
         role: Role,
         regionId: Int? = null,
     ): AdministratorEntity {
-        val projectEntity = ProjectEntity.find { Projects.project eq project }.firstOrNull()
-            ?: throw ProjectNotFoundException(project)
+        // Only project creators are not bound to a project
+        if ((role == Role.PROJECT_CREATOR) != (project == null)) {
+            throw InvalidRoleException()
+        }
+
+        val projectEntity = project?.let {
+            ProjectEntity.find { Projects.project eq it }.firstOrNull() ?: throw ProjectNotFoundException(it)
+        }
 
         val region = regionId?.let {
-            RegionsRepository.findByIdInProject(project, it) ?: throw RegionNotFoundException()
+            project?.let { p -> RegionsRepository.findByIdInProject(p, it) } ?: throw RegionNotFoundException()
         }
 
         if (role in setOf(Role.REGION_ADMIN, Role.REGION_MANAGER) && region == null) {
@@ -70,7 +88,7 @@ object AdministratorsRepository {
 
         return AdministratorEntity.new {
             this.email = email
-            this.projectId = projectEntity.id
+            this.projectId = projectEntity?.id
             this.regionId = region?.id
             this.passwordHash = passwordHash
             this.role = role.db_value

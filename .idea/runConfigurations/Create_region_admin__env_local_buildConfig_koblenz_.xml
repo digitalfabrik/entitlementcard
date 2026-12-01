@@ -16,7 +16,7 @@
       <option name="taskNames">
         <list>
           <option value="run" />
-          <option value="--args=&quot;create-admin koblenz.sozialpass.app REGION_ADMIN region-admin@koblenz.sozialpass.app Administrator!&quot;" />
+          <option value="--args=&quot;users-create-admin koblenz.sozialpass.app REGION_ADMIN region-admin@koblenz.sozialpass.app Administrator!&quot;" />
         </list>
       </option>
       <option name="vmOptions" value="" />

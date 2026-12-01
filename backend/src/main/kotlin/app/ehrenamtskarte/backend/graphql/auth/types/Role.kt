@@ -21,10 +21,13 @@ enum class Role(val db_value: String) {
 
     // Users with this role do not have any rights.
     NO_RIGHTS("NO_RIGHTS"),
+
+    // A Project Creator is not bound to any project and may create new projects.
+    PROJECT_CREATOR("PROJECT_CREATOR"),
     ;
 
     companion object {
         fun fromDbValue(db_value: String): Role =
-            values().find { it.db_value == db_value } ?: throw InvalidRoleException()
+            entries.find { it.db_value == db_value } ?: throw InvalidRoleException()
     }
 }

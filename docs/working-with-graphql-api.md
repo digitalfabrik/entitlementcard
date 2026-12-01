@@ -44,6 +44,7 @@ Use `@GraphQLDescription` to describe what the function does.
 4. **Implement the logic and return the result**
 
 * Use `dfe.requireAuthContext()` to get the AuthContext. This will throw an `UnauthorizedException` if the user is not properly authenticated (e.g., the JWT is missing or the admin not found in the database).
+* Administrators without a project (e.g., `PROJECT_CREATOR`) also get an AuthContext. Accessing `authContext.project` or `authContext.projectId` throws a `ForbiddenException` for them, so project scoped operations are denied automatically.
 * Check the user's permissions (e.g., `admin.mayViewApplicationsInRegion(regionId)`).
 * Wrap any database interactions in a `transaction {}` block.
 * To maintain a clean architecture, place database-specific logic in a corresponding repository (e.g., `ApplicationRepository`).
