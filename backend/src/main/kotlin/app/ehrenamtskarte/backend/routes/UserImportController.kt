@@ -84,13 +84,13 @@ class UserImportController(
             val project = ProjectEntity.findById(request.authenticateApiToken(ApiTokenType.USER_IMPORT).projectId)
                 ?: throw UserImportException("Project not found")
 
-            if (!config.getProjectConfig(project.project).selfServiceEnabled) {
+            if (!config.getProjectConfig(project.label).selfServiceEnabled) {
                 throw UserImportException("User import is not enabled for this project")
             }
 
             (Projects innerJoin Regions)
                 .select(Regions.id, Regions.regionIdentifier)
-                .where(Projects.project eq project.project)
+                .where(Projects.label eq project.label)
                 .associate { it[Regions.regionIdentifier] to it[Regions.id] }
         }
 

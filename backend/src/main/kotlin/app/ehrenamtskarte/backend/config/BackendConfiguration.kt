@@ -21,18 +21,59 @@ data class MatomoConfig(val siteId: Int, val accessToken: String)
 data class FreinetConfig(val host: String, val path: String, val portalId: String, val accessToken: String)
 
 data class ProjectConfig(
+    /**
+     * Now: [app.ehrenamtskarte.backend.db.entities.Projects.label]
+     */
     val id: String,
+    /**
+     * Now: [app.ehrenamtskarte.backend.db.data.EakStoresImporterConfig00.importUrl]
+     */
     val importUrl: String,
+    /**
+     * Now: redundant, see [app.ehrenamtskarte.backend.db.data.StoresImporterConfig]
+     */
     val pipelineName: String?,
+    /**
+     * Now: [app.ehrenamtskarte.backend.db.entities.Projects.adminUiBaseUrl]
+     */
     val administrationBaseUrl: String,
+    /**
+     * Now: [app.ehrenamtskarte.backend.db.entities.Projects.sharedSenderName]
+     */
     val administrationName: String,
+    /**
+     * Now: [app.ehrenamtskarte.backend.db.entities.Projects.adminTimeZoneDefault]
+     */
     val timezone: ZoneId,
+    /**
+     * Now: [app.ehrenamtskarte.backend.db.entities.Projects.adminCardSelfService]
+     */
     val selfServiceEnabled: Boolean,
+    /**
+     * Now: [app.ehrenamtskarte.backend.db.entities.Projects.sharedSenderSignature]
+     */
     val emailSignature: String,
+    /**
+     * TODO To be discussed
+     */
     val smtp: SmtpConfig,
+    /**
+     * TODO To be discussed
+     */
     val matomo: MatomoConfig?,
+    /**
+     * Now: [app.ehrenamtskarte.backend.db.entities.Projects.adminFreinetConfig]
+     */
     val freinet: FreinetConfig?,
+    /**
+     * Now: [app.ehrenamtskarte.backend.db.data.EakStoresImporterConfig00.filteredStores]
+     *
+     * TODO What is this for actually?
+     */
     val filteredStoresOutput: String?,
+    /**
+     * Now: redundant, use a default location per project.
+     */
     val importLogFilePath: String?,
 )
 
