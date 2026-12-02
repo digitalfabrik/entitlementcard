@@ -7,8 +7,9 @@ import 'package:flutter/material.dart';
 
 const _otherCategoryId = 9;
 
-/// Returns the categories of the current project, sorted by the length of their short name.
-/// The category "other" is always shown last.
+/// Returns the categories of the current project, sorted by the length of their short name,
+/// so that longer names appear in the last rows to optimise space.
+/// The category "other" is always last.
 List<CategoryAsset> _filterableCategories(BuildContext context) {
   final assets = categoryAssets(context).where((category) => buildConfig.categories.contains(category.id));
   return [
@@ -92,7 +93,14 @@ class _CategoryFilterSheetState extends State<CategoryFilterSheet> {
           Row(
             children: [
               Expanded(
-                child: Semantics(header: true, child: Text(t.search.categories, style: theme.textTheme.titleMedium)),
+                child: Semantics(
+                  container: true,
+                  header: true,
+                  namesRoute: true,
+                  label: t.search.filterByCategories,
+                  excludeSemantics: true,
+                  child: Text(t.search.categories, style: theme.textTheme.titleMedium),
+                ),
               ),
               const SizedBox(width: 12),
               TextButton(onPressed: _reset, child: Text(t.search.resetCategories)),
