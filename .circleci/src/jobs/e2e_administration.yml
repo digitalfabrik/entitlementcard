@@ -73,4 +73,13 @@ steps:
   - store_artifacts:
       path: ~/project/administration/playwright-report
       destination: playwright-report
+  - run:
+      # Fails if chapters are missing, unknown or contain dead links, see administration/user-manual/docs/.vitepress
+      name: Build user manual
+      working_directory: ~/project/administration
+      command: mise x -- npm run user-manual:build
+  - persist_to_workspace:
+      root: ~/project
+      paths:
+        - administration/user-manual/docs/.vitepress/dist
   - notify
