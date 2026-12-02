@@ -178,6 +178,7 @@
   "search": {
     "filter": "Filter",
     "categories": "Categories",
+    "filterByCategories": "Filter by categories",
     "resetCategories": "Clear selection",
     "scrollToTop": "Back to top",
     "noResultsTitle": "No matching results",
