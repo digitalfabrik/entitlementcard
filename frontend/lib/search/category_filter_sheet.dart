@@ -103,30 +103,47 @@ class _CategoryFilterSheetState extends State<CategoryFilterSheet> {
                 ),
               ),
               const SizedBox(width: 12),
-              TextButton(onPressed: _reset, child: Text(t.search.resetCategories)),
+              TextButton(
+                onPressed: _selectedCategoryIds.isEmpty ? null : _reset,
+                child: Text(t.search.resetCategories),
+              ),
             ],
           ),
           Wrap(
             spacing: 8,
             children: categories.map((category) {
               final isSelected = _selectedCategoryIds.contains(category.id);
+              final labelWithCheckmark = Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Text(category.shortName),
+                  const SizedBox(width: 6),
+                  ExcludeSemantics(child: Icon(Icons.check, size: 18, color: colorScheme.onSurface)),
+                ],
+              );
               return FilterChip(
                 key: ValueKey(category.id),
-                label: Row(
-                  mainAxisSize: MainAxisSize.min,
+                label: Stack(
+                  alignment: Alignment.center,
                   children: [
-                    Text(category.shortName),
-                    if (isSelected) ...[
-                      const SizedBox(width: 8),
-                      ExcludeSemantics(child: Icon(Icons.check, size: 18, color: colorScheme.onSurface)),
-                    ],
+                    Visibility(
+                      visible: false,
+                      maintainSize: true,
+                      maintainAnimation: true,
+                      maintainState: true,
+                      child: labelWithCheckmark,
+                    ),
+                    if (isSelected)
+                      labelWithCheckmark
+                    else
+                      Padding(padding: const EdgeInsetsDirectional.only(end: 6), child: Text(category.shortName)),
                   ],
                 ),
                 tooltip: category.name,
                 selected: isSelected,
                 showCheckmark: false,
                 onSelected: (isSelected) => _onCategoryPress(category, isSelected),
-                labelPadding: isSelected ? const EdgeInsetsDirectional.only(start: 8, end: 2) : null,
+                labelPadding: const EdgeInsetsDirectional.only(start: 6, end: 1),
               );
             }).toList(),
           ),
@@ -158,7 +175,7 @@ class _CategoryFilterSheetState extends State<CategoryFilterSheet> {
   }
 
   void _reset() {
+    setState(_selectedCategoryIds.clear);
     widget.onReset();
-    Navigator.of(context).pop();
   }
 }
