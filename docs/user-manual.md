@@ -174,9 +174,8 @@ Only one variant of parameterized tests should be part of the user manual, other
 1. Run the [backend and the administration](development-setup.md#run-e2e-tests-for-administration) with the dev data.
 2. Generate the chapters (in `administration`):
    ```shell
-   npm run test:e2e:docs -- --ignore-snapshots
+   npm run test:e2e:docs
    ```
-   `--ignore-snapshots` is needed on macOS and Windows, as the PDF snapshots are only stored for Linux (CI).
 3. Serve the user manual (in `administration`), it is shown on http://localhost:5173/entitlementcard/:
    ```shell
    npm run user-manual:dev
