@@ -1,9 +1,0 @@
-src-gen
-coverage
-build
-playwright-report
-test-results
-user-manual/docs/*/
-!user-manual/docs/.vitepress/
-user-manual/docs/.vitepress/cache
-user-manual/docs/.vitepress/dist
