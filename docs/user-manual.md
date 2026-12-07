@@ -22,7 +22,7 @@ Only workflows covered by a passing e2e test are part of it, so the manual never
    These files are not checked in.
 3. [VitePress](https://vitepress.dev/) builds the website from the generated chapters and the start page
    `administration/user-manual/docs/index.md`. The navigation is generated from the chapters
-   (see [`.vitepress/config.mts`](../administration/user-manual/docs/.vitepress/config.mts)).
+   (see [`.vitepress/config.ts`](../administration/user-manual/docs/.vitepress/config.ts)).
 4. The CircleCI job `deploy_user_manual` deploys the website to the `gh-pages` branch after `e2e_administration`
    passed on `main`.
 
@@ -52,7 +52,7 @@ Each test file is one chapter. Describe and test titles are used as headings, so
 ```
 
 New chapters are added to the navigation automatically, sorted by file name. Chapters that should come first
-(e.g. *Anmelden*) are listed in the `leadingChapters` of their project in `.vitepress/config.mts`.
+(e.g. *Anmelden*) are listed in the `leadingChapters` of their project in `.vitepress/config.ts`.
 A new project has to be added to the `projects` there.
 The CI build fails if a project has no chapters, a chapter belongs to an unknown project or a link is dead.
 
