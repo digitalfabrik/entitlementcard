@@ -14,5 +14,13 @@
     "jsx": "react-jsx",
     "rootDirs": ["src", "src-gen"]
   },
-  "include": ["src", "src-gen", "scripts", "vitest.config.ts", "vitest.setup.ts", "vite.config*.ts", "user-manual/docs/.vitepress/config.ts"]
+  "include": [
+    "src",
+    "src-gen",
+    "scripts",
+    "vitest.config.ts",
+    "vitest.setup.ts",
+    "vite.config*.ts",
+    "user-manual/docs/.vitepress/config.ts"
+  ]
 }
