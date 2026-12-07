@@ -13,6 +13,8 @@ lockfile = true
 ruby.compile = false
 
 [monorepo]
+lockfile = true
+
 # https://mise.jdx.dev/tasks/monorepo.html#config-roots
 config_roots = [
   "administration",
