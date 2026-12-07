@@ -3,7 +3,6 @@ import { type Download, type Locator, type Page } from '@playwright/test'
 import { NuernbergApplicant } from '../data/nuernberg-applicants'
 import { nuernberg } from '../tenants'
 import { step } from '../user-manual'
-import { fillDatePicker } from './date-picker'
 
 /** Query parameters of a link which opens the card creation with prefilled card data */
 export const prefilledCardParams = (applicant: NuernbergApplicant): URLSearchParams => {
@@ -78,37 +77,24 @@ export class CardsAddPage {
       async () => {
         await this.nameInput.nth(index).fill(applicant.name)
         await this.page
-      .getByRole('group', { name: nuernberg.labels.birthDate })
-      .getByLabel(nuernberg.labels.birthDate)
-      .nth(index)
-      .fill(applicant.birthDate)
+          .getByRole('group', { name: nuernberg.labels.birthDate })
+          .getByLabel(nuernberg.labels.birthDate)
+          .nth(index)
+          .fill(applicant.birthDate)
         await this.page
-      .getByRole('group', { name: nuernberg.labels.startDate })
-      .getByLabel(nuernberg.labels.startDate)
-      .nth(index)
-      .fill(applicant.startDate)
+          .getByRole('group', { name: nuernberg.labels.startDate })
+          .getByLabel(nuernberg.labels.startDate)
+          .nth(index)
+          .fill(applicant.startDate)
         await this.page
-      .getByRole('group', { name: nuernberg.labels.expiryDate })
-      .getByLabel(nuernberg.labels.expiryDate)
-      .nth(index)
-      .fill(applicant.expiryDate)
+          .getByRole('group', { name: nuernberg.labels.expiryDate })
+          .getByLabel(nuernberg.labels.expiryDate)
+          .nth(index)
+          .fill(applicant.expiryDate)
         await this.passIdInput.nth(index).fill(applicant.passId)
       },
       { screenshot: 'after' },
     )
-  }
-
-  // The selected date of a date picker is stored in a hidden input
-  private dateGroup(label: string): Locator {
-    return this.page.getByRole('group', { name: label, exact: true })
-  }
-
-  private dateInput(label: string): Locator {
-    return this.dateGroup(label).locator('input')
-  }
-
-  private async fillDate(label: string, date: string, index: number): Promise<void> {
-    await fillDatePicker(this.dateGroup(label).nth(index), date)
   }
 
   async addCard(applicant: NuernbergApplicant): Promise<void> {
