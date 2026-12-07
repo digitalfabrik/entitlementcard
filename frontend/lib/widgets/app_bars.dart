@@ -2,11 +2,8 @@
 /// used like the apple navigation bars.
 library;
 
-import 'package:ehrenamtskarte/build_config/build_config.dart' show buildConfig;
-import 'package:ehrenamtskarte/category_assets.dart' show categoryAssets, CategoryAsset;
 import 'package:ehrenamtskarte/debouncer.dart';
 import 'package:ehrenamtskarte/l10n/translations.g.dart';
-import 'package:ehrenamtskarte/search/category_filter_bar.dart';
 import 'package:ehrenamtskarte/themes.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
@@ -140,22 +137,12 @@ const _searchBarHeight = 44.0;
 
 class SliverSearchAppBar extends StatefulWidget {
   final ValueChanged<String> onChanged;
-  final void Function(CategoryAsset, bool) onCategoryPress;
-
   final TextEditingController textEditingController;
-  final Set<int> selectedCategoryIds;
   final PreferredSizeWidget footer;
 
   final Debouncer debouncer = Debouncer(delay: const Duration(milliseconds: 50));
 
-  SliverSearchAppBar({
-    super.key,
-    required this.onChanged,
-    required this.onCategoryPress,
-    required this.textEditingController,
-    required this.selectedCategoryIds,
-    required this.footer,
-  });
+  SliverSearchAppBar({super.key, required this.onChanged, required this.textEditingController, required this.footer});
 
   @override
   SliverSearchAppBarState createState() => SliverSearchAppBarState();
@@ -171,12 +158,6 @@ class SliverSearchAppBarState extends State<SliverSearchAppBar> {
     final t = context.t;
     final theme = Theme.of(context);
     final colorScheme = theme.colorScheme;
-    final List<CategoryAsset> categoryAssetList = [...categoryAssets(context).where((category) => category.id != 9)]
-      ..sort((a, b) => a.shortName.length.compareTo(b.shortName.length))
-      ..add(categoryAssets(context).where((category) => category.id == 9).single);
-    final List<CategoryAsset> filteredAssetList = categoryAssetList
-        .where((element) => buildConfig.categories.contains(element.id))
-        .toList();
 
     return SliverAppBar(
       pinned: true,
@@ -184,9 +165,7 @@ class SliverSearchAppBarState extends State<SliverSearchAppBar> {
       floating: true,
       toolbarHeight: appBarToolbarHeight,
       collapsedHeight: appBarToolbarHeight,
-      expandedHeight:
-          categoryFilterBarExpectedHeight(context, filteredAssetList.length, appBarToolbarHeight) +
-          widget.footer.preferredSize.height,
+      expandedHeight: appBarToolbarHeight + widget.footer.preferredSize.height,
       title: SearchBar(
         onTapOutside: (PointerDownEvent event) {
           focusNode.nextFocus();
@@ -209,12 +188,12 @@ class SliverSearchAppBarState extends State<SliverSearchAppBar> {
             ),
         ],
       ),
-      flexibleSpace: CategoryFilterBar(
-        categoryAssets: filteredAssetList,
-        selectedCategoryIds: widget.selectedCategoryIds,
-        onCategoryPress: widget.onCategoryPress,
-        toolbarHeight: appBarToolbarHeight,
-        footer: widget.footer,
+      flexibleSpace: FlexibleSpaceBar(
+        collapseMode: CollapseMode.none,
+        background: Padding(
+          padding: EdgeInsets.only(top: appBarToolbarHeight + MediaQuery.paddingOf(context).top),
+          child: Align(alignment: Alignment.topCenter, child: widget.footer),
+        ),
       ),
     );
   }

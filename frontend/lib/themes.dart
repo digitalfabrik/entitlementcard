@@ -15,6 +15,25 @@ final labelSmall = const TextStyle(fontSize: 10.0, fontWeight: FontWeight.normal
 /// Visible minimum size of buttons. 48 dp height meets WCAG 2.5.5 Target Size (Enhanced, 44x44).
 const _buttonMinimumSize = Size(64, 48);
 
+/// Text style of all buttons, which is the same as the one of body texts and chips.
+final _buttonTextStyle = WidgetStatePropertyAll(bodyLarge);
+
+/// Outlined, round chips. Selected chips are highlighted with the primary color.
+ChipThemeData _chipTheme(ColorScheme colorScheme) => ChipThemeData(
+  backgroundColor: colorScheme.surface,
+  selectedColor: colorScheme.primary.withValues(alpha: 0.2),
+  side: WidgetStateBorderSide.resolveWith(
+    (states) => BorderSide(
+      color: states.contains(WidgetState.selected)
+          ? colorScheme.primary
+          : Color.lerp(colorScheme.outlineVariant, colorScheme.outline, 0.5)!,
+    ),
+  ),
+  shape: const StadiumBorder(),
+  padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+  labelStyle: bodyLarge.apply(color: colorScheme.onSurface),
+);
+
 SystemUiOverlayStyle systemOverlayStyleFromAppBarBackgroundColor(Color color) {
   return color.computeLuminance() > 0.5 ? SystemUiOverlayStyle.dark : SystemUiOverlayStyle.light;
 }
@@ -32,6 +51,7 @@ ThemeData get lightTheme {
       secondary: primaryColor,
       surface: backgroundColor,
       surfaceContainerHighest: const Color(0xffefefef),
+      surfaceDim: const Color(0xfff5f5f5),
       outlineVariant: const Color(0xffeeeeee),
       surfaceTint: Colors.white54,
       error: const Color(0xffcc0000),
@@ -73,14 +93,18 @@ ThemeData get lightTheme {
       foregroundColor: backgroundColor,
       titleTextStyle: titleMedium,
     ),
+    textButtonTheme: TextButtonThemeData(style: ButtonStyle(textStyle: _buttonTextStyle)),
+    elevatedButtonTheme: ElevatedButtonThemeData(style: ButtonStyle(textStyle: _buttonTextStyle)),
     outlinedButtonTheme: OutlinedButtonThemeData(
       style: ButtonStyle(
+        textStyle: _buttonTextStyle,
         minimumSize: const WidgetStatePropertyAll(_buttonMinimumSize),
         side: WidgetStatePropertyAll(BorderSide(color: primaryColor, width: 1)),
       ),
     ),
     filledButtonTheme: FilledButtonThemeData(
       style: ButtonStyle(
+        textStyle: _buttonTextStyle,
         minimumSize: const WidgetStatePropertyAll(_buttonMinimumSize),
         backgroundColor: WidgetStatePropertyAll(primaryColor),
       ),
@@ -89,12 +113,7 @@ ThemeData get lightTheme {
       checkColor: WidgetStatePropertyAll(textColor),
       fillColor: WidgetStatePropertyAll(primaryColor),
     ),
-    chipTheme: ChipThemeData(
-      backgroundColor: backgroundColor,
-      selectedColor: Colors.grey.shade300,
-      side: BorderSide.none,
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
-    ),
+    chipTheme: _chipTheme(lightTheme.colorScheme),
   );
 }
 
@@ -110,6 +129,7 @@ ThemeData get darkTheme {
       secondary: primaryColor,
       surface: backgroundColor,
       surfaceContainerHighest: const Color(0xff262626),
+      surfaceDim: const Color(0xff080808),
       // Used for subtle borders and dividers. If unset, Flutter falls back to onSurface (white).
       outlineVariant: const Color(0xFF505050),
       surfaceTint: Colors.white,
@@ -146,14 +166,18 @@ ThemeData get darkTheme {
       foregroundColor: Colors.white,
       titleTextStyle: titleMedium,
     ),
+    textButtonTheme: TextButtonThemeData(style: ButtonStyle(textStyle: _buttonTextStyle)),
+    elevatedButtonTheme: ElevatedButtonThemeData(style: ButtonStyle(textStyle: _buttonTextStyle)),
     outlinedButtonTheme: OutlinedButtonThemeData(
       style: ButtonStyle(
+        textStyle: _buttonTextStyle,
         minimumSize: const WidgetStatePropertyAll(_buttonMinimumSize),
         side: WidgetStatePropertyAll(BorderSide(color: primaryColor, width: 1)),
       ),
     ),
     filledButtonTheme: FilledButtonThemeData(
       style: ButtonStyle(
+        textStyle: _buttonTextStyle,
         minimumSize: const WidgetStatePropertyAll(_buttonMinimumSize),
         backgroundColor: WidgetStatePropertyAll(primaryColor),
       ),
@@ -162,11 +186,6 @@ ThemeData get darkTheme {
       checkColor: const WidgetStatePropertyAll(Colors.white),
       fillColor: WidgetStatePropertyAll(primaryColor),
     ),
-    chipTheme: ChipThemeData(
-      backgroundColor: backgroundColor,
-      selectedColor: Colors.grey.shade700,
-      side: BorderSide.none,
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
-    ),
+    chipTheme: _chipTheme(theme.colorScheme),
   );
 }

@@ -176,7 +176,10 @@
     "title": "Orte"
   },
   "search": {
+    "filter": "Filter",
+    "categories": "Kategorien",
     "filterByCategories": "Nach Kategorien filtern",
+    "resetCategories": "Auswahl aufheben",
     "scrollToTop": "Nach oben",
     "noResultsTitle": "Keine passenden Ergebnisse",
     "noResultsDescription": "Wir konnten keine Ergebnisse zu Ihren Suchfiltern finden. Bitte passen Sie Ihre Einstellungen an.",
@@ -192,6 +195,11 @@
     "resultCount": {
       "one": "1 Ergebnis",
       "other": "{{n}} Ergebnisse"
+    },
+    "showResults": "Ergebnisse anzeigen",
+    "showResultCount": {
+      "one": "1 Ergebnis anzeigen",
+      "other": "{{n}} Ergebnisse anzeigen"
     }
   },
   "store": {
