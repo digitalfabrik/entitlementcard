@@ -23,7 +23,7 @@
     "@eslint/compat": "^2.1.1",
     "@eslint/eslintrc": "^3.3.6",
     "@trivago/prettier-plugin-sort-imports": "^6.0.2",
-    "@typescript-eslint/eslint-plugin": "^8.72.0",
+    "@typescript-eslint/eslint-plugin": "^8.74.0",
     "@vitest/eslint-plugin": "^1.6.27",
     "eslint": "^9.39.4",
     "eslint-config-airbnb": "^19.0.4",
@@ -35,9 +35,9 @@
     "eslint-plugin-react": "^7.37.5",
     "eslint-plugin-react-hooks": "^7.1.1",
     "eslint-plugin-unicorn": "^78.0.0",
-    "prettier": "^3.9.6",
+    "prettier": "^3.10.1",
     "typescript": "^6.0.3",
-    "typescript-eslint": "^8.72.0"
+    "typescript-eslint": "^8.74.0"
   },
   "allowScripts": {
     "@bufbuild/buf@1.71.0": true,
