@@ -8,7 +8,6 @@ import {
   NUERNBERG_PRODUCTION_ID,
   NUERNBERG_STAGING_ID,
 } from 'build-configs'
-import { TFunction } from 'i18next'
 import { ComponentType, ReactElement } from 'react'
 import { Temporal } from 'temporal-polyfill'
 
@@ -23,7 +22,6 @@ import { LOCAL_STORAGE_PROJECT_KEY } from '../util/getBuildConfig'
 import { config as bayernConfig } from './bayern/config'
 import { config as koblenzConfig } from './koblenz/config'
 import { config as nuernbergConfig } from './nuernberg/config'
-import { config as showcaseConfig } from './showcase/config'
 
 export type ProjectConfig = {
   activation?: {
@@ -314,7 +312,7 @@ export const getProjectConfig = (hostname: string): ProjectConfig => {
     case KOBLENZ_STAGING_ID:
       return koblenzConfig
     default:
-      console.debug('Falling back to showcase.')
-      return showcaseConfig
+      console.debug('Falling back to bayern config.')
+      return bayernConfig
   }
 }

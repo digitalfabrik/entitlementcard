@@ -14,7 +14,6 @@ import { PdfError, generatePdf } from '../../../cards/pdf/pdfFactory'
 import { ProjectConfig } from '../../../project-configs'
 import { config as bayernConfig } from '../../../project-configs/bayern/config'
 import { config as nuernbergConfig } from '../../../project-configs/nuernberg/config'
-import { config as showcaseConfig } from '../../../project-configs/showcase/config'
 import { AppSnackbarProvider } from '../../../provider/AppSnackbarProvider'
 import { ProjectConfigProvider } from '../../../provider/ProjectConfigContext'
 import downloadDataUri from '../../../util/downloadDataUri'
@@ -47,11 +46,11 @@ const wrapper = ({
   projectConfig,
 }: {
   children: ReactNode
-  projectConfig?: ProjectConfig
+  projectConfig: ProjectConfig
   initialRoutes?: string[]
 }) => (
   <MemoryRouter initialEntries={initialRoutes}>
-    <ProjectConfigProvider projectConfig={projectConfig ?? showcaseConfig}>
+    <ProjectConfigProvider projectConfig={projectConfig}>
       <AppSnackbarProvider>
         <UrqlProvider value={new Client({ url: '/graphql', exchanges: [cacheExchange] })}>
           {children}
@@ -62,13 +61,15 @@ const wrapper = ({
 )
 
 const withCustomWrapper =
-  (projectConfig: ProjectConfig, initialRoute: string) =>
+  (projectConfig: ProjectConfig, initialRoute?: string) =>
   ({ children }: { children: ReactNode }) =>
     wrapper({
       children,
-      initialRoutes: [initialRoute],
+      initialRoutes: initialRoute === undefined ? undefined : [initialRoute],
       projectConfig,
     })
+
+const defaultWrapper = withCustomWrapper(bayernConfig)
 
 describe('useCardGenerator', () => {
   const region = getTestRegion({})
@@ -100,7 +101,7 @@ describe('useCardGenerator', () => {
 
   it('should successfully create multiple cards', async () => {
     vi.mocked(createCards).mockReturnValueOnce(Promise.resolve(codes))
-    const { result } = renderHook(() => useCardGenerator({ region }), { wrapper })
+    const { result } = renderHook(() => useCardGenerator({ region }), { wrapper: defaultWrapper })
     act(() => result.current.setCards(cards))
 
     expect(result.current.cards).toEqual(cards)
@@ -120,7 +121,7 @@ describe('useCardGenerator', () => {
       throw new CreateCardsError('error')
     })
 
-    const { result } = renderHook(() => useCardGenerator({ region }), { wrapper })
+    const { result } = renderHook(() => useCardGenerator({ region }), { wrapper: defaultWrapper })
 
     act(() => result.current.setCards(cards))
 
@@ -142,7 +143,7 @@ describe('useCardGenerator', () => {
       throw new PdfError('error')
     })
 
-    const { result } = renderHook(() => useCardGenerator({ region }), { wrapper })
+    const { result } = renderHook(() => useCardGenerator({ region }), { wrapper: defaultWrapper })
 
     act(() => result.current.setCards(cards))
 
