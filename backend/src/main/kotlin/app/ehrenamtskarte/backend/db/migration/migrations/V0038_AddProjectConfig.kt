@@ -37,6 +37,27 @@ class V0038_AddProjectConfig : Migration() {
                 foreign key ("modifiedByAdministratorId") references "administrators"("id") 
                 on update restrict 
                 on delete restrict;
+
+            alter table "projects"
+                add column "type" varchar not null,
+                add column "adminActivityLogConfig" jsonb,
+                add column "adminFeatureFlags" jsonb,
+                add column "adminUiBaseUrl" text,
+                add column "adminCardConfig" jsonb,
+                add column "adminCardExtensionsConfig" jsonb,
+                add column "adminCardCsvImportConfig" jsonb,
+                add column "adminCardCsvExportConfig" jsonb,
+                add column "adminFreinetConfig" jsonb,
+                add column "adminTimeZoneDefault" character varying(32),
+                add column "appCardBranding" jsonb,
+                add column "appDownloadLink" text,
+                add column "appFeatureFlags" jsonb,
+                add column "appMapConfig" jsonb,
+                add column "serviceStoresImporterConfig" jsonb,
+                add column "sharedAppLocales" jsonb,
+                add column "uiProjectIconSet" jsonb,
+                add column "sharedStoreCategories" jsonb;
+
             """.trimIndent(),
         )
     }
