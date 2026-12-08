@@ -17,6 +17,7 @@ import app.ehrenamtskarte.backend.db.entities.mayUpdateApplicationsInRegion
 import app.ehrenamtskarte.backend.db.entities.mayUpdateFreinetAgencyInformationInRegion
 import app.ehrenamtskarte.backend.db.entities.mayUpdateSettingsInRegion
 import app.ehrenamtskarte.backend.db.entities.mayUpdateStoresInProject
+import app.ehrenamtskarte.backend.db.entities.mayViewAllProjects
 import app.ehrenamtskarte.backend.db.entities.mayViewApiMetadataInProject
 import app.ehrenamtskarte.backend.db.entities.mayViewApplicationsInRegion
 import app.ehrenamtskarte.backend.db.entities.mayViewCardStatisticsInProject
@@ -198,6 +199,23 @@ internal class AuthorizerTest : IntegrationTest() {
             assertFalse(koblenzRegionManager.mayViewUsersInProject(koblenzId))
             assertFalse(nuernbergStoreManager.mayViewUsersInProject(nuernbergId))
             assertFalse(projectCreator.mayViewUsersInProject(bayernId))
+        }
+    }
+
+    @Test
+    fun testMayViewAllProjects() {
+        transaction {
+            assertTrue(projectCreator.mayViewAllProjects())
+
+            assertFalse(bayernProjectAdmin.mayViewAllProjects())
+            assertFalse(bayernRegionAdmin.mayViewAllProjects())
+            assertFalse(bayernRegionManager.mayViewAllProjects())
+            assertFalse(bayernExternalUser.mayViewAllProjects())
+            assertFalse(koblenzProjectAdmin.mayViewAllProjects())
+            assertFalse(koblenzRegionAdmin.mayViewAllProjects())
+            assertFalse(koblenzRegionManager.mayViewAllProjects())
+            assertFalse(nuernbergProjectAdmin.mayViewAllProjects())
+            assertFalse(nuernbergStoreManager.mayViewAllProjects())
         }
     }
 

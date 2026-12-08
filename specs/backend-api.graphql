@@ -74,6 +74,7 @@ type Address {
 type Administrator {
   email: String!
   id: Int!
+  project: String
   region: Region
   regionId: Int
   role: Role!
@@ -286,6 +287,10 @@ type PhysicalStore {
   storeId: Int!
 }
 
+type Project {
+  project: String!
+}
+
 type Query {
   "Returns accepting stores in the given project queried by physical store ids."
   acceptingStoresByPhysicalStoreIdsInProject(physicalStoreIds: [Int!]!, project: String!): [AcceptingStoreV2!]!
@@ -317,6 +322,8 @@ type Query {
   getHashingPepper: String!
   "Get the notification settings of the authenticated administrator"
   getNotificationSettings: NotificationSettings!
+  "Returns all projects. This query requires the role PROJECT_CREATOR."
+  getProjects: [Project!]!
   "Returns all administrators in a project. This query requires the role PROJECT_ADMIN."
   getUsersInProject: [Administrator!]!
   "Returns all administrators in a region. This query requires the role REGION_ADMIN or PROJECT_ADMIN."

@@ -108,6 +108,8 @@ fun AdministratorEntity.mayUpdateSettingsInRegion(regionId: Int): Boolean =
 fun AdministratorEntity.mayViewUsersInProject(projectId: Int): Boolean =
     isInProject(projectId) && hasRole(Role.PROJECT_ADMIN)
 
+fun AdministratorEntity.mayViewAllProjects(): Boolean = hasRole(Role.PROJECT_CREATOR)
+
 fun AdministratorEntity.mayViewUsersInRegion(region: RegionEntity): Boolean =
     mayViewUsersInProject(region.projectId.value) ||
         (hasRole(Role.REGION_ADMIN) && isInRegion(region.id.value))
