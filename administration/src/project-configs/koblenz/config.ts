@@ -37,7 +37,7 @@ export const config: ProjectConfig = {
   dataPrivacyHeadline:
     'Datenschutzerklärung für die Nutzung und Aktivierung des digitalen KoblenzPasses',
   dataPrivacyContent: DataPrivacyBaseText,
-  timezone: 'Europe/Berlin',
+  defaultTimezone: 'Europe/Berlin',
   pdf: {
     title: 'KoblenzPass',
     templatePath: pdfTemplate,

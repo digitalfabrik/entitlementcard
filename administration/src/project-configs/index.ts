@@ -44,7 +44,13 @@ export type ProjectConfig = {
   dataPrivacyContent: () => ReactElement
   dataPrivacyAdditionalBaseContent?: () => ReactElement
   pdf: PdfConfig
-  timezone: string
+
+  /**
+   * The default timezone for interpreting under-specified time/date data
+   *
+   * TODO Load from `project.adminTimeZoneDefault`
+   */
+  defaultTimezone: string
   activityLogConfig?: ActivityLogConfig
   activation?: {
     activationText: (

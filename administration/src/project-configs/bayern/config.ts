@@ -98,7 +98,7 @@ export const config: ProjectConfig = {
     activationText: ActivationText,
     downloadLink: 'https://download.bayern.ehrenamtskarte.app/',
   },
-  timezone: 'Europe/Berlin',
+  defaultTimezone: 'Europe/Berlin',
   pdf: {
     title: 'Ehrenamtskarten',
     templatePath: pdfTemplate,

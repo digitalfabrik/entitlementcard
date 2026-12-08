@@ -33,7 +33,7 @@ export const config: ProjectConfig = {
   dataPrivacyHeadline:
     'Datenschutzerklärung für die Nutzung und Beantragung der digitalen Berechtigungskarte',
   dataPrivacyContent: DataPrivacyBaseText,
-  timezone: 'Europe/Berlin',
+  defaultTimezone: 'Europe/Berlin',
   pdf: bayernConfig.pdf,
   csvExport: {
     enabled: false,

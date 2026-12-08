@@ -51,7 +51,7 @@ export const config: ProjectConfig = {
   dataPrivacyHeadline:
     'Datenschutzerklärung für die Nutzung und Beantragung des digitalen Nürnberg-Pass',
   dataPrivacyContent: DataPrivacyBaseText,
-  timezone: 'Europe/Berlin',
+  defaultTimezone: 'Europe/Berlin',
   activityLogConfig: {
     columnNames: ['Erstellt', 'Name', 'Pass-ID', 'Geburtstag', 'Gültig bis'],
     renderLogEntry: ActivityLogEntry,
