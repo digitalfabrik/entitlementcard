@@ -25,23 +25,6 @@ import { config as nuernbergConfig } from './nuernberg/config'
 
 export type ProjectConfig = {
   activation?: {
-    activationText: (
-      /**
-       * Always called with {ProjectConfig.name}
-       */
-      applicationName: string,
-
-      /**
-       * Always called with {ProjectConfig.downloadLink}
-       */
-      downloadLink: string,
-
-      /**
-       * Always called with {src/cards/getCustomDeepLinkFromActivationCode.ts#getCustomSchemeDeepLinkFromCode}
-       */
-      deepLink: string,
-      t: TFunction,
-    ) => ReactElement
     /**
      * TODO Load from `project.appDownloadLink`
      */

@@ -95,7 +95,6 @@ export const config: ProjectConfig = {
   dataPrivacyContent: DataPrivacyBaseText,
   dataPrivacyAdditionalBaseContent: DataPrivacyAdditionalBaseText,
   activation: {
-    activationText: ActivationText,
     downloadLink: 'https://download.bayern.ehrenamtskarte.app/',
   },
   defaultTimezone: 'Europe/Berlin',

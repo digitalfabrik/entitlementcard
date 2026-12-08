@@ -71,7 +71,6 @@ export const config: ProjectConfig = {
     enabled: false,
   },
   activation: {
-    activationText: ActivationText,
     downloadLink: 'https://download.koblenz.sozialpass.app/',
   },
   cardStatistics: { enabled: false },
