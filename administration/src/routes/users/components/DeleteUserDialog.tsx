@@ -19,7 +19,7 @@ const DeleteUserDialog = ({
   onSuccess,
 }: {
   onClose: () => void
-  selectedUser: Pick<Administrator, 'id' | 'email' | 'role' | 'regionId'> | null
+  selectedUser: Pick<Administrator, 'id' | 'email' | 'role'> | null
   onSuccess: () => void
 }): ReactElement => {
   const { enqueueSnackbar } = useSnackbar()

@@ -745,6 +745,8 @@
     "selectRole": "Rolle auswählen",
     "noRoleError": "Bitte wählen Sie eine Rolle aus.",
     "noRegionError": "Bitte wählen Sie eine Region aus.",
+    "selectProject": "Projekt auswählen",
+    "noProjectError": "Bitte wählen Sie ein Projekt aus.",
     "edit": "Bearbeiten",
     "youCanChangeYourOwnPassword": "Sie können Ihr eigenes Passwort in den",
     "userSettings": "Benutzereinstellungen",

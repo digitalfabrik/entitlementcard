@@ -3,11 +3,13 @@ mutation createAdministrator(
   $regionId: Int
   $role: Role!
   $sendWelcomeMail: Boolean!
+  $project: String
 ) {
   result: createAdministrator(
     email: $email
     regionId: $regionId
     role: $role
     sendWelcomeMail: $sendWelcomeMail
+    project: $project
   )
 }
