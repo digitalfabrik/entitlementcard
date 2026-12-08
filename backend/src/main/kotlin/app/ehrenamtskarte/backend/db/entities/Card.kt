@@ -36,7 +36,7 @@ object Cards : IntIdTable() {
     val cardInfoHash = binary("cardInfoHash", CARD_INFO_HASH_LENGTH).uniqueIndex()
     val codeType = enumeration("codeType", CodeType::class)
     val firstActivationDate = timestamp("firstActivationDate").nullable()
-    val entitlementId = reference("entitlementId", UserEntitlements).nullable()
+    val entitlementId = reference("entitlementId", UserEntitlements).nullable().index("cards_entitlementid_idx")
 
     // startDay describes the first day on which the card is valid.
     // If this field is null, the card is valid until `expirationDay` without explicitly stating when the validity

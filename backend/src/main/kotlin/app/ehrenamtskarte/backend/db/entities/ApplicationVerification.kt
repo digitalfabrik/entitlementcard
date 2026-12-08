@@ -3,6 +3,7 @@ package app.ehrenamtskarte.backend.db.entities
 import org.jetbrains.exposed.v1.core.and
 import org.jetbrains.exposed.v1.core.dao.id.EntityID
 import org.jetbrains.exposed.v1.core.dao.id.IntIdTable
+import org.jetbrains.exposed.v1.core.inList
 import org.jetbrains.exposed.v1.core.isNotNull
 import org.jetbrains.exposed.v1.core.not
 import org.jetbrains.exposed.v1.dao.IntEntity
@@ -28,6 +29,9 @@ object ApplicationVerifications : IntIdTable() {
         ApplicationVerificationExternalSource::class,
     )
         .default(ApplicationVerificationExternalSource.NONE)
+        .check("applicationverifications_automaticSource_check") {
+            it inList ApplicationVerificationExternalSource.entries
+        }
 
     init {
         check("notVerifiedAndRejected") {
