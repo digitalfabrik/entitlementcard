@@ -37,6 +37,25 @@ class V0038_AddProjectConfig : Migration() {
                 foreign key ("modifiedByAdministratorId") references "administrators"("id") 
                 on update restrict 
                 on delete restrict;
+            -- Only one NULL value for language allowed
+            create unique index "projectversionedtexts__uidx" 
+                on "projectversionedtexts" ("projectId", "label", "version", "language")
+                nulls not distinct;
+
+            alter table "projects"
+                add column "type" varchar,
+                add column "adminUiBaseUrl" text,
+                add column "adminTimeZoneDefault" character varying(32),
+                add column "appDownloadLink" text,
+                add column "appMapConfig" jsonb,
+                add column "appTheme" jsonb,
+                add column "sharedAppLocales" jsonb,
+                add column "uiProjectIconSet" jsonb,
+                add column "sharedStoreCategories" jsonb;
+                
+            update "projects" set "type" = 'individual';
+            alter table "projects" alter column "type" set not null;
+
             """.trimIndent(),
         )
     }
