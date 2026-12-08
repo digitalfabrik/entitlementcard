@@ -208,8 +208,8 @@ type Mutation {
   approveApplicationStatus(applicationId: Int!): ApplicationAdmin!
   "Changes an administrator's password"
   changePassword(currentPassword: String!, email: String!, newPassword: String!): Boolean!
-  "Creates a new administrator"
-  createAdministrator(email: String!, regionId: Int, role: Role!, sendWelcomeMail: Boolean!): Boolean!
+  "Creates a new administrator. The project defaults to the project of the requesting administrator. Only administrators without a project (PROJECT_CREATOR) have to pass it."
+  createAdministrator(email: String!, project: String, regionId: Int, role: Role!, sendWelcomeMail: Boolean!): Boolean!
   "Creates a new api token for user import endpoint"
   createApiToken(expiresIn: Int!): String!
   "Creates a new digital entitlementcard from self-service portal"
@@ -322,6 +322,8 @@ type Query {
   getHashingPepper: String!
   "Get the notification settings of the authenticated administrator"
   getNotificationSettings: NotificationSettings!
+  "Returns the project admins of all projects. This query requires the role PROJECT_CREATOR."
+  getProjectAdmins: [Administrator!]!
   "Returns all projects. This query requires the role PROJECT_CREATOR."
   getProjects: [Project!]!
   "Returns all administrators in a project. This query requires the role PROJECT_ADMIN."

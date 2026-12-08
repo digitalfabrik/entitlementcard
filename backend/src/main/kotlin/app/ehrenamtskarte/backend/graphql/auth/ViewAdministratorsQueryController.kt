@@ -2,11 +2,14 @@ package app.ehrenamtskarte.backend.graphql.auth
 
 import app.ehrenamtskarte.backend.db.entities.AdministratorEntity
 import app.ehrenamtskarte.backend.db.entities.Administrators
+import app.ehrenamtskarte.backend.db.entities.Projects
 import app.ehrenamtskarte.backend.db.entities.RegionEntity
 import app.ehrenamtskarte.backend.db.entities.Regions
+import app.ehrenamtskarte.backend.db.entities.mayViewProjectAdminsOfAllProjects
 import app.ehrenamtskarte.backend.db.entities.mayViewUsersInProject
 import app.ehrenamtskarte.backend.db.entities.mayViewUsersInRegion
 import app.ehrenamtskarte.backend.graphql.auth.types.Administrator
+import app.ehrenamtskarte.backend.graphql.auth.types.Role
 import app.ehrenamtskarte.backend.graphql.exceptions.RegionNotFoundException
 import app.ehrenamtskarte.backend.shared.exceptions.ForbiddenException
 import app.ehrenamtskarte.backend.shared.exceptions.UnauthorizedException
@@ -48,12 +51,30 @@ class ViewAdministratorsQueryController {
             if (!authContext.admin.mayViewUsersInProject(authContext.projectId)) {
                 throw ForbiddenException()
             }
-            val administrators = (Administrators leftJoin Regions)
+            (Administrators leftJoin Regions)
                 .select(Administrators.columns)
                 .where(Administrators.projectId eq authContext.projectId and not(Administrators.deleted))
                 .orderBy(Regions.name to SortOrder.ASC, Administrators.email to SortOrder.ASC)
-                .let { AdministratorEntity.wrapRows(it) }
-            administrators.map { Administrator.fromDbEntity(it) }
+                .map { Administrator.fromDbEntity(AdministratorEntity.wrapRow(it)) }
+        }
+    }
+
+    @GraphQLDescription(
+        "Returns the project admins of all projects. This query requires the role PROJECT_CREATOR.",
+    )
+    @QueryMapping
+    fun getProjectAdmins(dfe: DataFetchingEnvironment): List<Administrator> {
+        val authContext = dfe.requireAuthContext()
+
+        return transaction {
+            if (!authContext.admin.mayViewProjectAdminsOfAllProjects()) {
+                throw ForbiddenException()
+            }
+            (Administrators innerJoin Projects)
+                .select(Administrators.columns)
+                .where(Administrators.role eq Role.PROJECT_ADMIN.db_value and not(Administrators.deleted))
+                .orderBy(Projects.project to SortOrder.ASC, Administrators.email to SortOrder.ASC)
+                .map { Administrator.fromDbEntity(AdministratorEntity.wrapRow(it)) }
         }
     }
 
@@ -72,11 +93,10 @@ class ViewAdministratorsQueryController {
             if (!authContext.admin.mayViewUsersInRegion(region)) {
                 throw ForbiddenException()
             }
-            val administrators = AdministratorEntity
+            AdministratorEntity
                 .find { Administrators.regionId eq regionId and not(Administrators.deleted) }
                 .orderBy(Administrators.email to SortOrder.ASC)
-
-            administrators.map { Administrator.fromDbEntity(it) }
+                .map { Administrator.fromDbEntity(it) }
         }
     }
 }
