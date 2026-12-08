@@ -10,7 +10,7 @@ import DeleteUserDialog from './DeleteUserDialog'
 import EditUserDialog from './EditUserDialog'
 import RoleHelpButton from './RoleHelpButton'
 
-const StyledTable = styled('table')(({ theme }) => ({
+export const StyledTable = styled('table')(({ theme }) => ({
   borderSpacing: '0',
   '& tbody tr:hover': {
     backgroundColor: theme.palette.action.hover,
