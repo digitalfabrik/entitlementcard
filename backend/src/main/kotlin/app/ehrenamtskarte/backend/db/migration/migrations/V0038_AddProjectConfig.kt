@@ -15,7 +15,28 @@ class V0038_AddProjectConfig : Migration() {
         exec(
             """
             alter table "projects" rename column "project" to "label";
-            alter table "projects" add constraint "projects_label_unique" unique ("label");
+            alter table "projects" rename constraint "projects_project_unique" to "projects_label_unique";
+
+            create table "projectversionedtexts" (
+                "id" bigint generated always as identity primary key,
+                "projectId" integer not null,
+                "label" character varying(255) not null,
+                "version" bigint not null,
+                "modifiedAt" timestamp without time zone not null,
+                "modifiedByAdministratorId" integer not null,
+                "language" character varying(2),
+                "content" text not null
+            );
+            alter table "projectversionedtexts" 
+                add constraint "fk_versionedtexts_projectid__id" 
+                foreign key ("projectId") references "projects"("id") 
+                on update restrict 
+                on delete restrict;
+            alter table "projectversionedtexts" 
+                add constraint "fk_versionedtexts_modifiedbyadministratorid__id" 
+                foreign key ("modifiedByAdministratorId") references "administrators"("id") 
+                on update restrict 
+                on delete restrict;
             """.trimIndent(),
         )
     }
