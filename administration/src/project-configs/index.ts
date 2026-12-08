@@ -26,41 +26,70 @@ import { config as nuernbergConfig } from './nuernberg/config'
 import { config as showcaseConfig } from './showcase/config'
 
 export type ProjectConfig = {
-  name: string
-  colorPalette: PaletteOptions
-  projectId: string
-  publisherText: string
+  activation?: {
+    activationText: (
+      /**
+       * Always called with {ProjectConfig.name}
+       */
+      applicationName: string,
+
+      /**
+       * Always called with {ProjectConfig.downloadLink}
+       */
+      downloadLink: string,
+
+      /**
+       * Always called with {src/cards/getCustomDeepLinkFromActivationCode.ts#getCustomSchemeDeepLinkFromCode}
+       */
+      deepLink: string,
+      t: TFunction,
+    ) => ReactElement
+    /**
+     * TODO Load from `project.appDownloadLink`
+     */
+    downloadLink: string
+  }
+
+  /**
+   * TODO Load from `project.adminActivityLogConfig`
+   */
+  activityLogConfig?: ActivityLogConfig
+
   applicationFeature?: {
     applicationJsonToPersonalData: (
       json: JsonField<'Array'>,
     ) => { forenames?: string; surname?: string } | null
     applicationJsonToCardQuery: (json: JsonField<'Array'>) => string | null
+
+    /**
+     * TODO Load from `project config.adminApiRemoteAccess`
+     */
     applicationUsableWithApiToken: boolean
+
+    /**
+     * TODO Load from `project config.adminApplicationCsvExport`
+     */
     csvExport: boolean
   }
-  staticQrCodesEnabled: boolean
-  card: CardConfig
-  dataPrivacyHeadline: string
-  dataPrivacyContent: () => ReactElement
-  dataPrivacyAdditionalBaseContent?: () => ReactElement
-  pdf: PdfConfig
 
   /**
-   * The default timezone for interpreting under-specified time/date data
-   *
-   * TODO Load from `project.adminTimeZoneDefault`
+   * TODO Load from `project.adminCardConfig`
    */
-  defaultTimezone: string
-  activityLogConfig?: ActivityLogConfig
-  activation?: {
-    activationText: (
-      applicationName: string,
-      downloadLink: string,
-      deepLink: string,
-      t: TFunction,
-    ) => ReactElement
-    downloadLink: string
-  }
+  card: CardConfig
+
+  /**
+   * TODO Load from `project.adminCardCreation`
+   */
+  cardCreation: boolean
+
+  /**
+   * TODO Load from `project.adminCardStatistics`
+   */
+  cardStatistics: CardStatistics
+
+  /** Color palette for the admin */
+  colorPalette: PaletteOptions
+
   csvExport:
     | {
         enabled: true
@@ -70,18 +99,79 @@ export type ProjectConfig = {
     | {
         enabled: false
       }
-  cardStatistics: CardStatistics
+
+  /**
+   * TODO Redundant with `project.sharedDataPrivacyContent`
+   */
+  dataPrivacyAdditionalBaseContent?: () => ReactElement
+
+  /**
+   * TODO Load from `project.sharedDataPrivacyContent`
+   */
+  dataPrivacyContent: () => ReactElement
+
+  /**
+   * TODO Load from `project.sharedDataPrivacyHeadline`
+   */
+  dataPrivacyHeadline: string
+
+  /**
+   * The default timezone for interpreting under-specified time/date data
+   *
+   * TODO Load from `project.adminTimeZoneDefault`
+   */
+  defaultTimezone: string
 
   /**
    * TODO Load from `project.adminFreinetCsvImportEnabled`
    */
   freinetEnabled: boolean
-  cardCreation: boolean
-  selfServiceEnabled: boolean
-  storesManagement: StoresManagementConfig
-  userImportApiEnabled: boolean
-  showBirthdayExtensionHint: boolean
+
+  /** Supported admin locales */
   locales: string[]
+
+  /**
+   * TODO Load from `projectConfig.uiName`
+   */
+  name: string
+
+  /** PDF render config */
+  pdf: PdfConfig
+
+  /**
+   * TODO Re-evaluate the need for this
+   */
+  projectId: string
+
+  /**
+   * TODO Load from `project.sharedPublisherText`
+   */
+  publisherText: string
+
+  /**
+   * TODO Load from `project.adminCardSelfService`
+   */
+  selfServiceEnabled: boolean
+
+  /**
+   * TODO Load from `project.adminCardExtensionsConfig`
+   */
+  showBirthdayExtensionHint: boolean
+
+  /**
+   * TODO Load from `project config.adminStaticQrCode`
+   */
+  staticQrCodesEnabled: boolean
+
+  /**
+   * TODO Load from `project.adminStoreManagement`
+   */
+  storesManagement: StoresManagementConfig
+
+  /**
+   * TODO Load from `project.adminUserImportApi`
+   */
+  userImportApiEnabled: boolean
 }
 
 /**
@@ -153,13 +243,31 @@ export type InfoParams = {
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 export type CardConfig<T extends readonly Extension<any>[] = readonly Extension<any>[]> = {
+  /**
+   * TODO Load from `project.adminCardCvsImportConfig.defaultNameColumnName`
+   */
   nameColumnName: string
+  /**
+   * TODO Load from `project.adminCardCvsImportConfig.defaultExpiryColumnName`
+   */
   expiryColumnName: string
+  /**
+   * TODO Load from `project.adminCardCvsImportConfig.adminCardExtensionsConfig`
+   */
   extensionColumnNames: (string | null)[]
+  /**
+   * TODO Load from `project.adminCardConfig.defaultValidity`
+   */
   defaultValidity: Temporal.Duration
+  /**
+   * TODO Load from `project.adminCvsDefaults.adminCardExtensionsConfig`
+   */
   extensions: T
 }
 
+/**
+ * Move this into admin theme
+ */
 export type StatisticsTheme = {
   colorCardCreated: string
   colorActivatedCard: string
@@ -170,6 +278,9 @@ export type StatisticsTheme = {
 export type CardStatistics =
   | {
       enabled: true
+      /**
+       * We ditch this and incorporate it in the admin theme
+       */
       theme: StatisticsTheme
     }
   | {
