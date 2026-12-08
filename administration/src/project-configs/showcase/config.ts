@@ -39,8 +39,7 @@ export const config: ProjectConfig = {
     enabled: false,
   },
   cardStatistics: { enabled: false },
-  freinetCSVImportEnabled: true,
-  freinetDataTransferEnabled: false,
+  freinetEnabled: true,
   cardCreation: true,
   selfServiceEnabled: false,
   storesManagement: {

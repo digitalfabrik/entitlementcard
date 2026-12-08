@@ -65,8 +65,11 @@ export type ProjectConfig = {
         enabled: false
       }
   cardStatistics: CardStatistics
-  freinetCSVImportEnabled: boolean
-  freinetDataTransferEnabled: boolean
+
+  /**
+   * TODO Load from `project.adminFreinetCsvImportEnabled`
+   */
+  freinetEnabled: boolean
   cardCreation: boolean
   selfServiceEnabled: boolean
   storesManagement: StoresManagementConfig

@@ -125,8 +125,7 @@ export const config: ProjectConfig = {
       colorActivatedGoldenCard: '#EFBF04',
     },
   },
-  freinetCSVImportEnabled: true,
-  freinetDataTransferEnabled: true,
+  freinetEnabled: true,
   cardCreation: true,
   selfServiceEnabled: false,
   storesManagement: {
