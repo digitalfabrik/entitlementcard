@@ -1,0 +1,8 @@
+query getProjectAdmins {
+  users: getProjectAdmins {
+    id
+    email
+    project
+    role
+  }
+}
