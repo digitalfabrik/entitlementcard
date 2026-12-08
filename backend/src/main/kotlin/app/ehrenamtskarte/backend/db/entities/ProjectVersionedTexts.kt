@@ -46,12 +46,6 @@ enum class ProjectVersionTextLabel(override val dbValue: String) : EnumerationWi
     PublisherText("publisher.text"),
 
     /**
-     * Generic sender name for messages/emails
-     * Originally [app.ehrenamtskarte.backend.config.ProjectConfig.administrationName].
-     */
-    SenderName("sender.name"),
-
-    /**
      * Generic sender signature for messages/emails
      * Originally: [app.ehrenamtskarte.backend.config.ProjectConfig.emailSignature]
      */
