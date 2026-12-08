@@ -126,6 +126,7 @@ const ManageProjectAdmins = () => {
       <ProjectAdminsTable
         projects={projectsQueryResult.data.projects}
         projectAdmins={projectAdminsQueryResult.data.users}
+        refetch={() => projectAdminsQuery({ requestPolicy: 'network-only' })}
       />
     </UsersTableContainer>
   )
