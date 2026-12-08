@@ -113,6 +113,7 @@ dependencies {
     implementation(libs.jetbrains.exposed.jdbc)
     implementation(libs.jetbrains.exposed.java.time)
     implementation(libs.jetbrains.exposed.json)
+    implementation(libs.jetbrains.exposed.migration.jdbc)
     implementation(libs.jetbrains.exposed.kotlin.datetime)
     implementation(libs.jetbrains.kotlin.reflect)
     implementation(libs.jetbrains.kotlinx.coroutines.reactor)
