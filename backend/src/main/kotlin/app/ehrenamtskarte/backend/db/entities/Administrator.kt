@@ -154,6 +154,9 @@ fun AdministratorEntity.mayEditUser(
     newAdminRole: Role,
     newAdminRegion: RegionEntity?,
 ): Boolean {
+    if (hasRole(Role.PROJECT_CREATOR)) {
+        return existingAdmin.hasRole(Role.PROJECT_ADMIN) && newAdminRole == Role.PROJECT_ADMIN && newAdminRegion == null
+    }
     if (!isInProject(newAdminProjectId) ||
         !existingAdmin.isInProject(newAdminProjectId) ||
         newAdminRole in setOf(Role.NO_RIGHTS, Role.PROJECT_CREATOR)

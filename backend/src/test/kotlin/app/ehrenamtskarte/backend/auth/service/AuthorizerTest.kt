@@ -413,9 +413,20 @@ internal class AuthorizerTest : IntegrationTest() {
                     null,
                 ),
             )
-            assertFalse(projectCreator.mayEditUser(bayernRegionAdmin, bayernId, Role.REGION_ADMIN, bayernRegion))
             assertFalse(bayernProjectAdmin.mayEditUser(bayernRegionAdmin, bayernId, Role.PROJECT_CREATOR, null))
             assertFalse(bayernProjectAdmin.mayEditUser(projectCreator, bayernId, Role.PROJECT_ADMIN, null))
+
+            assertTrue(projectCreator.mayEditUser(bayernProjectAdmin, bayernId, Role.PROJECT_ADMIN, null))
+            assertTrue(projectCreator.mayEditUser(koblenzProjectAdmin, koblenzId, Role.PROJECT_ADMIN, null))
+            assertTrue(projectCreator.mayEditUser(nuernbergProjectAdmin, nuernbergId, Role.PROJECT_ADMIN, null))
+            assertFalse(projectCreator.mayEditUser(bayernProjectAdmin, bayernId, Role.REGION_ADMIN, bayernRegion))
+            assertFalse(projectCreator.mayEditUser(bayernProjectAdmin, bayernId, Role.PROJECT_STORE_MANAGER, null))
+            assertFalse(projectCreator.mayEditUser(bayernProjectAdmin, bayernId, Role.PROJECT_CREATOR, null))
+            assertFalse(projectCreator.mayEditUser(bayernProjectAdmin, bayernId, Role.NO_RIGHTS, null))
+            assertFalse(projectCreator.mayEditUser(bayernRegionAdmin, bayernId, Role.REGION_ADMIN, bayernRegion))
+            assertFalse(projectCreator.mayEditUser(bayernRegionAdmin, bayernId, Role.PROJECT_ADMIN, null))
+            assertFalse(projectCreator.mayEditUser(nuernbergStoreManager, nuernbergId, Role.PROJECT_ADMIN, null))
+            assertFalse(projectCreator.mayEditUser(projectCreator, bayernId, Role.PROJECT_ADMIN, null))
         }
     }
 

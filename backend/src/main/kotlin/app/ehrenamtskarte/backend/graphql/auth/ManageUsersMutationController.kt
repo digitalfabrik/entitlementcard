@@ -89,9 +89,11 @@ class ManageUsersMutationController(
 
         transaction {
             val adminToEdit = AdministratorEntity.findById(adminId) ?: throw UnauthorizedException()
-            val newRegion = newRegionId?.let { RegionsRepository.findByIdInProject(authContext.project, it) }
 
-            if (!authContext.admin.mayEditUser(adminToEdit, authContext.projectId, newRole, newRegion)) {
+            val adminToEditProject = adminToEdit.project ?: throw ForbiddenException()
+            val newRegion = newRegionId?.let { RegionsRepository.findByIdInProject(adminToEditProject.project, it) }
+
+            if (!authContext.admin.mayEditUser(adminToEdit, adminToEditProject.id.value, newRole, newRegion)) {
                 throw ForbiddenException()
             }
 
