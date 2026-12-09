@@ -99,10 +99,13 @@ platform :android do
 
       tasks = ["bundle", "assemble"]
 
+    # Release builds use the production environment flavor, e.g. bundleBayernProductionRelease
+    flavor = "#{build_config_name.capitalize}Production"
+
     tasks.each do |task|
       gradle(
         task: task,
-        flavor: build_config_name,
+        flavor: flavor,
         flags: " -Ptarget=lib/main.dart -Pdart-defines=#{env_prod}",
         build_type: "Release",
         properties: {

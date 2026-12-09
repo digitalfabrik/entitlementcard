@@ -255,8 +255,8 @@ jobs:
                     - ~/.gradle/wrapper
             - run:
                 command: |
-                    mv build/app/outputs/bundle/<< parameters.build_config >>Release/app-<< parameters.build_config >>-release.aab ~/attached_workspace/<< parameters.build_config >>.aab
-                    mv build/app/outputs/apk/<< parameters.build_config >>/release/app-<< parameters.build_config >>-release.apk ~/attached_workspace/<< parameters.build_config >>.apk
+                    mv build/app/outputs/bundle/<< parameters.build_config >>ProductionRelease/app-<< parameters.build_config >>-production-release.aab ~/attached_workspace/<< parameters.build_config >>.aab
+                    mv build/app/outputs/apk/<< parameters.build_config >>Production/release/app-<< parameters.build_config >>-production-release.apk ~/attached_workspace/<< parameters.build_config >>.apk
                 name: Move artifacts
             - persist_to_workspace:
                 paths:
@@ -471,7 +471,7 @@ jobs:
                 name: Analyze and lint
             - run:
                 command: |
-                    mise x -- flutter test --no-pub --reporter=expanded
+                    mise x -- flutter test --no-pub --reporter=expanded --flavor bayernDev
                     mise x -- flutter packages test pubs/df_build_config
                 name: Test
             - notify
