@@ -18,6 +18,12 @@ enum class ProjectType(override val dbValue: String) : EnumerationWithDbValue {
     Collective("collective"),
 }
 
+enum class ProjectState(override val dbValue: String) : EnumerationWithDbValue {
+    Onboarding("onboarding"),
+    Active("active"),
+    Offboarding("offboarding"),
+}
+
 object Projects : IntIdTable() {
     /**
      * Generic short identifier, like `bayern.ehrenamtskarte.app` (renamed to label to not clash with `id`)
@@ -34,6 +40,8 @@ object Projects : IntIdTable() {
     /** The project type */
     val type = enumerationByValue<ProjectType>("type")
 
+    /** Whether the project is active for end users */
+    val state = enumerationByValue<ProjectState>("state")
 
     // admin
 
@@ -106,6 +114,7 @@ class ProjectEntity(id: EntityID<Int>) : IntEntity(id) {
 
     var label by Projects.label
     var type by Projects.type
+    var state by Projects.state
 
     var adminUiBaseUrl by Projects.adminUiBaseUrl
     var adminTimeZoneDefault by Projects.adminTimeZoneDefault
