@@ -26,6 +26,14 @@ data class ProjectConfig(
      */
     val id: String,
     /**
+     * Enable remote usage of the admin API with access tokens
+     *
+     * TODO Update server config for bayern, then actually check for this flag
+     *
+     * Originally `administration:ProjectConfig.applicationFeature.applicationUsableWithApiToken`
+     */
+    val apiRemoteAccess: Boolean = false,
+    /**
      * Now: [app.ehrenamtskarte.backend.db.data.EakStoresImporterConfig00.importUrl]
      */
     val importUrl: String,

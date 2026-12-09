@@ -20,6 +20,7 @@ server:
 matomoUrl: http://localhost:5003/matomo.php
 projects:
   - id: bayern.ehrenamtskarte.app
+    apiRemoteAccess: true
     importUrl: https://www.ehrenamt.bayern.de/xml-json/app-daten.xml
     filteredStoresOutput: /var/archive-data/filtered_stores.csv
     importLogFilePath: /var/archive-data/import_result.csv
