@@ -44,6 +44,7 @@ class V0038_AddProjectConfig : Migration() {
 
             alter table "projects"
                 add column "type" varchar,
+                add column "state" character varying,
                 add column "adminUiBaseUrl" text,
                 add column "adminTimeZoneDefault" character varying(32),
                 add column "appDownloadLink" text,
@@ -54,6 +55,9 @@ class V0038_AddProjectConfig : Migration() {
                 
             update "projects" set "type" = 'individual';
             alter table "projects" alter column "type" set not null;
+            
+            update "projects" set "state" = 'active';
+            alter table "projects" alter column "state" set not null;
 
             """.trimIndent(),
         )
