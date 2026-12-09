@@ -1,6 +1,6 @@
 package app.ehrenamtskarte.backend.graphql.cards.types
 
-import java.time.Instant
+import kotlin.time.Clock
 
 @Suppress("ktlint:standard:enum-entry-name-case")
 enum class ActivationState {
@@ -15,5 +15,5 @@ enum class ActivationState {
 data class CardActivationResultModel(
     val activationState: ActivationState,
     val totpSecret: String? = null,
-    val activationTimeStamp: String = Instant.now().toString(),
+    val activationTimeStamp: String = Clock.System.now().toString(),
 )

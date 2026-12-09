@@ -4,8 +4,11 @@ import app.ehrenamtskarte.backend.graphql.application.types.primitives.DateInput
 import app.ehrenamtskarte.backend.graphql.application.types.primitives.EmailInput
 import app.ehrenamtskarte.backend.graphql.application.types.primitives.ShortTextInput
 import app.ehrenamtskarte.backend.graphql.exceptions.InvalidJsonException
-import java.time.LocalDate
-import java.time.ZoneId
+import kotlinx.datetime.DateTimeUnit
+import kotlinx.datetime.TimeZone
+import kotlinx.datetime.minus
+import kotlinx.datetime.todayIn
+import kotlin.time.Clock
 
 data class PersonalData(
     val salutation: ShortTextInput? = null,
@@ -17,8 +20,8 @@ data class PersonalData(
     val emailAddress: EmailInput,
 ) : JsonFieldSerializable {
     init {
-        val maximumBirthDate = LocalDate.now(ZoneId.of("Europe/Berlin")).minusYears(16)
-        if (maximumBirthDate.isBefore(dateOfBirth.getDate())) {
+        val maximumBirthDate = Clock.System.todayIn(TimeZone.of("Europe/Berlin")).minus(16, DateTimeUnit.YEAR)
+        if (maximumBirthDate < dateOfBirth.getDate()) {
             throw InvalidJsonException("Date of birth must be at least 16 years ago.")
         }
     }
