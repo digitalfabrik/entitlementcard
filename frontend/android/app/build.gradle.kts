@@ -9,10 +9,25 @@ plugins {
     id("idea")
 }
 
-private val buildConfigs = listOf(
+/**
+ * First flavor dimension `project`: The whitelabel project, which is also the name of the build config in
+ * `/build-configs`.
+ */
+private val projects = listOf(
     "bayern",
     "nuernberg",
     "koblenz",
+)
+
+/**
+ * Second flavor dimension `environment`: The deployment environment the app is built for.
+ * Maps the environment name to its application ID suffix. Production keeps the store application IDs.
+ * Keep in sync with `lib/configuration/flavors.dart` and the iOS build configurations/schemes.
+ */
+private val environments = mapOf(
+    "dev" to ".dev",
+    "staging" to ".staging",
+    "production" to "",
 )
 
 idea {
@@ -64,11 +79,13 @@ android {
         targetCompatibility = JavaVersion.VERSION_17
     }
 
-    flavorDimensions.add("buildConfig")
+    // Variants are named <project><Environment><BuildType>, e.g. bayernDevDebug or koblenzProductionRelease.
+    flavorDimensions.addAll(listOf("project", "environment"))
 
     productFlavors {
-        buildConfigs.forEach { buildConfigName ->
+        projects.forEach { buildConfigName ->
             create(buildConfigName) {
+                dimension = "project"
                 val buildConfig = readBuildConfig(buildConfigName)
 
                 applicationId = buildConfig.applicationId
@@ -77,6 +94,14 @@ android {
                 // noinspection WrongGradleMethod
                 readResValues(buildConfigName).forEach {
                     resValue(it.type, it.name, it.value)
+                }
+            }
+        }
+        environments.forEach { (environmentName, applicationIdSuffix) ->
+            create(environmentName) {
+                dimension = "environment"
+                if (applicationIdSuffix.isNotEmpty()) {
+                    this.applicationIdSuffix = applicationIdSuffix
                 }
             }
         }
@@ -146,13 +171,13 @@ android {
     }
 
     androidComponents {
-        buildConfigs.forEach { buildConfigName ->
-            onVariants(selector().withFlavor("buildConfig", buildConfigName)) { variant ->
+        projects.forEach { buildConfigName ->
+            onVariants(selector().withFlavor("project", buildConfigName)) { variant ->
                 val buildConfig = readBuildConfig(buildConfigName)
                 if (buildConfig.buildFeatures.excludeX86) {
                     // Verify this using:
-                    // unzip -l frontend/build/app/outputs/apk/Bayern/debug/app-Bayern-debug.apk | grep x86
-                    // unzip -l frontend/build/app/outputs/apk/Nuernberg/debug/app-Nuernberg-debug.apk | grep x86
+                    // unzip -l frontend/build/app/outputs/apk/bayernDev/debug/app-bayern-dev-debug.apk | grep x86
+                    // unzip -l frontend/build/app/outputs/apk/nuernbergDev/debug/app-nuernberg-dev-debug.apk | grep x86
                     variant.packaging.jniLibs.excludes.add("**/lib/x86**")
                 }
                 if (buildConfig.buildFeatures.excludeLocationPlayServices) {
@@ -180,12 +205,12 @@ dependencies {
     api("org.jetbrains.kotlinx:kotlinx-serialization-json:1.13.0")
 }
 
-/** Add checks verifying that the correct build config is used for the specified flavor. */
+/** Add checks verifying that the correct build config is used for the project of the specified flavor. */
 fun setupChecksForBuildConfig() {
     tasks.register("checkBuildConfig") {
-        doFirst { throw GradleException("No flavor specified!") }
+        doFirst { throw GradleException("No project flavor specified!") }
     }
-    buildConfigs.forEach { buildConfigName ->
+    projects.forEach { buildConfigName ->
         tasks.register("checkBuildConfig" + buildConfigName.capitalizeUS()) {
             doFirst { assertBuildRunnerWasRunCorrectly(buildConfigName) }
             mustRunAfter("checkBuildConfig")
@@ -199,8 +224,10 @@ fun setupChecksForBuildConfig() {
     }
     tasks.whenTaskAdded {
         if (name.startsWith("assemble")) {
-            val buildConfigName = removeSuffixes(name.substring("assemble".length))
-            dependsOn("checkBuildConfig" + buildConfigName.capitalizeUS())
+            // e.g. assembleBayernDevDebug -> BayernDev -> Bayern
+            val flavorName = removeSuffixes(name.substring("assemble".length))
+            val buildConfigName = projects.map { it.capitalizeUS() }.find { flavorName.startsWith(it) }
+            dependsOn("checkBuildConfig" + (buildConfigName ?: ""))
         }
     }
 }
