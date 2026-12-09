@@ -12,7 +12,7 @@ import org.jetbrains.exposed.v1.jdbc.exists
 import org.jetbrains.exposed.v1.jdbc.transactions.transaction
 import org.jetbrains.exposed.v1.jdbc.vendors.currentDialectMetadata
 import org.slf4j.LoggerFactory
-import java.time.Instant.now
+import kotlin.time.Clock
 
 object MigrationUtils {
     private val logger = LoggerFactory.getLogger(MigrationUtils::class.java)
@@ -72,7 +72,7 @@ object MigrationUtils {
                         MigrationEntity.new {
                             version = EntityID(migration.version, Migrations)
                             name = migration.name
-                            executedAt = now()
+                            executedAt = Clock.System.now()
                         }
                     }
                 }

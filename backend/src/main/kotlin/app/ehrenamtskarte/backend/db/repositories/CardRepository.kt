@@ -28,7 +28,8 @@ import org.jetbrains.exposed.v1.core.less
 import org.jetbrains.exposed.v1.jdbc.deleteWhere
 import org.jetbrains.exposed.v1.jdbc.select
 import org.jetbrains.exposed.v1.jdbc.update
-import java.time.Instant
+import kotlin.time.Clock
+import kotlin.time.Instant
 
 object CardRepository {
     fun deleteInactiveCardsByHash(regionId: Int, cardInfoHashList: List<ByteArray>) {
@@ -59,7 +60,7 @@ object CardRepository {
         this.activationSecretHash = activationSecretHash
         this.totpSecret = null
         this.expirationDay = expirationDay
-        this.issueDate = Instant.now()
+        this.issueDate = Clock.System.now()
         this.regionId = EntityID(regionId, Regions)
         this.issuerId = if (issuerId != null) EntityID(issuerId, Administrators) else null
         this.entitlementId = if (entitlementId != null) EntityID(entitlementId, UserEntitlements) else null
@@ -74,7 +75,7 @@ object CardRepository {
         }
         card.totpSecret = totpSecret
         if (card.firstActivationDate == null) {
-            card.firstActivationDate = Instant.now()
+            card.firstActivationDate = Clock.System.now()
         }
     }
 

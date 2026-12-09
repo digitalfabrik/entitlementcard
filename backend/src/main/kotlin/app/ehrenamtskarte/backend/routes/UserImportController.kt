@@ -13,6 +13,8 @@ import app.ehrenamtskarte.backend.shared.crypto.Argon2IdHasher
 import io.swagger.v3.oas.annotations.Operation
 import io.swagger.v3.oas.annotations.Parameter
 import jakarta.servlet.http.HttpServletRequest
+import kotlinx.datetime.LocalDate
+import kotlinx.datetime.toKotlinLocalDate
 import org.apache.commons.csv.CSVFormat
 import org.apache.commons.csv.CSVParser
 import org.apache.commons.csv.CSVRecord
@@ -31,10 +33,9 @@ import org.springframework.web.bind.annotation.RequestMapping
 import org.springframework.web.bind.annotation.RequestParam
 import org.springframework.web.bind.annotation.RestController
 import org.springframework.web.multipart.MultipartFile
-import java.time.Instant
-import java.time.LocalDate
 import java.time.format.DateTimeFormatter
 import java.time.format.DateTimeParseException
+import kotlin.time.Clock
 
 @RestController
 @RequestMapping("/users/import")
@@ -117,7 +118,7 @@ class UserImportController(
         val deduplicatedEntries = entriesGroupedByUserHash.map { it.last() }
 
         val (activeCount, revokedCount) = transaction {
-            val now = Instant.now()
+            val now = Clock.System.now()
 
             deduplicatedEntries.chunked(1024).forEach { chunk ->
                 UserEntitlements.batchUpsert(
@@ -157,7 +158,8 @@ class UserImportController(
 
 private fun parseDate(dateString: String, lineNumber: Long): LocalDate =
     try {
-        LocalDate.parse(dateString, DateTimeFormatter.ofPattern("dd.MM.yyyy"))
+        // The JDK formatter (ResolverStyle.SMART) is kept on purpose to preserve the exact accepted CSV date format.
+        java.time.LocalDate.parse(dateString, DateTimeFormatter.ofPattern("dd.MM.yyyy")).toKotlinLocalDate()
     } catch (_: DateTimeParseException) {
         throw UserImportException(
             lineNumber,
@@ -181,7 +183,7 @@ private data class CsvEntry(
             val startDate = parseDate(record.get("startDate"), record.recordNumber)
             val endDate = parseDate(record.get("endDate"), record.recordNumber)
 
-            if (startDate.isAfter(endDate)) {
+            if (startDate > endDate) {
                 throw UserImportException(
                     record.recordNumber,
                     "Start date cannot be after end date",
