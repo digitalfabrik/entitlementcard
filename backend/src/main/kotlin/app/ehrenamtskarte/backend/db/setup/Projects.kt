@@ -2,6 +2,7 @@ package app.ehrenamtskarte.backend.db.setup
 
 import app.ehrenamtskarte.backend.config.BackendConfiguration
 import app.ehrenamtskarte.backend.db.entities.ProjectEntity
+import app.ehrenamtskarte.backend.db.entities.ProjectState
 import app.ehrenamtskarte.backend.db.entities.ProjectType
 import org.jetbrains.exposed.v1.jdbc.transactions.transaction
 
@@ -15,6 +16,7 @@ fun insertOrUpdateProjects(config: BackendConfiguration) {
                 ProjectEntity.new {
                     label = projectConfig.id
                     type = ProjectType.Individual
+                    state = ProjectState.Active
                 }
             }
         }
