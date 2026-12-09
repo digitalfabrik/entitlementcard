@@ -19,7 +19,7 @@ import org.jetbrains.exposed.v1.jdbc.transactions.transaction
 import org.springframework.graphql.data.method.annotation.Argument
 import org.springframework.graphql.data.method.annotation.QueryMapping
 import org.springframework.stereotype.Controller
-import java.time.Instant
+import kotlin.time.Clock
 
 @Controller
 class ResetPasswordQueryController {
@@ -48,7 +48,7 @@ class ResetPasswordQueryController {
                 }
             if (admin == null) {
                 throw InvalidPasswordResetLinkException()
-            } else if (admin.passwordResetKeyExpiry!!.isBefore(Instant.now())) {
+            } else if (admin.passwordResetKeyExpiry!! < Clock.System.now()) {
                 throw PasswordResetKeyExpiredException()
             }
             true

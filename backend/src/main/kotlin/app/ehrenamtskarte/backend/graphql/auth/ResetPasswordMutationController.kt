@@ -15,7 +15,7 @@ import org.springframework.graphql.data.method.annotation.Argument
 import org.springframework.graphql.data.method.annotation.ContextValue
 import org.springframework.graphql.data.method.annotation.MutationMapping
 import org.springframework.stereotype.Controller
-import java.time.Instant
+import kotlin.time.Clock
 
 @Controller
 class ResetPasswordMutationController(
@@ -73,7 +73,7 @@ class ResetPasswordMutationController(
                 )
                 return@transaction
             }
-            if (user.passwordResetKeyExpiry!!.isBefore(Instant.now())) {
+            if (user.passwordResetKeyExpiry!! < Clock.System.now()) {
                 // This logging is used for rate limiting
                 // See https://git.tuerantuer.org/DF/salt/pulls/187
                 logger.info("$remoteIp $email failed to reset password (expired reset key)")

@@ -8,7 +8,11 @@ import app.ehrenamtskarte.backend.db.entities.Cards
 import app.ehrenamtskarte.backend.db.entities.UserEntitlements
 import app.ehrenamtskarte.backend.helper.TestAdministrators
 import app.ehrenamtskarte.backend.helper.TestData
+import app.ehrenamtskarte.backend.shared.utils.todayInSystemTimeZone
 import app.ehrenamtskarte.backend.util.CsvGenerator.generateCsvFile
+import kotlinx.datetime.DateTimeUnit
+import kotlinx.datetime.LocalDate
+import kotlinx.datetime.minus
 import org.jetbrains.exposed.v1.core.eq
 import org.jetbrains.exposed.v1.jdbc.deleteAll
 import org.jetbrains.exposed.v1.jdbc.selectAll
@@ -24,7 +28,6 @@ import org.springframework.http.ResponseEntity
 import org.springframework.mock.web.MockMultipartFile
 import org.springframework.util.LinkedMultiValueMap
 import java.io.File
-import java.time.LocalDate
 import kotlin.test.assertEquals
 import kotlin.test.assertNotNull
 import kotlin.test.assertTrue
@@ -61,7 +64,7 @@ internal class UserImportTest : IntegrationTest() {
     fun `POST returns an error response when the auth token is expired`() {
         TestData.createApiToken(
             creatorId = admin.id,
-            expirationDate = LocalDate.now().minusDays(1),
+            expirationDate = todayInSystemTimeZone().minus(1, DateTimeUnit.DAY),
             type = ApiTokenType.USER_IMPORT,
         )
 
@@ -303,8 +306,8 @@ internal class UserImportTest : IntegrationTest() {
             assertEquals(1, UserEntitlements.selectAll().count())
             UserEntitlements.selectAll().single().let {
                 assertEquals(TEST_USER_HASH, it[UserEntitlements.userHash].decodeToString())
-                assertEquals(LocalDate.of(2024, 1, 1), it[UserEntitlements.startDate])
-                assertEquals(LocalDate.of(2025, 1, 1), it[UserEntitlements.endDate])
+                assertEquals(LocalDate(2024, 1, 1), it[UserEntitlements.startDate])
+                assertEquals(LocalDate(2025, 1, 1), it[UserEntitlements.endDate])
                 assertEquals(96, it[UserEntitlements.regionId].value)
                 assertEquals(false, it[UserEntitlements.revoked])
                 assertNotNull(it[UserEntitlements.lastUpdated])
@@ -334,8 +337,8 @@ internal class UserImportTest : IntegrationTest() {
             assertEquals(1, UserEntitlements.selectAll().count())
             UserEntitlements.selectAll().single().let {
                 assertEquals(TEST_USER_HASH, it[UserEntitlements.userHash].decodeToString())
-                assertEquals(LocalDate.of(2024, 2, 1), it[UserEntitlements.startDate])
-                assertEquals(LocalDate.of(2025, 2, 1), it[UserEntitlements.endDate])
+                assertEquals(LocalDate(2024, 2, 1), it[UserEntitlements.startDate])
+                assertEquals(LocalDate(2025, 2, 1), it[UserEntitlements.endDate])
                 assertEquals(96, it[UserEntitlements.regionId].value)
                 assertEquals(true, it[UserEntitlements.revoked])
                 assertNotNull(it[UserEntitlements.lastUpdated])

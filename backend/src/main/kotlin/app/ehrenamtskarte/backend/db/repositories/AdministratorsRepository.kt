@@ -19,9 +19,9 @@ import org.jetbrains.exposed.v1.core.inList
 import org.jetbrains.exposed.v1.core.isNull
 import org.jetbrains.exposed.v1.core.or
 import org.jetbrains.exposed.v1.jdbc.select
-import java.time.Instant
-import java.time.Period
 import java.util.UUID
+import kotlin.time.Clock
+import kotlin.time.Duration.Companion.days
 
 object AdministratorsRepository {
     fun findByIds(ids: List<Int>) =
@@ -116,7 +116,7 @@ object AdministratorsRepository {
     fun setNewPasswordResetKey(administrator: AdministratorEntity): String {
         val passwordResetKey = PasswordCrypto.generatePasswordResetKey()
         administrator.passwordResetKeyHash = PasswordCrypto.hashPasswordResetKey(passwordResetKey)
-        administrator.passwordResetKeyExpiry = Instant.now().plus(Period.ofDays(1))
+        administrator.passwordResetKeyExpiry = Clock.System.now() + 1.days
         return passwordResetKey
     }
 

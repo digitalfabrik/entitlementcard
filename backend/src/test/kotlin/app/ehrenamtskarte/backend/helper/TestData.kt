@@ -18,15 +18,20 @@ import app.ehrenamtskarte.backend.db.entities.PhysicalStores
 import app.ehrenamtskarte.backend.db.entities.UserEntitlements
 import app.ehrenamtskarte.backend.db.entities.UserEntitlementsEntity
 import app.ehrenamtskarte.backend.shared.crypto.PasswordCrypto
+import app.ehrenamtskarte.backend.shared.utils.todayInSystemTimeZone
+import kotlinx.datetime.DateTimeUnit
+import kotlinx.datetime.LocalDate
+import kotlinx.datetime.minus
+import kotlinx.datetime.plus
 import net.postgis.jdbc.geometry.Point
 import org.jetbrains.exposed.v1.jdbc.insert
 import org.jetbrains.exposed.v1.jdbc.insertAndGetId
 import org.jetbrains.exposed.v1.jdbc.transactions.transaction
-import java.time.Instant
-import java.time.LocalDate
 import java.time.OffsetDateTime
 import java.util.Base64
 import kotlin.random.Random
+import kotlin.time.Clock
+import kotlin.time.Instant
 
 /**
  * Helper object for creating test data in the database
@@ -66,7 +71,7 @@ object TestData {
     fun createApiToken(
         token: String = "dummy",
         creatorId: Int,
-        expirationDate: LocalDate = LocalDate.now().plusYears(1),
+        expirationDate: LocalDate = todayInSystemTimeZone().plus(1, DateTimeUnit.YEAR),
         type: ApiTokenType,
     ): Int {
         val tokenHash = PasswordCrypto.hashWithSHA256(token.toByteArray())
@@ -135,8 +140,8 @@ object TestData {
 
     fun createUserEntitlement(
         userHash: String = "dummy",
-        startDate: LocalDate = LocalDate.now().minusDays(1L),
-        endDate: LocalDate = LocalDate.now().plusYears(1L),
+        startDate: LocalDate = todayInSystemTimeZone().minus(1, DateTimeUnit.DAY),
+        endDate: LocalDate = todayInSystemTimeZone().plus(1, DateTimeUnit.YEAR),
         revoked: Boolean = false,
         regionId: Int = 96,
     ): Int =
@@ -155,7 +160,7 @@ object TestData {
         activationSecretHash: ByteArray = Random.nextBytes(20),
         totpSecret: ByteArray? = null,
         expirationDay: Long? = null,
-        issueDate: Instant = Instant.now(),
+        issueDate: Instant = Clock.System.now(),
         revoked: Boolean = false,
         issuerId: Int? = null,
         firstActivationDate: Instant? = null,
@@ -179,7 +184,7 @@ object TestData {
     fun createStaticCard(
         cardInfoHash: ByteArray = Random.nextBytes(20),
         expirationDay: Long? = null,
-        issueDate: Instant = Instant.now(),
+        issueDate: Instant = Clock.System.now(),
         revoked: Boolean = false,
         issuerId: Int? = null,
         entitlementId: Int? = null,
@@ -204,7 +209,7 @@ object TestData {
         activationSecretHash: ByteArray? = null,
         totpSecret: ByteArray? = null,
         expirationDay: Long? = null,
-        issueDate: Instant = Instant.now(),
+        issueDate: Instant = Clock.System.now(),
         revoked: Boolean = false,
         issuerId: Int? = null,
         codeType: CodeType,

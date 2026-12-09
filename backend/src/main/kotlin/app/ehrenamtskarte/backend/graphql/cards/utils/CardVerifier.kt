@@ -4,6 +4,7 @@ import app.ehrenamtskarte.backend.db.entities.CardEntity
 import app.ehrenamtskarte.backend.db.entities.UserEntitlementsEntity
 import app.ehrenamtskarte.backend.db.repositories.CardRepository
 import com.eatthepath.otp.TimeBasedOneTimePasswordGenerator
+import kotlinx.datetime.toKotlinLocalDate
 import org.jetbrains.exposed.v1.jdbc.transactions.transaction
 import java.time.Clock
 import java.time.Duration
@@ -38,7 +39,7 @@ object CardVerifier {
 
         val userEntitlement = transaction { UserEntitlementsEntity.findById(entitlementId) } ?: return false
 
-        return LocalDate.ofEpochDay(expirationDay) < userEntitlement.endDate
+        return LocalDate.ofEpochDay(expirationDay).toKotlinLocalDate() < userEntitlement.endDate
     }
 
     private fun isYetValid(startDay: Long?, timezone: ZoneId): Boolean =

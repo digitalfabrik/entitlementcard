@@ -38,6 +38,7 @@ import app.ehrenamtskarte.backend.shared.Matomo
 import app.ehrenamtskarte.backend.shared.crypto.Argon2IdHasher
 import app.ehrenamtskarte.backend.shared.exceptions.ForbiddenException
 import app.ehrenamtskarte.backend.shared.mail.Mailer
+import app.ehrenamtskarte.backend.shared.utils.todayInSystemTimeZone
 import at.favre.lib.crypto.bcrypt.BCrypt
 import com.eatthepath.otp.TimeBasedOneTimePasswordGenerator
 import com.expediagroup.graphql.generator.annotations.GraphQLDescription
@@ -55,7 +56,6 @@ import org.springframework.graphql.data.method.annotation.MutationMapping
 import org.springframework.stereotype.Controller
 import java.security.SecureRandom
 import java.sql.Connection.TRANSACTION_REPEATABLE_READ
-import java.time.LocalDate
 import javax.crypto.KeyGenerator
 import kotlin.io.encoding.Base64
 
@@ -181,14 +181,14 @@ class CardMutationController(
             logger.info("$remoteIp failed to create a new card")
             throw UserEntitlementNotFoundException()
         }
-        if (userEntitlements.revoked || userEntitlements.endDate.isBefore(LocalDate.now())) {
+        if (userEntitlements.revoked || userEntitlements.endDate < todayInSystemTimeZone()) {
             throw UserEntitlementExpiredException()
         }
 
         val updatedCardInfo = enrichCardInfo(
             cardInfo,
-            userEntitlements.endDate.toEpochDay().toInt(),
-            userEntitlements.startDate.toEpochDay().toInt(),
+            userEntitlements.endDate.toEpochDays().toInt(),
+            userEntitlements.startDate.toEpochDays().toInt(),
             userEntitlements.regionId.value,
         )
 

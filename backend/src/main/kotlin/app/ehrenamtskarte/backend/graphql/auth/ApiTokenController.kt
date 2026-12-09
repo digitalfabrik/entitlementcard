@@ -12,8 +12,11 @@ import app.ehrenamtskarte.backend.graphql.auth.types.ApiTokenMetaData
 import app.ehrenamtskarte.backend.graphql.auth.types.Role
 import app.ehrenamtskarte.backend.shared.crypto.PasswordCrypto
 import app.ehrenamtskarte.backend.shared.exceptions.ForbiddenException
+import app.ehrenamtskarte.backend.shared.utils.todayInSystemTimeZone
 import com.expediagroup.graphql.generator.annotations.GraphQLDescription
 import graphql.schema.DataFetchingEnvironment
+import kotlinx.datetime.DateTimeUnit
+import kotlinx.datetime.plus
 import org.jetbrains.exposed.v1.core.Op
 import org.jetbrains.exposed.v1.core.and
 import org.jetbrains.exposed.v1.core.eq
@@ -25,7 +28,6 @@ import org.springframework.graphql.data.method.annotation.MutationMapping
 import org.springframework.graphql.data.method.annotation.QueryMapping
 import org.springframework.stereotype.Controller
 import java.security.SecureRandom
-import java.time.LocalDate
 import java.util.Base64
 
 fun getByteArrayLength() = 3 * TOKEN_LENGTH / 4 // 4*(n/3) chars are needed to represent n bytes
@@ -54,7 +56,7 @@ class ApiTokenController {
         val token = Base64.getEncoder().encodeToString(bytes)
 
         val tokenHash = PasswordCrypto.hashWithSHA256(token.toByteArray())
-        val expirationDate = LocalDate.now().plusMonths(expiresIn.toLong())
+        val expirationDate = todayInSystemTimeZone().plus(expiresIn, DateTimeUnit.MONTH)
 
         transaction {
             ApiTokensRepository.insert(tokenHash, admin.id, expirationDate, authContext.projectEntityId, type)
