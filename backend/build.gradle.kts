@@ -111,7 +111,6 @@ dependencies {
     implementation(libs.jetbrains.exposed.core)
     implementation(libs.jetbrains.exposed.dao)
     implementation(libs.jetbrains.exposed.jdbc)
-    implementation(libs.jetbrains.exposed.java.time)
     implementation(libs.jetbrains.exposed.json)
     implementation(libs.jetbrains.exposed.migration.jdbc)
     implementation(libs.jetbrains.exposed.kotlin.datetime)
