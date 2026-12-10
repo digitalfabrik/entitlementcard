@@ -48,6 +48,10 @@ data class ProjectInput(
             throw InvalidInputException("Store categories must be non-empty and unique")
         }
         region.validate()
+        validateTexts()
+    }
+
+    private fun validateTexts() {
         texts.forEach { it.validate() }
         if (texts.distinctBy { it.label }.size != texts.size) {
             throw InvalidInputException("Texts must be unique per label")
