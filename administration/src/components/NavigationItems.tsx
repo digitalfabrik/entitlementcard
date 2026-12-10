@@ -1,4 +1,13 @@
-import { AddCard, Analytics, Checklist, Inventory, Map, People, Place } from '@mui/icons-material'
+import {
+  AddCard,
+  Analytics,
+  Checklist,
+  Domain,
+  Inventory,
+  Map,
+  People,
+  Place,
+} from '@mui/icons-material'
 import { Button, ButtonPropsVariantOverrides } from '@mui/material'
 import { OverridableStringUnion } from '@mui/types'
 import { ReactElement, useContext } from 'react'
@@ -67,6 +76,12 @@ const NavigationItems = ({ variant }: NavigationItemsProps): ReactElement => {
       <RenderGuard allowedRoles={[Role.ProjectStoreManager]}>
         <Button href='/stores' variant={variant} startIcon={<Place />}>
           {t('manageStores')}
+        </Button>
+      </RenderGuard>
+
+      <RenderGuard allowedRoles={[Role.ProjectCreator]}>
+        <Button href='/projects' variant={variant} startIcon={<Domain />}>
+          {t('manageProjects')}
         </Button>
       </RenderGuard>
     </>

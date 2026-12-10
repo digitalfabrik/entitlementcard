@@ -444,6 +444,7 @@
     "manageRegion": "Region verwalten",
     "manageProject": "Projekt verwalten",
     "manageStores": "Akzeptanzpartner verwalten",
+    "manageProjects": "Projekte verwalten",
     "showPassword": "Passwort anzeigen",
     "hidePassword": "Passwort verstecken",
     "userSettings": "Benutzereinstellungen",
@@ -485,6 +486,10 @@
     "pepperExplanation": "Um den Endpunkt zu nutzen, müssen die Nutzerdaten mit folgenden Pepper gehasht werden",
     "noPepper": "Es ist kein Koblenz Pepper hinterlegt. Diese Funktion ist in dieser Umgebung aktuell nicht verfügbar!",
     "expiresIn": "{{date, datetime(dateStyle: 'medium')}}"
+  },
+  "projects": {
+    "projectsOverviewTitle": "Projekte verwalten",
+    "projectsOverviewDescription": "Hier können Sie neue Sammelprojekte anlegen."
   },
   "regionSettings": {
     "dataPrivacy": "Datenschutzerklärung",
@@ -797,6 +802,7 @@
     "notAuthorizedForRegionSettings": "Sie sind nicht berechtigt, Änderungen an der Region vorzunehmen.",
     "notAuthorizedToSeeStatistics": "Sie sind nicht berechtigt, Statistiken einzusehen.",
     "notAuthorizedToManageStores": "Sie sind nicht berechtigt, Akzeptanzpartner zu verwalten.",
+    "notAuthorizedToManageProjects": "Sie sind nicht berechtigt, Projekte zu verwalten.",
     "notAuthorizedToManageUsers": "Sie sind nicht berechtigt, Benutzer zu verwalten.",
     "notAuthorizedToSeeActivityLog": "Sie sind nicht berechtigt, Aktivitätsprotokolle einzusehen.",
     "manageStoresNotActivated": "Die Verwaltung der Akzeptanzpartner ist nicht aktiviert.",
@@ -845,6 +851,7 @@
     "freinetTransferFailed": "Die Daten konnten nicht an Freinet übertragen werden.",
     "projectNotFound": "Dieses Projekt existiert nicht.",
     "storeAlreadyExists": "Diese Akzeptanzstelle existiert bereits.",
+    "projectAlreadyExists": "Ein Projekt mit dieser Kennung existiert bereits.",
     "storeNotFound": "Diese Akzeptanzstelle existiert nicht mehr."
   },
   "applicationVerification": {

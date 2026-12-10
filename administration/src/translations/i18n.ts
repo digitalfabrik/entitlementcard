@@ -31,6 +31,7 @@ export const loadTranslations = (): Translations => ({
     misc: deTranslations.misc,
     home: deTranslations.home,
     projectSettings: deTranslations.projectSettings,
+    projects: deTranslations.projects,
     regionSettings: deTranslations.regionSettings,
     selfService: deTranslations.selfService,
     statistics: deTranslations.statistics,
