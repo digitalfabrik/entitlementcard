@@ -12,6 +12,7 @@ import app.ehrenamtskarte.backend.shared.utils.devInfo
 import app.ehrenamtskarte.backend.shared.utils.findValueByName
 import app.ehrenamtskarte.backend.shared.utils.findValueByNameNode
 import io.ktor.client.HttpClient
+import io.ktor.client.plugins.ResponseException
 import io.ktor.client.request.request
 import io.ktor.client.request.setBody
 import io.ktor.client.statement.bodyAsText
@@ -20,6 +21,8 @@ import io.ktor.http.HttpMethod
 import io.ktor.http.URLProtocol
 import io.ktor.http.contentType
 import io.ktor.http.path
+import io.sentry.Sentry
+import io.sentry.SentryLevel
 import kotlinx.coroutines.runBlocking
 import org.slf4j.LoggerFactory
 import tools.jackson.databind.JsonNode
@@ -55,6 +58,7 @@ class FreinetApi(
                 objectMapper.readTree(response.bodyAsText())
             } catch (e: Exception) {
                 logger.error("Freinet search person API error", e)
+                reportErrorToSentry("search person", e)
                 throw FreinetTransferFailedException()
             }
         }
@@ -148,6 +152,7 @@ class FreinetApi(
                 )
             } catch (e: Exception) {
                 logger.error("Error creating person in freinet", e)
+                reportErrorToSentry("create person", e)
                 throw FreinetTransferFailedException()
             }
         }
@@ -192,6 +197,7 @@ class FreinetApi(
                 )
             } catch (e: Exception) {
                 logger.error("Error updating person in freinet", e)
+                reportErrorToSentry("update person", e)
                 throw FreinetTransferFailedException()
             }
         }
@@ -225,6 +231,7 @@ class FreinetApi(
                 logger.devInfo("Successfully created card in freinet: ${response.bodyAsText()}")
             } catch (e: Exception) {
                 logger.error("Error creating card in freinet", e)
+                reportErrorToSentry("create card", e)
                 throw FreinetTransferFailedException()
             }
         }
@@ -247,6 +254,12 @@ class FreinetApi(
                 put("update_type", updateType)
             }
         }
+    }
+
+    // The original exception may contain personal data and the access key, e.g. in the request URL or the response
+    private fun reportErrorToSentry(operation: String, e: Exception) {
+        val status = (e as? ResponseException)?.response?.status?.value
+        Sentry.captureMessage("Freinet $operation failed (${e::class.simpleName}, status=$status)", SentryLevel.ERROR)
     }
 
     companion object {

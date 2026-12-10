@@ -11,6 +11,8 @@ import app.ehrenamtskarte.backend.graphql.cards.types.CardCreationConfirmationMa
 import app.ehrenamtskarte.backend.graphql.exceptions.MailNotSentException
 import com.sanctionco.jmail.JMail
 import graphql.GraphQLError
+import io.sentry.Sentry
+import io.sentry.SentryLevel
 import org.jetbrains.exposed.v1.jdbc.transactions.transaction
 import org.simplejavamail.MailException
 import org.simplejavamail.email.EmailBuilder
@@ -493,9 +495,11 @@ private fun sendMail(
             .join()
     } catch (exception: CompletionException) {
         logger.error("Error sending mail", exception.cause ?: exception)
+        reportMailErrorToSentry(exception.cause ?: exception)
         throw MailNotSentException(to)
     } catch (exception: MailException) {
         logger.error("Error sending mail", exception)
+        reportMailErrorToSentry(exception)
         throw MailNotSentException(to)
     }
 }
@@ -518,3 +522,8 @@ private fun verificationLink(
     )
 
 private fun urlEncode(str: String) = URLEncoder.encode(str, StandardCharsets.UTF_8)
+
+// The original exception may contain the recipient's email address
+private fun reportMailErrorToSentry(exception: Throwable) {
+    Sentry.captureMessage("Error sending mail (${exception::class.simpleName})", SentryLevel.ERROR)
+}
