@@ -216,6 +216,8 @@ type Mutation {
   createCardFromSelfService(encodedCardInfo: String!, generateStaticCode: Boolean!, project: String!): CardCreationResultModel!
   "Creates a new digital entitlementcard and returns it"
   createCardsByCardInfos(applicationIdToMarkAsProcessed: Int, encodedCardInfos: [String!]!, generateStaticCodes: Boolean!): [CardCreationResultModel!]!
+  "Create a new project including its first region and texts"
+  createProject(project: ProjectInput!): Boolean!
   "Delete a list of accepting stores, return the IDs of all deleted stores."
   deleteAcceptingStores(storeIds: [Int!]!): [Int!]!
   "Deletes an existing administrator"
@@ -478,6 +480,7 @@ enum GraphQLExceptionCode {
   NOT_IMPLEMENTED
   PASSWORD_RESET_KEY_EXPIRED
   PHYSICAL_CARD_NOT_AVAILABLE_IN_REGION
+  PROJECT_ALREADY_EXISTS
   PROJECT_NOT_FOUND
   REGION_NOT_ACTIVATED_CARD_CONFIRMATION_MAIL
   REGION_NOT_ACTIVATED_FOR_APPLICATION
@@ -488,6 +491,27 @@ enum GraphQLExceptionCode {
   UNAUTHORIZED
   USER_ENTITLEMENT_EXPIRED
   USER_ENTITLEMENT_NOT_FOUND
+}
+
+enum ProjectState {
+  ACTIVE
+  OFFBOARDING
+  ONBOARDING
+}
+
+enum ProjectTextLabel {
+  DATA_PRIVACY_CONTENT
+  DATA_PRIVACY_HEADLINE
+  DISCLAIMER_CONTENT
+  PROJECT_NAME
+  PUBLISHER_ADDRESS
+  PUBLISHER_TEXT
+  SENDER_SIGNATURE
+}
+
+enum ProjectType {
+  COLLECTIVE
+  INDIVIDUAL
 }
 
 enum Role {
@@ -529,6 +553,11 @@ input AddressInput {
   location: ShortTextInput!
   postalCode: ShortTextInput!
   street: ShortTextInput!
+}
+
+input AppThemeInput {
+  primaryDarkColor: Int!
+  primaryLightColor: Int!
 }
 
 input ApplicationDetailsInput {
@@ -668,6 +697,11 @@ input IdsParamsInput {
   ids: [Int!]!
 }
 
+input MapConfigInput {
+  initialFocus: CoordinatesInput!
+  initialZoomLevel: Float!
+}
+
 input NotificationSettingsInput {
   notificationOnApplication: Boolean!
   notificationOnVerification: Boolean!
@@ -695,6 +729,32 @@ input PersonalDataInput {
   salutation: ShortTextInput
   surname: ShortTextInput!
   telephone: ShortTextInput
+}
+
+input ProjectInput {
+  adminTimeZoneDefault: String!
+  adminUiBaseUrl: String!
+  appDownloadLink: String!
+  appTheme: AppThemeInput!
+  label: String!
+  mapConfig: MapConfigInput!
+  region: ProjectRegionInput!
+  state: ProjectState!
+  storeCategoryIds: [Int!]!
+  texts: [ProjectTextInput!]!
+  type: ProjectType!
+}
+
+input ProjectRegionInput {
+  name: String!
+  prefix: String!
+  regionIdentifier: String!
+  website: String!
+}
+
+input ProjectTextInput {
+  content: String!
+  label: ProjectTextLabel!
 }
 
 input SearchParamsInput {

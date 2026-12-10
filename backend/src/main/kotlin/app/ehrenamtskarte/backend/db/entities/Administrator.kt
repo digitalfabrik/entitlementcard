@@ -195,6 +195,8 @@ fun AdministratorEntity.mayDeleteUser(existingAdmin: AdministratorEntity): Boole
         else -> false
     }
 
+fun AdministratorEntity.mayCreateProject(): Boolean = hasRole(Role.PROJECT_CREATOR)
+
 fun AdministratorEntity.mayUpdateStoresInProject(projectId: Int): Boolean =
     isInProject(projectId) && hasRole(Role.PROJECT_STORE_MANAGER)
 
