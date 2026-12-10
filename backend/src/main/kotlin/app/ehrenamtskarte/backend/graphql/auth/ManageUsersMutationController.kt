@@ -2,6 +2,8 @@ package app.ehrenamtskarte.backend.graphql.auth
 
 import app.ehrenamtskarte.backend.config.BackendConfiguration
 import app.ehrenamtskarte.backend.db.entities.AdministratorEntity
+import app.ehrenamtskarte.backend.db.entities.ProjectEntity
+import app.ehrenamtskarte.backend.db.entities.Projects
 import app.ehrenamtskarte.backend.db.entities.mayCreateUser
 import app.ehrenamtskarte.backend.db.entities.mayDeleteUser
 import app.ehrenamtskarte.backend.db.entities.mayEditUser
@@ -11,10 +13,12 @@ import app.ehrenamtskarte.backend.graphql.auth.types.Role
 import app.ehrenamtskarte.backend.graphql.exceptions.EmailAlreadyExistsException
 import app.ehrenamtskarte.backend.graphql.exceptions.RegionNotFoundException
 import app.ehrenamtskarte.backend.shared.exceptions.ForbiddenException
+import app.ehrenamtskarte.backend.shared.exceptions.ProjectNotFoundException
 import app.ehrenamtskarte.backend.shared.exceptions.UnauthorizedException
 import app.ehrenamtskarte.backend.shared.mail.Mailer
 import com.expediagroup.graphql.generator.annotations.GraphQLDescription
 import graphql.schema.DataFetchingEnvironment
+import org.jetbrains.exposed.v1.core.eq
 import org.jetbrains.exposed.v1.jdbc.transactions.transaction
 import org.springframework.graphql.data.method.annotation.Argument
 import org.springframework.graphql.data.method.annotation.MutationMapping
@@ -25,32 +29,40 @@ class ManageUsersMutationController(
     private val backendConfig: BackendConfiguration,
     private val mailerService: Mailer,
 ) {
-    @GraphQLDescription("Creates a new administrator")
+    @GraphQLDescription(
+        "Creates a new administrator. " +
+            "The project defaults to the project of the requesting administrator. " +
+            "Only administrators without a project (PROJECT_CREATOR) have to pass it.",
+    )
     @MutationMapping
     fun createAdministrator(
         @Argument email: String,
         @Argument role: Role,
         @Argument regionId: Int?,
         @Argument sendWelcomeMail: Boolean,
+        @Argument project: String?,
         dfe: DataFetchingEnvironment,
     ): Boolean {
         val authContext = dfe.requireAuthContext()
-        val projectConfig = backendConfig.getProjectConfig(authContext.project)
+        val targetProject = project ?: authContext.project
 
         transaction {
+            val targetProjectEntity = ProjectEntity.find { Projects.project eq targetProject }.firstOrNull()
+                ?: throw ProjectNotFoundException(targetProject)
             val region = regionId?.let {
-                RegionsRepository.findByIdInProject(authContext.project, it) ?: throw RegionNotFoundException()
+                RegionsRepository.findByIdInProject(targetProject, it) ?: throw RegionNotFoundException()
             }
 
-            if (!authContext.admin.mayCreateUser(authContext.projectId, role, region)) {
+            if (!authContext.admin.mayCreateUser(targetProjectEntity.id.value, role, region)) {
                 throw ForbiddenException()
             }
+            val projectConfig = backendConfig.getProjectConfig(targetProject)
 
             if (AdministratorsRepository.emailAlreadyExists(email)) {
                 throw EmailAlreadyExistsException()
             }
 
-            val newUser = AdministratorsRepository.insert(authContext.project, email, null, role, regionId)
+            val newUser = AdministratorsRepository.insert(targetProject, email, null, role, regionId)
 
             if (sendWelcomeMail) {
                 val key = AdministratorsRepository.setNewPasswordResetKey(newUser)
@@ -77,9 +89,11 @@ class ManageUsersMutationController(
 
         transaction {
             val adminToEdit = AdministratorEntity.findById(adminId) ?: throw UnauthorizedException()
-            val newRegion = newRegionId?.let { RegionsRepository.findByIdInProject(authContext.project, it) }
 
-            if (!authContext.admin.mayEditUser(adminToEdit, authContext.projectId, newRole, newRegion)) {
+            val adminToEditProject = adminToEdit.project ?: throw ForbiddenException()
+            val newRegion = newRegionId?.let { RegionsRepository.findByIdInProject(adminToEditProject.project, it) }
+
+            if (!authContext.admin.mayEditUser(adminToEdit, adminToEditProject.id.value, newRole, newRegion)) {
                 throw ForbiddenException()
             }
 

@@ -108,6 +108,10 @@ fun AdministratorEntity.mayUpdateSettingsInRegion(regionId: Int): Boolean =
 fun AdministratorEntity.mayViewUsersInProject(projectId: Int): Boolean =
     isInProject(projectId) && hasRole(Role.PROJECT_ADMIN)
 
+fun AdministratorEntity.mayViewAllProjects(): Boolean = hasRole(Role.PROJECT_CREATOR)
+
+fun AdministratorEntity.mayViewProjectAdminsOfAllProjects(): Boolean = hasRole(Role.PROJECT_CREATOR)
+
 fun AdministratorEntity.mayViewUsersInRegion(region: RegionEntity): Boolean =
     mayViewUsersInProject(region.projectId.value) ||
         (hasRole(Role.REGION_ADMIN) && isInRegion(region.id.value))
@@ -126,6 +130,9 @@ fun AdministratorEntity.mayCreateUser(
     newAdminRole: Role,
     newAdminRegion: RegionEntity?,
 ): Boolean {
+    if (hasRole(Role.PROJECT_CREATOR)) {
+        return newAdminRole == Role.PROJECT_ADMIN && newAdminRegion == null
+    }
     if (!isInProject(newAdminProjectId) || newAdminRole in setOf(Role.NO_RIGHTS, Role.PROJECT_CREATOR)) {
         return false
     }
@@ -147,6 +154,9 @@ fun AdministratorEntity.mayEditUser(
     newAdminRole: Role,
     newAdminRegion: RegionEntity?,
 ): Boolean {
+    if (hasRole(Role.PROJECT_CREATOR)) {
+        return existingAdmin.hasRole(Role.PROJECT_ADMIN) && newAdminRole == Role.PROJECT_ADMIN && newAdminRegion == null
+    }
     if (!isInProject(newAdminProjectId) ||
         !existingAdmin.isInProject(newAdminProjectId) ||
         newAdminRole in setOf(Role.NO_RIGHTS, Role.PROJECT_CREATOR)
@@ -167,6 +177,9 @@ fun AdministratorEntity.mayEditUser(
 }
 
 fun AdministratorEntity.mayDeleteUser(existingAdmin: AdministratorEntity): Boolean {
+    if (hasRole(Role.PROJECT_CREATOR)) {
+        return existingAdmin.hasRole(Role.PROJECT_ADMIN)
+    }
     if (projectId == null || projectId != existingAdmin.projectId) {
         return false
     }

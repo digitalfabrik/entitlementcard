@@ -6,6 +6,8 @@ import { useQuery } from 'urql'
 import AlertBox from '../../components/AlertBox'
 import CenteredStack from '../../components/CenteredStack'
 import {
+  GetProjectAdminsDocument,
+  GetProjectsDocument,
   GetRegionsDocument,
   GetUsersInProjectDocument,
   GetUsersInRegionDocument,
@@ -15,6 +17,7 @@ import {
 import { ProjectConfigContext } from '../../provider/ProjectConfigContext'
 import { useWhoAmI } from '../../provider/WhoAmIProvider'
 import getQueryResult from '../../util/getQueryResult'
+import ProjectAdminsTable from './components/ProjectAdminsTable'
 import UsersTable from './components/UsersTable'
 
 type Region = NonNullable<WhoAmIQuery['me']['region']>
@@ -103,6 +106,32 @@ const ManageRegionUsers = ({ region }: { region: Region }) => {
   )
 }
 
+const ManageProjectAdmins = () => {
+  const { t } = useTranslation('users')
+  const [projectsState, projectsQuery] = useQuery({ query: GetProjectsDocument })
+  const [projectAdminsState, projectAdminsQuery] = useQuery({ query: GetProjectAdminsDocument })
+
+  const projectsQueryResult = getQueryResult(projectsState, projectsQuery)
+  const projectAdminsQueryResult = getQueryResult(projectAdminsState, projectAdminsQuery)
+
+  if (!projectsQueryResult.successful) {
+    return projectsQueryResult.component
+  }
+  if (!projectAdminsQueryResult.successful) {
+    return projectAdminsQueryResult.component
+  }
+
+  return (
+    <UsersTableContainer title={t('projectAdminsOfAllProjects')}>
+      <ProjectAdminsTable
+        projects={projectsQueryResult.data.projects}
+        projectAdmins={projectAdminsQueryResult.data.users}
+        refetch={() => projectAdminsQuery({ requestPolicy: 'network-only' })}
+      />
+    </UsersTableContainer>
+  )
+}
+
 const ManageUsersController = (): ReactElement => {
   const { t } = useTranslation('errors')
   const { role, region } = useWhoAmI().me
@@ -112,6 +141,9 @@ const ManageUsersController = (): ReactElement => {
   }
   if (role === Role.ProjectAdmin) {
     return <ManageProjectUsers />
+  }
+  if (role === Role.ProjectCreator) {
+    return <ManageProjectAdmins />
   }
   return (
     <AlertBox
