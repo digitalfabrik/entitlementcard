@@ -1,0 +1,3 @@
+mutation createProject($project: ProjectInput!) {
+  result: createProject(project: $project)
+}

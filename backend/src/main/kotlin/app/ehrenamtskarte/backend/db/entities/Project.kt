@@ -5,7 +5,6 @@ import app.ehrenamtskarte.backend.db.columns.enumerationByValue
 import app.ehrenamtskarte.backend.db.data.AppTheme
 import app.ehrenamtskarte.backend.db.data.IconSet
 import app.ehrenamtskarte.backend.db.data.MapConfig
-import app.ehrenamtskarte.backend.db.data.StoreCategories
 import kotlinx.serialization.json.Json
 import org.jetbrains.exposed.v1.core.dao.id.EntityID
 import org.jetbrains.exposed.v1.core.dao.id.IntIdTable
@@ -111,13 +110,13 @@ object Projects : IntIdTable() {
     val sharedProjectIconSet = jsonb<IconSet>("uiProjectIconSet", Json.Default).nullable()
 
     /**
-     * Store categories offered in the app
+     * IDs of the store categories offered in the app, referencing [Categories]
      *
      * TODO Remove nullable when all rows have a value
      *
      * Originally `build-configs:CommonBuildConfigType.categories`
      */
-    val sharedStoreCategories = jsonb<List<StoreCategories>>("sharedStoreCategories", Json.Default).nullable()
+    val sharedStoreCategories = jsonb<List<Int>>("sharedStoreCategories", Json.Default).nullable()
 }
 
 class ProjectEntity(id: EntityID<Int>) : IntEntity(id) {
