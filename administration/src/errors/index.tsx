@@ -198,6 +198,10 @@ export const graphQlErrorMap = (extensions?: {
       return {
         title: i18next.t('errors:storeAlreadyExists'),
       }
+    case GraphQlExceptionCode.ProjectAlreadyExists:
+      return {
+        title: i18next.t('errors:projectAlreadyExists'),
+      }
     case GraphQlExceptionCode.StoreNotFound:
       return {
         title: i18next.t('errors:storeNotFound'),
