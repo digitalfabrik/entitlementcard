@@ -17,7 +17,7 @@ object RegionsRepository {
         RegionEntity.wrapRows(
             (Projects innerJoin Regions)
                 .select(Regions.columns)
-                .where(Projects.project eq project)
+                .where(Projects.label eq project)
                 .orderBy(Regions.name to SortOrder.ASC),
         ).toList()
 
@@ -25,13 +25,13 @@ object RegionsRepository {
         RegionEntity.wrapRows(
             (Projects innerJoin Regions)
                 .select(Regions.columns)
-                .where(Projects.project eq project and (Regions.id inList ids)),
+                .where(Projects.label eq project and (Regions.id inList ids)),
         ).sortByKeys({ it.id.value }, ids)
 
     fun findByIdInProject(project: String, id: Int): RegionEntity? =
         (Projects innerJoin Regions)
             .select(Regions.columns)
-            .where(Projects.project eq project and (Regions.id eq id))
+            .where(Projects.label eq project and (Regions.id eq id))
             .singleOrNull()
             ?.let { RegionEntity.wrapRow(it) }
 

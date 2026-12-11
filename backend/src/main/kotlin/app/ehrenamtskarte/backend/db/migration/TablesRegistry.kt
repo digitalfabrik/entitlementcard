@@ -13,6 +13,7 @@ import app.ehrenamtskarte.backend.db.entities.Contacts
 import app.ehrenamtskarte.backend.db.entities.FreinetAgencies
 import app.ehrenamtskarte.backend.db.entities.Migrations
 import app.ehrenamtskarte.backend.db.entities.PhysicalStores
+import app.ehrenamtskarte.backend.db.entities.ProjectVersionedTexts
 import app.ehrenamtskarte.backend.db.entities.Projects
 import app.ehrenamtskarte.backend.db.entities.Regions
 import app.ehrenamtskarte.backend.db.entities.UserEntitlements
@@ -26,6 +27,7 @@ object TablesRegistry {
             Administrators,
             Migrations,
             Projects,
+            ProjectVersionedTexts,
             Regions,
             PhysicalStores,
             AcceptingStores,

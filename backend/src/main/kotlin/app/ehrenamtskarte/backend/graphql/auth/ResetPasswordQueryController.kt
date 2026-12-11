@@ -31,7 +31,7 @@ class ResetPasswordQueryController {
     ): Boolean =
         transaction {
             val projectEntity =
-                ProjectEntity.find { Projects.project eq project }.firstOrNull() ?: throw ProjectNotFoundException(
+                ProjectEntity.find { Projects.label eq project }.firstOrNull() ?: throw ProjectNotFoundException(
                     project,
                 )
             val projectId = projectEntity.id.value

@@ -26,7 +26,7 @@ import org.testcontainers.utility.DockerImageName
 @Import(IntegrationTestConfig::class)
 open class IntegrationTest {
     companion object {
-        private var postgisImage = DockerImageName.parse("postgis/postgis:13-3.0-alpine")
+        private var postgisImage = DockerImageName.parse("postgis/postgis:18-3.6-alpine")
         internal var postgisContainer = PostgreSQLContainer(
             postgisImage.asCompatibleSubstituteFor("postgres"),
         )

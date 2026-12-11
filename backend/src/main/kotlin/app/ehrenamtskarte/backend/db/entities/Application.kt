@@ -2,6 +2,7 @@ package app.ehrenamtskarte.backend.db.entities
 
 import org.jetbrains.exposed.v1.core.dao.id.EntityID
 import org.jetbrains.exposed.v1.core.dao.id.IntIdTable
+import org.jetbrains.exposed.v1.core.inList
 import org.jetbrains.exposed.v1.dao.IntEntity
 import org.jetbrains.exposed.v1.dao.IntEntityClass
 import org.jetbrains.exposed.v1.javatime.CurrentTimestamp
@@ -21,6 +22,7 @@ object Applications : IntIdTable() {
     val note = varchar("note", NOTE_MAX_CHARS).nullable()
     val status = enumerationByName<ApplicationEntity.Status>("status", length = 32)
         .default(ApplicationEntity.Status.Pending)
+        .check("applications_status_check") { it inList ApplicationEntity.Status.entries }
     val statusResolvedDate = timestampWithTimeZone("statusResolvedDate").nullable()
     val rejectionMessage = text("rejectionMessage").nullable()
 }
