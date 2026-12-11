@@ -7,9 +7,10 @@ import com.auth0.jwt.algorithms.Algorithm
 import com.auth0.jwt.exceptions.JWTVerificationException
 import jakarta.servlet.http.HttpServletRequest
 import java.io.File
-import java.time.Instant
-import java.time.temporal.ChronoUnit
 import java.util.Date
+import kotlin.time.Clock
+import kotlin.time.Duration.Companion.hours
+import kotlin.time.toJavaInstant
 
 object JwtService {
     private val secret by lazy {
@@ -22,7 +23,7 @@ object JwtService {
     fun createToken(administrator: Administrator): String =
         JWT.create()
             .withClaim(JwtPayload::adminId.name, administrator.id)
-            .withExpiresAt(Date.from(Instant.now().plus(1, ChronoUnit.HOURS)))
+            .withExpiresAt(Date.from((Clock.System.now() + 1.hours).toJavaInstant()))
             .sign(algorithm)
 
     /**

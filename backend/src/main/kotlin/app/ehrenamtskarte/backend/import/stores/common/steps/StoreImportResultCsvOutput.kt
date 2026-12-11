@@ -3,11 +3,12 @@ package app.ehrenamtskarte.backend.import.stores.common.steps
 import app.ehrenamtskarte.backend.graphql.stores.types.StoreImportReturnResultModel
 import app.ehrenamtskarte.backend.import.stores.ImportConfig
 import app.ehrenamtskarte.backend.import.stores.PipelineStep
+import kotlinx.datetime.todayIn
 import org.apache.commons.csv.CSVFormat
 import org.slf4j.LoggerFactory
 import java.nio.file.Files
 import java.nio.file.Paths
-import java.time.LocalDate
+import kotlin.time.Clock
 
 class StoreImportResultCsvOutput(config: ImportConfig) :
     PipelineStep<StoreImportReturnResultModel, StoreImportReturnResultModel>(config) {
@@ -44,7 +45,7 @@ class StoreImportResultCsvOutput(config: ImportConfig) :
                     }
                     .get().print(writer).use { printer ->
                         printer.printRecord(
-                            LocalDate.now(config.project.timezone),
+                            Clock.System.todayIn(config.project.timezone),
                             result.storesCreated + result.storesUntouched,
                             result.storesCreated,
                             result.storesDeleted,

@@ -23,8 +23,8 @@ import tools.jackson.databind.json.JsonMapper
 import tools.jackson.module.kotlin.kotlinModule
 import java.io.File
 import java.security.SecureRandom
-import java.time.Instant
 import java.util.Base64
+import kotlin.time.Clock
 
 object ApplicationRepository {
     fun persistApplication(
@@ -57,7 +57,7 @@ object ApplicationRepository {
                 this.contactEmailAddress = it.contactEmailAddress
                 this.automaticSource = automaticSource
                 if (automaticSource != ApplicationVerificationExternalSource.NONE) {
-                    this.verifiedDate = Instant.now()
+                    this.verifiedDate = Clock.System.now()
                 }
             }
         }
@@ -118,7 +118,7 @@ object ApplicationRepository {
     ): Boolean {
         val applicationVerification = getApplicationVerification(accessKey)
         return if (!applicationVerification.isVerified) {
-            applicationVerification.verifiedDate = Instant.now()
+            applicationVerification.verifiedDate = Clock.System.now()
             applicationVerification.automaticSource = automaticSource
             true
         } else {
@@ -129,7 +129,7 @@ object ApplicationRepository {
     fun rejectApplicationVerification(accessKey: String): Boolean =
         getApplicationVerification(accessKey).let {
             if (!it.isVerified) {
-                it.rejectedDate = Instant.now()
+                it.rejectedDate = Clock.System.now()
                 true
             } else {
                 false

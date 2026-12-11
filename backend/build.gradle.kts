@@ -111,12 +111,12 @@ dependencies {
     implementation(libs.jetbrains.exposed.core)
     implementation(libs.jetbrains.exposed.dao)
     implementation(libs.jetbrains.exposed.jdbc)
-    implementation(libs.jetbrains.exposed.java.time)
     implementation(libs.jetbrains.exposed.json)
     implementation(libs.jetbrains.exposed.migration.jdbc)
     implementation(libs.jetbrains.exposed.kotlin.datetime)
     implementation(libs.jetbrains.kotlin.reflect)
     implementation(libs.jetbrains.kotlinx.coroutines.reactor)
+    implementation(libs.jetbrains.kotlinx.datetime)
     implementation(libs.jetbrains.kotlinx.html.jvm)
     implementation(libs.jetbrains.kotlinx.serialization.json)
     implementation(libs.kohlschutter.junixsocket.common) { because("PostgreSQL Unix domain socket support") }

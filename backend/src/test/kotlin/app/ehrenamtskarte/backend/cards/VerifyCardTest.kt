@@ -12,6 +12,10 @@ import app.ehrenamtskarte.backend.graphql.shared.types.GraphQLExceptionCode
 import app.ehrenamtskarte.backend.helper.TestData
 import app.ehrenamtskarte.backend.helper.toDataObject
 import app.ehrenamtskarte.backend.helper.toErrorObject
+import app.ehrenamtskarte.backend.shared.utils.todayInSystemTimeZone
+import kotlinx.datetime.DateTimeUnit
+import kotlinx.datetime.minus
+import kotlinx.datetime.plus
 import org.jetbrains.exposed.v1.jdbc.deleteAll
 import org.jetbrains.exposed.v1.jdbc.transactions.transaction
 import org.junit.jupiter.api.BeforeEach
@@ -19,7 +23,6 @@ import org.junit.jupiter.api.Test
 import org.junit.jupiter.params.ParameterizedTest
 import org.junit.jupiter.params.provider.MethodSource
 import org.springframework.http.HttpStatus
-import java.time.LocalDate
 import kotlin.io.encoding.Base64
 import kotlin.random.Random
 import kotlin.test.assertEquals
@@ -68,36 +71,36 @@ internal class VerifyCardTest : IntegrationTest() {
         }
 
         private fun staticExpiredExtendableCard(): Int {
-            val userId = TestData.createUserEntitlement(endDate = LocalDate.now().plusMonths(2L))
+            val userId = TestData.createUserEntitlement(endDate = todayInSystemTimeZone().plus(2, DateTimeUnit.MONTH))
             return TestData.createStaticCard(
                 entitlementId = userId,
-                expirationDay = LocalDate.now().minusMonths(1L).toEpochDay(),
+                expirationDay = todayInSystemTimeZone().minus(1, DateTimeUnit.MONTH).toEpochDays(),
             )
         }
 
         private fun staticFutureNonExtendableCard(): Int {
-            val userId = TestData.createUserEntitlement(endDate = LocalDate.now().plusMonths(1L))
+            val userId = TestData.createUserEntitlement(endDate = todayInSystemTimeZone().plus(1, DateTimeUnit.MONTH))
             return TestData.createStaticCard(
                 entitlementId = userId,
-                startDay = LocalDate.now().plusMonths(1L).toEpochDay(),
-                expirationDay = LocalDate.now().plusMonths(2L).toEpochDay(),
+                startDay = todayInSystemTimeZone().plus(1, DateTimeUnit.MONTH).toEpochDays(),
+                expirationDay = todayInSystemTimeZone().plus(2, DateTimeUnit.MONTH).toEpochDays(),
             )
         }
 
         private fun staticRevokedExtendableCard(): Int {
-            val userId = TestData.createUserEntitlement(endDate = LocalDate.now().plusMonths(2L))
+            val userId = TestData.createUserEntitlement(endDate = todayInSystemTimeZone().plus(2, DateTimeUnit.MONTH))
             return TestData.createStaticCard(
                 entitlementId = userId,
-                expirationDay = LocalDate.now().plusMonths(1L).toEpochDay(),
+                expirationDay = todayInSystemTimeZone().plus(1, DateTimeUnit.MONTH).toEpochDays(),
                 revoked = true,
             )
         }
 
         private fun dynamicExtendableCardWithoutTotpSecret(): Int {
-            val userId = TestData.createUserEntitlement(endDate = LocalDate.now().plusMonths(2L))
+            val userId = TestData.createUserEntitlement(endDate = todayInSystemTimeZone().plus(2, DateTimeUnit.MONTH))
             return TestData.createDynamicCard(
                 entitlementId = userId,
-                expirationDay = LocalDate.now().plusMonths(1L).toEpochDay(),
+                expirationDay = todayInSystemTimeZone().plus(1, DateTimeUnit.MONTH).toEpochDays(),
                 totpSecret = null,
             )
         }
