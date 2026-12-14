@@ -74,7 +74,7 @@ type Address {
 type Administrator {
   email: String!
   id: Int!
-  project: String
+  projectLabel: String
   region: Region
   regionId: Int
   role: Role!
@@ -208,8 +208,8 @@ type Mutation {
   approveApplicationStatus(applicationId: Int!): ApplicationAdmin!
   "Changes an administrator's password"
   changePassword(currentPassword: String!, email: String!, newPassword: String!): Boolean!
-  "Creates a new administrator. The project defaults to the project of the requesting administrator. Only administrators without a project (PROJECT_CREATOR) have to pass it."
-  createAdministrator(email: String!, project: String, regionId: Int, role: Role!, sendWelcomeMail: Boolean!): Boolean!
+  "Creates a new administrator. The projectLabel defaults to the project of the requesting administrator. Only administrators without a project (PROJECT_CREATOR) have to pass it."
+  createAdministrator(email: String!, projectLabel: String, regionId: Int, role: Role!, sendWelcomeMail: Boolean!): Boolean!
   "Creates a new api token for user import endpoint"
   createApiToken(expiresIn: Int!): String!
   "Creates a new digital entitlementcard from self-service portal"
@@ -288,7 +288,7 @@ type PhysicalStore {
 }
 
 type Project {
-  project: String!
+  label: String!
 }
 
 type Query {

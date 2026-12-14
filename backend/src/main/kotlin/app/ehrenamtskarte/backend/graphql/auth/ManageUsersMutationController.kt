@@ -31,7 +31,7 @@ class ManageUsersMutationController(
 ) {
     @GraphQLDescription(
         "Creates a new administrator. " +
-            "The project defaults to the project of the requesting administrator. " +
+            "The projectLabel defaults to the project of the requesting administrator. " +
             "Only administrators without a project (PROJECT_CREATOR) have to pass it.",
     )
     @MutationMapping
@@ -40,11 +40,11 @@ class ManageUsersMutationController(
         @Argument role: Role,
         @Argument regionId: Int?,
         @Argument sendWelcomeMail: Boolean,
-        @Argument project: String?,
+        @Argument projectLabel: String?,
         dfe: DataFetchingEnvironment,
     ): Boolean {
         val authContext = dfe.requireAuthContext()
-        val targetProject = project ?: authContext.project
+        val targetProject = projectLabel ?: authContext.project
 
         transaction {
             val targetProjectEntity = ProjectEntity.find { Projects.label eq targetProject }.firstOrNull()

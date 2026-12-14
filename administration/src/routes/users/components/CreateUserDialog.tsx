@@ -34,7 +34,7 @@ const CreateUserDialog = ({
   const [email, setEmail] = useState('')
   const [role, setRole] = useState<Role | null>(null)
   const [regionId, setRegionId] = useState<number | null>(null)
-  const [project, setProject] = useState<string | null>(null)
+  const [projectLabel, setProjectLabel] = useState<string | null>(null)
   const isProjectCreator = useWhoAmI().me.role === Role.ProjectCreator
   const [sendWelcomeMail, setSendWelcomeMail] = useState(true)
   const [createAdministratorState, createAdministratorMutation] = useMutation(
@@ -46,7 +46,7 @@ const CreateUserDialog = ({
     setEmail('')
     setRole(null)
     setRegionId(null)
-    setProject(null)
+    setProjectLabel(null)
     setSendWelcomeMail(true)
     onClose()
   }
@@ -66,7 +66,7 @@ const CreateUserDialog = ({
     !email ||
     selectedRole === null ||
     (showRegionSelector && regionId === null) ||
-    (isProjectCreator && project === null) ||
+    (isProjectCreator && projectLabel === null) ||
     !isEmailValid(email)
 
   const onConfirm = async () => {
@@ -75,7 +75,7 @@ const CreateUserDialog = ({
       role: selectedRole as Role,
       regionId: getRegionId(),
       sendWelcomeMail,
-      project,
+      projectLabel,
     })
 
     if (result.error) {
@@ -111,7 +111,7 @@ const CreateUserDialog = ({
           required
         />
         {isProjectCreator ? (
-          <ProjectSelector selectedProject={project} onChange={setProject} />
+          <ProjectSelector selectedProject={projectLabel} onChange={setProjectLabel} />
         ) : (
           <RoleSelector selectedRole={role} onChange={setRole} />
         )}

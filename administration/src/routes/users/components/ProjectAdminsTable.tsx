@@ -9,7 +9,7 @@ import DeleteUserDialog from './DeleteUserDialog'
 import EditUserDialog from './EditUserDialog'
 import { StyledTable } from './UsersTable'
 
-type ProjectAdmin = Pick<Administrator, 'id' | 'email' | 'project' | 'role'>
+type ProjectAdmin = Pick<Administrator, 'id' | 'email' | 'projectLabel' | 'role'>
 
 const ProjectAdminsEntry = ({
   project,
@@ -67,7 +67,7 @@ const ProjectAdminsTable = ({
   projectAdmins,
   refetch,
 }: {
-  projects: readonly Pick<Project, 'project'>[]
+  projects: readonly Pick<Project, 'label'>[]
   projectAdmins: readonly ProjectAdmin[]
   refetch: () => void
 }): ReactElement => {
@@ -91,11 +91,11 @@ const ProjectAdminsTable = ({
           </tr>
         </thead>
         <tbody>
-          {projects.map(({ project }) => (
+          {projects.map(({ label }) => (
             <ProjectAdminsEntry
-              key={project}
-              project={project}
-              projectAdmins={projectAdmins.filter(admin => admin.project === project)}
+              key={label}
+              project={label}
+              projectAdmins={projectAdmins.filter(admin => admin.projectLabel === label)}
               onEdit={setUserInEditDialog}
               onDelete={setUserInDeleteDialog}
             />

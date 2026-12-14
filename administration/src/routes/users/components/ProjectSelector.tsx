@@ -40,9 +40,9 @@ const ProjectSelector = ({
           onBlur={() => setInteracted(true)}
           onChange={e => onChange(e.target.value)}
         >
-          {projectsQueryResult.data.projects.map(({ project }) => (
-            <MenuItem key={project} value={project}>
-              {project}
+          {projectsQueryResult.data.projects.map(({ label }) => (
+            <MenuItem key={label} value={label}>
+              {label}
             </MenuItem>
           ))}
         </Select>

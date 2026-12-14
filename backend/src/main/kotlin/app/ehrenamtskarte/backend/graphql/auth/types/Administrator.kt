@@ -14,7 +14,7 @@ import java.util.concurrent.CompletableFuture
 data class Administrator(
     val id: Int,
     val email: String,
-    val project: String? = null, // dummy, resolved via AdministratorResolver
+    val projectLabel: String? = null, // dummy, resolved via AdministratorResolver
     @GraphQLIgnore
     val projectId: Int?,
     val region: Region? = null, // dummy, resolved via AdministratorResolver
@@ -42,9 +42,9 @@ class AdministratorResolver {
             ?.let { dfe.loadFrom(RegionDataLoader::class, it) }
             ?: CompletableFuture.completedFuture(null)
 
-    @SchemaMapping(typeName = "Administrator", field = "project")
-    fun project(admin: Administrator, dfe: DataFetchingEnvironment): CompletableFuture<String?> =
+    @SchemaMapping(typeName = "Administrator", field = "projectLabel")
+    fun projectLabel(admin: Administrator, dfe: DataFetchingEnvironment): CompletableFuture<String?> =
         admin.projectId
-            ?.let { dfe.loadFrom(ProjectDataLoader::class, it).thenApply { project -> project?.project } }
+            ?.let { dfe.loadFrom(ProjectDataLoader::class, it).thenApply { project -> project?.label } }
             ?: CompletableFuture.completedFuture(null)
 }
