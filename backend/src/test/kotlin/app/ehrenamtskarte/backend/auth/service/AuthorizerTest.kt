@@ -17,12 +17,14 @@ import app.ehrenamtskarte.backend.db.entities.mayUpdateApplicationsInRegion
 import app.ehrenamtskarte.backend.db.entities.mayUpdateFreinetAgencyInformationInRegion
 import app.ehrenamtskarte.backend.db.entities.mayUpdateSettingsInRegion
 import app.ehrenamtskarte.backend.db.entities.mayUpdateStoresInProject
+import app.ehrenamtskarte.backend.db.entities.mayViewAllProjects
 import app.ehrenamtskarte.backend.db.entities.mayViewApiMetadataInProject
 import app.ehrenamtskarte.backend.db.entities.mayViewApplicationsInRegion
 import app.ehrenamtskarte.backend.db.entities.mayViewCardStatisticsInProject
 import app.ehrenamtskarte.backend.db.entities.mayViewCardStatisticsInRegion
 import app.ehrenamtskarte.backend.db.entities.mayViewFreinetAgencyInformationInRegion
 import app.ehrenamtskarte.backend.db.entities.mayViewHashingPepper
+import app.ehrenamtskarte.backend.db.entities.mayViewProjectAdminsOfAllProjects
 import app.ehrenamtskarte.backend.db.entities.mayViewUsersInProject
 import app.ehrenamtskarte.backend.db.entities.mayViewUsersInRegion
 import app.ehrenamtskarte.backend.graphql.auth.types.Role
@@ -202,6 +204,40 @@ internal class AuthorizerTest : IntegrationTest() {
     }
 
     @Test
+    fun testMayViewAllProjects() {
+        transaction {
+            assertTrue(projectCreator.mayViewAllProjects())
+
+            assertFalse(bayernProjectAdmin.mayViewAllProjects())
+            assertFalse(bayernRegionAdmin.mayViewAllProjects())
+            assertFalse(bayernRegionManager.mayViewAllProjects())
+            assertFalse(bayernExternalUser.mayViewAllProjects())
+            assertFalse(koblenzProjectAdmin.mayViewAllProjects())
+            assertFalse(koblenzRegionAdmin.mayViewAllProjects())
+            assertFalse(koblenzRegionManager.mayViewAllProjects())
+            assertFalse(nuernbergProjectAdmin.mayViewAllProjects())
+            assertFalse(nuernbergStoreManager.mayViewAllProjects())
+        }
+    }
+
+    @Test
+    fun testMayViewProjectAdminsOfAllProjects() {
+        transaction {
+            assertTrue(projectCreator.mayViewProjectAdminsOfAllProjects())
+
+            assertFalse(bayernProjectAdmin.mayViewProjectAdminsOfAllProjects())
+            assertFalse(bayernRegionAdmin.mayViewProjectAdminsOfAllProjects())
+            assertFalse(bayernRegionManager.mayViewProjectAdminsOfAllProjects())
+            assertFalse(bayernExternalUser.mayViewProjectAdminsOfAllProjects())
+            assertFalse(koblenzProjectAdmin.mayViewProjectAdminsOfAllProjects())
+            assertFalse(koblenzRegionAdmin.mayViewProjectAdminsOfAllProjects())
+            assertFalse(koblenzRegionManager.mayViewProjectAdminsOfAllProjects())
+            assertFalse(nuernbergProjectAdmin.mayViewProjectAdminsOfAllProjects())
+            assertFalse(nuernbergStoreManager.mayViewProjectAdminsOfAllProjects())
+        }
+    }
+
+    @Test
     fun testMayViewUsersInRegion() {
         transaction {
             assertTrue(bayernProjectAdmin.mayViewUsersInRegion(bayernRegion))
@@ -309,8 +345,17 @@ internal class AuthorizerTest : IntegrationTest() {
             assertFalse(nuernbergProjectAdmin.mayCreateUser(koblenzId, Role.PROJECT_ADMIN, null))
             assertFalse(nuernbergProjectAdmin.mayCreateUser(nuernbergId, Role.NO_RIGHTS, null))
             assertFalse(nuernbergProjectAdmin.mayCreateUser(nuernbergId, Role.EXTERNAL_VERIFIED_API_USER, null))
-            assertFalse(projectCreator.mayCreateUser(bayernId, Role.PROJECT_ADMIN, null))
             assertFalse(bayernProjectAdmin.mayCreateUser(bayernId, Role.PROJECT_CREATOR, null))
+
+            assertTrue(projectCreator.mayCreateUser(bayernId, Role.PROJECT_ADMIN, null))
+            assertTrue(projectCreator.mayCreateUser(koblenzId, Role.PROJECT_ADMIN, null))
+            assertTrue(projectCreator.mayCreateUser(nuernbergId, Role.PROJECT_ADMIN, null))
+            assertFalse(projectCreator.mayCreateUser(bayernId, Role.REGION_ADMIN, bayernRegion))
+            assertFalse(projectCreator.mayCreateUser(bayernId, Role.REGION_MANAGER, bayernRegion))
+            assertFalse(projectCreator.mayCreateUser(bayernId, Role.PROJECT_STORE_MANAGER, null))
+            assertFalse(projectCreator.mayCreateUser(bayernId, Role.EXTERNAL_VERIFIED_API_USER, null))
+            assertFalse(projectCreator.mayCreateUser(bayernId, Role.PROJECT_CREATOR, null))
+            assertFalse(projectCreator.mayCreateUser(bayernId, Role.NO_RIGHTS, null))
         }
     }
 
@@ -368,9 +413,20 @@ internal class AuthorizerTest : IntegrationTest() {
                     null,
                 ),
             )
-            assertFalse(projectCreator.mayEditUser(bayernRegionAdmin, bayernId, Role.REGION_ADMIN, bayernRegion))
             assertFalse(bayernProjectAdmin.mayEditUser(bayernRegionAdmin, bayernId, Role.PROJECT_CREATOR, null))
             assertFalse(bayernProjectAdmin.mayEditUser(projectCreator, bayernId, Role.PROJECT_ADMIN, null))
+
+            assertTrue(projectCreator.mayEditUser(bayernProjectAdmin, bayernId, Role.PROJECT_ADMIN, null))
+            assertTrue(projectCreator.mayEditUser(koblenzProjectAdmin, koblenzId, Role.PROJECT_ADMIN, null))
+            assertTrue(projectCreator.mayEditUser(nuernbergProjectAdmin, nuernbergId, Role.PROJECT_ADMIN, null))
+            assertFalse(projectCreator.mayEditUser(bayernProjectAdmin, bayernId, Role.REGION_ADMIN, bayernRegion))
+            assertFalse(projectCreator.mayEditUser(bayernProjectAdmin, bayernId, Role.PROJECT_STORE_MANAGER, null))
+            assertFalse(projectCreator.mayEditUser(bayernProjectAdmin, bayernId, Role.PROJECT_CREATOR, null))
+            assertFalse(projectCreator.mayEditUser(bayernProjectAdmin, bayernId, Role.NO_RIGHTS, null))
+            assertFalse(projectCreator.mayEditUser(bayernRegionAdmin, bayernId, Role.REGION_ADMIN, bayernRegion))
+            assertFalse(projectCreator.mayEditUser(bayernRegionAdmin, bayernId, Role.PROJECT_ADMIN, null))
+            assertFalse(projectCreator.mayEditUser(nuernbergStoreManager, nuernbergId, Role.PROJECT_ADMIN, null))
+            assertFalse(projectCreator.mayEditUser(projectCreator, bayernId, Role.PROJECT_ADMIN, null))
         }
     }
 
@@ -401,8 +457,16 @@ internal class AuthorizerTest : IntegrationTest() {
 
             assertTrue(nuernbergProjectAdmin.mayDeleteUser(nuernbergProjectAdmin))
             assertFalse(nuernbergProjectAdmin.mayDeleteUser(bayernRegionAdmin))
-            assertFalse(projectCreator.mayDeleteUser(bayernRegionAdmin))
             assertFalse(bayernProjectAdmin.mayDeleteUser(projectCreator))
+
+            assertTrue(projectCreator.mayDeleteUser(bayernProjectAdmin))
+            assertTrue(projectCreator.mayDeleteUser(koblenzProjectAdmin))
+            assertTrue(projectCreator.mayDeleteUser(nuernbergProjectAdmin))
+            assertFalse(projectCreator.mayDeleteUser(bayernRegionAdmin))
+            assertFalse(projectCreator.mayDeleteUser(bayernRegionManager))
+            assertFalse(projectCreator.mayDeleteUser(bayernExternalUser))
+            assertFalse(projectCreator.mayDeleteUser(nuernbergStoreManager))
+            assertFalse(projectCreator.mayDeleteUser(projectCreator))
         }
     }
 

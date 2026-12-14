@@ -10,7 +10,9 @@ import BaseCheckbox from '../../../components/BaseCheckbox'
 import ConfirmDialog from '../../../components/ConfirmDialog'
 import { messageFromGraphQlError } from '../../../errors'
 import { CreateAdministratorDocument, Role } from '../../../graphql'
+import { useWhoAmI } from '../../../provider/WhoAmIProvider'
 import { isEmailValid } from '../../../util/verifications'
+import ProjectSelector from './ProjectSelector'
 import RegionSelector from './RegionSelector'
 import RoleSelector from './RoleSelector'
 
@@ -32,6 +34,8 @@ const CreateUserDialog = ({
   const [email, setEmail] = useState('')
   const [role, setRole] = useState<Role | null>(null)
   const [regionId, setRegionId] = useState<number | null>(null)
+  const [projectLabel, setProjectLabel] = useState<string | null>(null)
+  const isProjectCreator = useWhoAmI().me.role === Role.ProjectCreator
   const [sendWelcomeMail, setSendWelcomeMail] = useState(true)
   const [createAdministratorState, createAdministratorMutation] = useMutation(
     CreateAdministratorDocument,
@@ -42,28 +46,39 @@ const CreateUserDialog = ({
     setEmail('')
     setRole(null)
     setRegionId(null)
+    setProjectLabel(null)
     setSendWelcomeMail(true)
     onClose()
   }
+
+  const selectedRole = isProjectCreator ? Role.ProjectAdmin : role
 
   const getRegionId = () => {
     if (regionIdOverride !== null) {
       return regionIdOverride
     }
-    return role !== null && rolesWithRegion.includes(role) ? regionId : null
+    return selectedRole !== null && rolesWithRegion.includes(selectedRole) ? regionId : null
   }
 
   const showRegionSelector =
-    regionIdOverride === null && role !== null && rolesWithRegion.includes(role)
+    regionIdOverride === null && selectedRole !== null && rolesWithRegion.includes(selectedRole)
   const userCreationDisabled =
-    !email || role === null || (showRegionSelector && regionId === null) || !isEmailValid(email)
+    !email ||
+    selectedRole === null ||
+    (showRegionSelector && regionId === null) ||
+    (isProjectCreator && projectLabel === null) ||
+    !isEmailValid(email)
 
   const onConfirm = async () => {
+    if (selectedRole === null) {
+      return
+    }
     const result = await createAdministratorMutation({
       email,
-      role: role as Role,
+      role: selectedRole,
       regionId: getRegionId(),
       sendWelcomeMail,
+      projectLabel,
     })
 
     if (result.error) {
@@ -98,7 +113,11 @@ const CreateUserDialog = ({
           errorMessage={t('noUserNameError')}
           required
         />
-        <RoleSelector selectedRole={role} onChange={setRole} />
+        {isProjectCreator ? (
+          <ProjectSelector selectedProject={projectLabel} onChange={setProjectLabel} />
+        ) : (
+          <RoleSelector selectedRole={role} onChange={setRole} />
+        )}
 
         {showRegionSelector ? (
           <RegionSelector

@@ -108,6 +108,10 @@ fun AdministratorEntity.mayUpdateSettingsInRegion(regionId: Int): Boolean =
 fun AdministratorEntity.mayViewUsersInProject(projectId: Int): Boolean =
     isInProject(projectId) && hasRole(Role.PROJECT_ADMIN)
 
+fun AdministratorEntity.mayViewAllProjects(): Boolean = hasRole(Role.PROJECT_CREATOR)
+
+fun AdministratorEntity.mayViewProjectAdminsOfAllProjects(): Boolean = hasRole(Role.PROJECT_CREATOR)
+
 fun AdministratorEntity.mayViewUsersInRegion(region: RegionEntity): Boolean =
     mayViewUsersInProject(region.projectId.value) ||
         (hasRole(Role.REGION_ADMIN) && isInRegion(region.id.value))
@@ -125,56 +129,71 @@ fun AdministratorEntity.mayCreateUser(
     newAdminProjectId: Int,
     newAdminRole: Role,
     newAdminRegion: RegionEntity?,
-): Boolean {
-    if (!isInProject(newAdminProjectId) || newAdminRole in setOf(Role.NO_RIGHTS, Role.PROJECT_CREATOR)) {
-        return false
+): Boolean =
+    when {
+        hasRole(Role.PROJECT_CREATOR) &&
+            newAdminRole == Role.PROJECT_ADMIN &&
+            newAdminRegion == null -> true
+        hasRole(Role.PROJECT_ADMIN) &&
+            isInProject(newAdminProjectId) &&
+            newAdminRole == Role.EXTERNAL_VERIFIED_API_USER &&
+            // TODO Remove nested transaction
+            transaction { isInProject(EAK_BAYERN_PROJECT) } -> true
+        hasRole(Role.PROJECT_ADMIN) &&
+            isInProject(newAdminProjectId) &&
+            newAdminRole !in setOf(Role.NO_RIGHTS, Role.PROJECT_CREATOR, Role.EXTERNAL_VERIFIED_API_USER) -> true
+        hasRole(Role.REGION_ADMIN) &&
+            isInProject(newAdminProjectId) &&
+            newAdminRegion != null &&
+            regionId == newAdminRegion.id &&
+            newAdminRole in setOf(Role.REGION_ADMIN, Role.REGION_MANAGER) -> true
+        else -> false
     }
-    if (hasRole(Role.PROJECT_ADMIN)) {
-        if (newAdminRole == Role.EXTERNAL_VERIFIED_API_USER) {
-            return transaction { isInProject(EAK_BAYERN_PROJECT) }
-        }
-        return true
-    }
-    return hasRole(Role.REGION_ADMIN) &&
-        newAdminRegion != null &&
-        regionId == newAdminRegion.id &&
-        newAdminRole in setOf(Role.REGION_ADMIN, Role.REGION_MANAGER)
-}
 
 fun AdministratorEntity.mayEditUser(
     existingAdmin: AdministratorEntity,
     newAdminProjectId: Int,
     newAdminRole: Role,
     newAdminRegion: RegionEntity?,
-): Boolean {
-    if (!isInProject(newAdminProjectId) ||
-        !existingAdmin.isInProject(newAdminProjectId) ||
-        newAdminRole in setOf(Role.NO_RIGHTS, Role.PROJECT_CREATOR)
-    ) {
-        return false
+): Boolean =
+    when {
+        hasRole(Role.PROJECT_CREATOR) &&
+            existingAdmin.hasRole(Role.PROJECT_ADMIN) &&
+            newAdminRole == Role.PROJECT_ADMIN &&
+            newAdminRegion == null -> true
+        hasRole(Role.PROJECT_ADMIN) &&
+            isInProject(newAdminProjectId) &&
+            existingAdmin.isInProject(newAdminProjectId) &&
+            newAdminRole == Role.EXTERNAL_VERIFIED_API_USER &&
+            // TODO Remove nested transaction
+            transaction { isInProject(EAK_BAYERN_PROJECT) } -> true
+        hasRole(Role.PROJECT_ADMIN) &&
+            isInProject(newAdminProjectId) &&
+            existingAdmin.isInProject(newAdminProjectId) &&
+            newAdminRole !in setOf(Role.NO_RIGHTS, Role.PROJECT_CREATOR, Role.EXTERNAL_VERIFIED_API_USER) -> true
+        hasRole(Role.REGION_ADMIN) &&
+            isInProject(newAdminProjectId) &&
+            existingAdmin.isInProject(newAdminProjectId) &&
+            existingAdmin.regionId == regionId &&
+            newAdminRegion != null &&
+            regionId == newAdminRegion.id &&
+            newAdminRole in setOf(Role.REGION_ADMIN, Role.REGION_MANAGER) -> true
+        else -> false
     }
-    if (hasRole(Role.PROJECT_ADMIN)) {
-        if (newAdminRole == Role.EXTERNAL_VERIFIED_API_USER) {
-            return transaction { isInProject(EAK_BAYERN_PROJECT) }
-        }
-        return true
-    }
-    return hasRole(Role.REGION_ADMIN) &&
-        existingAdmin.regionId == regionId &&
-        newAdminRegion != null &&
-        regionId == newAdminRegion.id &&
-        newAdminRole in setOf(Role.REGION_ADMIN, Role.REGION_MANAGER)
-}
 
-fun AdministratorEntity.mayDeleteUser(existingAdmin: AdministratorEntity): Boolean {
-    if (projectId == null || projectId != existingAdmin.projectId) {
-        return false
+fun AdministratorEntity.mayDeleteUser(existingAdmin: AdministratorEntity): Boolean =
+    when {
+        hasRole(Role.PROJECT_CREATOR) &&
+            existingAdmin.hasRole(Role.PROJECT_ADMIN) -> true
+        hasRole(Role.PROJECT_ADMIN) &&
+            projectId != null &&
+            projectId == existingAdmin.projectId -> true
+        hasRole(Role.REGION_ADMIN) &&
+            projectId != null &&
+            projectId == existingAdmin.projectId &&
+            existingAdmin.regionId == regionId -> true
+        else -> false
     }
-    if (hasRole(Role.PROJECT_ADMIN)) {
-        return true
-    }
-    return hasRole(Role.REGION_ADMIN) && existingAdmin.regionId == regionId
-}
 
 fun AdministratorEntity.mayUpdateStoresInProject(projectId: Int): Boolean =
     isInProject(projectId) && hasRole(Role.PROJECT_STORE_MANAGER)

@@ -40,6 +40,7 @@ const EditUserDialog = ({
   const [notificationConfirmed, setNotificationConfirmed] = useState(false)
   const [editAdministratorState, editAdministratorMutation] = useMutation(EditAdministratorDocument)
   const rolesWithRegion = [Role.RegionManager, Role.RegionAdmin]
+  const isProjectCreator = me?.role === Role.ProjectCreator
 
   const onEditUser = async () => {
     if (selectedUser != null) {
@@ -123,14 +124,16 @@ const EditUserDialog = ({
           errorMessage={t('noUserNameError')}
           required
         />
-        <RoleSelector selectedRole={role} onChange={setRole} />
+        {isProjectCreator ? null : <RoleSelector selectedRole={role} onChange={setRole} />}
         {showRegionSelector ? (
           <RegionSelector
             onSelect={region => setRegionId(region ? region.id : null)}
             selectedId={regionId}
           />
         ) : null}
-        <AlertBox fullWidth severity='info' description={editUserAlertDescription} />
+        {isProjectCreator ? null : (
+          <AlertBox fullWidth severity='info' description={editUserAlertDescription} />
+        )}
         {selectedUser?.id === me?.id ? (
           <AlertBox
             fullWidth

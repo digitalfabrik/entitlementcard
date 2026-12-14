@@ -38,10 +38,13 @@ const NavigationItems = ({ variant }: NavigationItemsProps): ReactElement => {
         ) : null}
       </RenderGuard>
 
-      <RenderGuard allowedRoles={[Role.RegionAdmin, Role.ProjectAdmin]}>
+      <RenderGuard allowedRoles={[Role.RegionAdmin, Role.ProjectAdmin, Role.ProjectCreator]}>
         <Button href='/users' variant={variant} startIcon={<People />}>
           {t('manageUsers')}
         </Button>
+      </RenderGuard>
+
+      <RenderGuard allowedRoles={[Role.RegionAdmin, Role.ProjectAdmin]}>
         {config.cardStatistics.enabled ? (
           <Button href='/statistics' variant={variant} startIcon={<Analytics />}>
             {t('statistics')}
