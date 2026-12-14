@@ -13,6 +13,9 @@ import app.ehrenamtskarte.backend.helper.SampleCards.getEncoded
 import app.ehrenamtskarte.backend.helper.TestData
 import app.ehrenamtskarte.backend.helper.toDataObject
 import app.ehrenamtskarte.backend.helper.toErrorObject
+import app.ehrenamtskarte.backend.shared.utils.todayInSystemTimeZone
+import kotlinx.datetime.DateTimeUnit
+import kotlinx.datetime.minus
 import org.jetbrains.exposed.v1.core.eq
 import org.jetbrains.exposed.v1.jdbc.deleteAll
 import org.jetbrains.exposed.v1.jdbc.selectAll
@@ -20,7 +23,6 @@ import org.jetbrains.exposed.v1.jdbc.transactions.transaction
 import org.junit.jupiter.api.BeforeEach
 import org.junit.jupiter.api.Test
 import org.springframework.http.HttpStatus
-import java.time.LocalDate
 import kotlin.io.encoding.Base64
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
@@ -108,7 +110,7 @@ internal class CreateCardFromSelfServiceTest : IntegrationTest() {
     fun `should return an error when user entitlements expired`() {
         TestData.createUserEntitlement(
             userHash = $$"$argon2id$v=19$m=19456,t=2,p=1$cr3lP9IMUKNz4BLfPGlAOHq1z98G5/2tTbhDIko35tY",
-            endDate = LocalDate.now().minusDays(1L),
+            endDate = todayInSystemTimeZone().minus(1, DateTimeUnit.DAY),
             regionId = 95,
         )
 
@@ -189,12 +191,12 @@ internal class CreateCardFromSelfServiceTest : IntegrationTest() {
                 .single().let {
                     assertNotNull(it.activationSecretHash)
                     assertNull(it.totpSecret)
-                    assertEquals(userEntitlement.endDate.toEpochDay(), it.expirationDay)
+                    assertEquals(userEntitlement.endDate.toEpochDays(), it.expirationDay)
                     assertFalse(it.revoked)
                     assertEquals(userRegionId, it.regionId.value)
                     assertNull(it.issuerId)
                     assertNull(it.firstActivationDate)
-                    assertEquals(userEntitlement.startDate.toEpochDay(), it.startDay)
+                    assertEquals(userEntitlement.startDate.toEpochDays(), it.startDay)
                     assertEquals(userEntitlement.id, it.entitlementId)
                 }
 
@@ -202,12 +204,12 @@ internal class CreateCardFromSelfServiceTest : IntegrationTest() {
                 .single().let {
                     assertNull(it.activationSecretHash)
                     assertNull(it.totpSecret)
-                    assertEquals(userEntitlement.endDate.toEpochDay(), it.expirationDay)
+                    assertEquals(userEntitlement.endDate.toEpochDays(), it.expirationDay)
                     assertFalse(it.revoked)
                     assertEquals(userRegionId, it.regionId.value)
                     assertNull(it.issuerId)
                     assertNull(it.firstActivationDate)
-                    assertEquals(userEntitlement.startDate.toEpochDay(), it.startDay)
+                    assertEquals(userEntitlement.startDate.toEpochDays(), it.startDay)
                     assertEquals(userEntitlement.id, it.entitlementId)
                 }
         }

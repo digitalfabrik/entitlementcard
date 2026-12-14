@@ -4,6 +4,7 @@ import app.ehrenamtskarte.backend.graphql.exceptions.InvalidApplicationConfirmat
 import app.ehrenamtskarte.backend.graphql.exceptions.InvalidContactInformationSizeException
 import org.jetbrains.exposed.v1.core.dao.id.EntityID
 import org.jetbrains.exposed.v1.core.dao.id.IntIdTable
+import org.jetbrains.exposed.v1.core.inList
 import org.jetbrains.exposed.v1.dao.IntEntity
 import org.jetbrains.exposed.v1.dao.IntEntityClass
 
@@ -34,6 +35,7 @@ object Regions : IntIdTable() {
     val contactInformation = text("contactInformation").nullable()
     val availableCardFormats = enumerationByName("availableCardFormats", 30, AvailableCardFormats::class)
         .default(AvailableCardFormats.DIGITAL_AND_PHYSICAL)
+        .check("regions_availableCardFormats_check") { it inList AvailableCardFormats.entries }
 
     init {
         uniqueIndex("unique_projectid_regionidentifier", projectId, regionIdentifier)

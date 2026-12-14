@@ -112,7 +112,7 @@ object AcceptingStoresRepository {
                 )
             }
 
-        return Projects.project eq project and categoryMatcher and textMatcher
+        return Projects.label eq project and categoryMatcher and textMatcher
     }
 
     fun getIdIfExists(acceptingStore: AcceptingStore, projectId: EntityID<Int>, regionId: EntityID<Int>?): Int? {
@@ -274,7 +274,7 @@ object AcceptingStoresRepository {
     fun findByPhysicalStoreIdsInProject(project: String, physicalStoreIds: List<Int>): List<AcceptingStoreEntity> =
         (Projects innerJoin AcceptingStores innerJoin PhysicalStores)
             .select(AcceptingStores.columns)
-            .where { Projects.project eq project and (PhysicalStores.id inList physicalStoreIds) }
+            .where { Projects.label eq project and (PhysicalStores.id inList physicalStoreIds) }
             .let { AcceptingStoreEntity.wrapRows(it) }
             .with(AcceptingStoreEntity::descriptions)
             .toList()

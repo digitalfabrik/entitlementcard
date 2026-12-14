@@ -117,7 +117,7 @@ enum class TestAdministrators(
     companion object {
         fun createAll() {
             transaction {
-                val projectMap = ProjectEntity.all().associateBy { it.project }
+                val projectMap = ProjectEntity.all().associateBy { it.label }
                 TestAdministrators.entries.forEach { admin ->
                     val project = admin.project?.let {
                         projectMap[it] ?: throw Exception("Project $it not found!")

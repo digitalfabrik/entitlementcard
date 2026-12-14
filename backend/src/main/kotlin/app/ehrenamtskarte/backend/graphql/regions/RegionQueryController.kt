@@ -69,10 +69,10 @@ class RegionQueryController(
         @Argument project: String,
     ): List<Region> =
         transaction {
-            val projectEntity = ProjectEntity.find { Projects.project eq project }.firstOrNull()
+            val projectEntity = ProjectEntity.find { Projects.label eq project }.firstOrNull()
                 ?: throw ProjectNotFoundException(project)
 
-            if (projectEntity.project != EAK_BAYERN_PROJECT) {
+            if (projectEntity.label != EAK_BAYERN_PROJECT) {
                 throw NotEakProjectException()
             }
             regionIdentifierService.regionIdentifierByPostalCode

@@ -23,7 +23,8 @@ services:
       - POSTGRES_USER=postgres
       - POSTGRES_PASSWORD=postgres
     volumes:
-      - db:/var/lib/postgresql/data
+      # https://hub.docker.com/_/postgres#pgdata
+      - db:/var/lib/postgresql
     ports:
       - 127.0.0.1:5432:5432
     networks:

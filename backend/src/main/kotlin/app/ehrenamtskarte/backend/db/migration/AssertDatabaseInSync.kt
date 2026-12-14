@@ -2,10 +2,8 @@ package app.ehrenamtskarte.backend.db.migration
 
 import app.ehrenamtskarte.backend.db.entities.Migrations
 import app.ehrenamtskarte.backend.db.migration.migrations.MigrationsRegistry
-import org.jetbrains.exposed.v1.core.Table
-import org.jetbrains.exposed.v1.jdbc.SchemaUtils
-import org.jetbrains.exposed.v1.jdbc.transactions.TransactionManager
 import org.jetbrains.exposed.v1.jdbc.vendors.currentDialectMetadata
+import org.jetbrains.exposed.v1.migration.jdbc.MigrationUtils as ExposedMigrationUtils
 
 class DatabaseOutOfSyncException(suggestedMigrationStatements: List<String>? = null, comment: String? = null) :
     Exception(
@@ -58,30 +56,9 @@ fun assertDatabaseIsInSync() {
         }
     }
 
-    val statements = SchemaUtils.statementsRequiredToActualizeScheme(*allTables) + dropExcessiveColumns(*allTables)
+    // Also includes statements to drop columns that exist in the database but not in code
+    val statements = ExposedMigrationUtils.statementsRequiredForDatabaseMigration(*allTables)
     if (statements.isNotEmpty() || outOfSyncComment != null) {
         throw DatabaseOutOfSyncException(statements, comment = outOfSyncComment)
     }
-}
-
-/**
- * Checks whether there exist any excessive columns for the passed tables.
- * Returns a list of SQL statements to drop these excessive columns.
- */
-private fun dropExcessiveColumns(vararg tables: Table): List<String> {
-    val transaction = TransactionManager.current()
-
-    val statements = mutableListOf<String>()
-    val existingColumnsByTable = currentDialectMetadata.tableColumns(*tables)
-    for (table in tables) {
-        val columns = existingColumnsByTable[table] ?: continue
-        for (column in columns) {
-            val columnInCode = table.columns.singleOrNull { it.name.equals(column.name, ignoreCase = true) }
-            if (columnInCode == null) {
-                statements += "ALTER TABLE ${transaction.identity(table)} DROP ${column.name}"
-            }
-        }
-    }
-
-    return statements
 }

@@ -27,7 +27,7 @@ data class AuthContext(
         get() = projectEntity.id.value
 
     val project: String
-        get() = projectEntity.project
+        get() = projectEntity.label
 
     val projectEntityId: EntityID<Int>
         get() = projectEntity.id

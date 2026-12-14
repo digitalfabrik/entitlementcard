@@ -24,12 +24,17 @@ import io.ktor.http.path
 import io.sentry.Sentry
 import io.sentry.SentryLevel
 import kotlinx.coroutines.runBlocking
+import kotlinx.datetime.LocalDate
+import kotlinx.datetime.LocalDateTime
+import kotlinx.datetime.TimeZone
+import kotlinx.datetime.format
+import kotlinx.datetime.format.char
+import kotlinx.datetime.toLocalDateTime
 import org.slf4j.LoggerFactory
 import tools.jackson.databind.JsonNode
 import tools.jackson.databind.node.ObjectNode
 import tools.jackson.module.kotlin.jacksonObjectMapper
-import java.time.LocalDateTime
-import java.time.format.DateTimeFormatter
+import kotlin.time.Clock
 
 class FreinetApi(
     private val httpClient: HttpClient,
@@ -80,9 +85,9 @@ class FreinetApi(
         val email = personalDataNode.findValueByName("emailAddress")
         val phone = personalDataNode.findValueByName("telephone")
 
-        val currentDateTime = LocalDateTime
-            .now()
-            .format(DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss"))
+        val currentDateTime = Clock.System.now()
+            .toLocalDateTime(TimeZone.currentSystemDefault())
+            .format(PROTOCOL_DATE_TIME_FORMAT)
 
         val address = FreinetAddress(
             adress_strasse = listOfNotNull(street, houseNumber).joinToString(" ").trim().takeIf { it.isNotBlank() },
@@ -265,4 +270,17 @@ class FreinetApi(
     companion object {
         private val objectMapper by lazy { jacksonObjectMapper() }
     }
+}
+
+/**
+ * Date time format `yyyy-MM-dd HH:mm:ss` expected by the Freinet API.
+ */
+private val PROTOCOL_DATE_TIME_FORMAT = LocalDateTime.Format {
+    date(LocalDate.Formats.ISO)
+    char(' ')
+    hour()
+    char(':')
+    minute()
+    char(':')
+    second()
 }

@@ -29,7 +29,7 @@ class HealthController(
         try {
             transaction {
                 val projectIds = config.projects.map { it.id }
-                val projects = ProjectEntity.find { Projects.project inList projectIds }
+                val projects = ProjectEntity.find { Projects.label inList projectIds }
 
                 if (projects.empty()) {
                     logger.warn("Health check failed: No projects found in the database")

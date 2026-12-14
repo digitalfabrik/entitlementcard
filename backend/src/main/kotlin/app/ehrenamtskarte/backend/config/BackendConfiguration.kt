@@ -2,11 +2,15 @@ package app.ehrenamtskarte.backend.config
 
 import app.ehrenamtskarte.backend.shared.exceptions.ProjectNotFoundException
 import com.fasterxml.jackson.annotation.JsonCreator
+import kotlinx.datetime.TimeZone
+import tools.jackson.core.JsonParser
+import tools.jackson.databind.DeserializationContext
 import tools.jackson.databind.DeserializationFeature
+import tools.jackson.databind.ValueDeserializer
+import tools.jackson.databind.module.SimpleModule
 import tools.jackson.dataformat.yaml.YAMLMapper
 import tools.jackson.module.kotlin.kotlinModule
 import java.net.URL
-import java.time.ZoneId
 
 data class PostgresConfig(val url: String, val user: String, val password: String)
 
@@ -21,18 +25,59 @@ data class MatomoConfig(val siteId: Int, val accessToken: String)
 data class FreinetConfig(val host: String, val path: String, val portalId: String, val accessToken: String)
 
 data class ProjectConfig(
+    /**
+     * Now: [app.ehrenamtskarte.backend.db.entities.Projects.label]
+     */
     val id: String,
+    /**
+     * Enable remote usage of the admin API with access tokens
+     *
+     * TODO Update server config for bayern, then actually check for this flag
+     *
+     * Originally `administration:ProjectConfig.applicationFeature.applicationUsableWithApiToken`
+     */
+    val apiRemoteAccess: Boolean = false,
+    /**
+     * Now: [app.ehrenamtskarte.backend.db.data.EakStoresImporterConfig00.importUrl]
+     */
     val importUrl: String,
+    /**
+     * Now: redundant, see [app.ehrenamtskarte.backend.db.data.StoresImporterConfig]
+     */
     val pipelineName: String?,
+    /**
+     * Now: [app.ehrenamtskarte.backend.db.entities.Projects.adminUiBaseUrl]
+     */
     val administrationBaseUrl: String,
+    /**
+     * Now: [app.ehrenamtskarte.backend.db.entities.Projects.sharedSenderName]
+     */
     val administrationName: String,
-    val timezone: ZoneId,
+    /**
+     * Now: [app.ehrenamtskarte.backend.db.entities.Projects.adminTimeZoneDefault]
+     */
+    val timezone: TimeZone,
+    /**
+     * Now: [app.ehrenamtskarte.backend.db.entities.Projects.adminCardSelfService]
+     */
     val selfServiceEnabled: Boolean,
+    /**
+     * Now: [app.ehrenamtskarte.backend.db.entities.Projects.sharedSenderSignature]
+     */
     val emailSignature: String,
     val smtp: SmtpConfig,
     val matomo: MatomoConfig?,
+    /**
+     * Now: [app.ehrenamtskarte.backend.db.entities.Projects.adminFreinetConfig]
+     */
     val freinet: FreinetConfig?,
+    /**
+     * Now: [app.ehrenamtskarte.backend.db.data.EakStoresImporterConfig00.filteredStores]
+     */
     val filteredStoresOutput: String?,
+    /**
+     * Now: redundant, use a default location per project.
+     */
     val importLogFilePath: String?,
 )
 
@@ -79,7 +124,7 @@ data class BackendConfiguration(
     companion object {
         private val mapper = YAMLMapper.builder()
             .addModule(kotlinModule())
-            // JSR-310 (java.time) support is built into jackson-databind in Jackson 3, no module needed.
+            .addModule(SimpleModule().addDeserializer(TimeZone::class.java, TimeZoneDeserializer()))
             // Allows unknown (potentially future) config options.
             // Without this parsing a config fails if a property is defined that is missing
             // from the BackendConfiguration class. We might want to be able to load configs that contain configuration
@@ -92,4 +137,11 @@ data class BackendConfiguration(
                 it.sanityCheckMatomoConfig()
             }
     }
+}
+
+/**
+ * Deserializes IANA time zone identifiers (e.g. "Europe/Berlin") into [TimeZone].
+ */
+private class TimeZoneDeserializer : ValueDeserializer<TimeZone>() {
+    override fun deserialize(p: JsonParser, ctxt: DeserializationContext): TimeZone = TimeZone.of(p.valueAsString)
 }

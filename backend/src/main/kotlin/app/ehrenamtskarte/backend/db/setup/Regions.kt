@@ -26,7 +26,7 @@ fun insertOrUpdateRegions(agencies: List<FreinetApiAgency>, config: BackendConfi
             regionWebsite: String,
             regionActivatedForApplication: Boolean,
         ) {
-            val project = projects.firstOrNull { it.project == regionProjectId }
+            val project = projects.firstOrNull { it.label == regionProjectId }
                 ?: throw Error("Required project '$regionProjectId' not found!")
             val region = dbRegions.singleOrNull { it.projectId == project.id }
             if (region == null) {
@@ -47,7 +47,7 @@ fun insertOrUpdateRegions(agencies: List<FreinetApiAgency>, config: BackendConfi
             }
         }
 
-        val eakProject = projects.firstOrNull { it.project == EAK_BAYERN_PROJECT }
+        val eakProject = projects.firstOrNull { it.label == EAK_BAYERN_PROJECT }
             ?: throw Error("Required project '$EAK_BAYERN_PROJECT' not found!")
         val eakRegions = EAK_BAYERN_REGIONS.toMutableList()
         if (config.environment != Environment.PRODUCTION) {

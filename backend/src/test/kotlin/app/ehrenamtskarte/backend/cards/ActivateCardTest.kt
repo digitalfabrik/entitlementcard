@@ -14,13 +14,16 @@ import app.ehrenamtskarte.backend.helper.TestAdministrators
 import app.ehrenamtskarte.backend.helper.TestData
 import app.ehrenamtskarte.backend.helper.toDataObject
 import app.ehrenamtskarte.backend.helper.toErrorObject
+import app.ehrenamtskarte.backend.shared.utils.todayInSystemTimeZone
+import kotlinx.datetime.DateTimeUnit
+import kotlinx.datetime.TimeZone
+import kotlinx.datetime.atStartOfDayIn
+import kotlinx.datetime.minus
 import org.jetbrains.exposed.v1.jdbc.deleteAll
 import org.jetbrains.exposed.v1.jdbc.transactions.transaction
 import org.junit.jupiter.api.BeforeEach
 import org.junit.jupiter.api.Test
 import org.springframework.http.HttpStatus
-import java.time.LocalDate
-import java.time.ZoneOffset
 import kotlin.io.encoding.Base64
 import kotlin.random.Random
 import kotlin.test.assertEquals
@@ -177,7 +180,7 @@ internal class ActivateCardTest : IntegrationTest() {
             cardInfoHash,
             activationSecretHash,
             issuerId = eakRegionAdmin.id,
-            expirationDay = LocalDate.now().minusDays(1L).toEpochDay(),
+            expirationDay = todayInSystemTimeZone().minus(1, DateTimeUnit.DAY).toEpochDays(),
         )
 
         val mutation = activateCardMutation(
@@ -243,7 +246,7 @@ internal class ActivateCardTest : IntegrationTest() {
         val rawActivationSecret = Random.nextBytes(20)
         val activationSecretHash = hashActivationSecret(rawActivationSecret)
 
-        val firstActivationDate = LocalDate.now().atStartOfDay().toInstant(ZoneOffset.UTC)
+        val firstActivationDate = todayInSystemTimeZone().atStartOfDayIn(TimeZone.UTC)
 
         val cardId = TestData.createDynamicCard(
             cardInfoHash,
@@ -284,7 +287,7 @@ internal class ActivateCardTest : IntegrationTest() {
         val rawActivationSecret = Random.nextBytes(20)
         val activationSecretHash = hashActivationSecret(rawActivationSecret)
 
-        val firstActivationDate = LocalDate.now().atStartOfDay().toInstant(ZoneOffset.UTC)
+        val firstActivationDate = todayInSystemTimeZone().atStartOfDayIn(TimeZone.UTC)
         val firstTotpSecret = Random.nextBytes(20)
 
         val cardId = TestData.createDynamicCard(

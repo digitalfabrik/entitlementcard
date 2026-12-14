@@ -4,21 +4,19 @@ import app.ehrenamtskarte.backend.graphql.application.types.JsonField
 import app.ehrenamtskarte.backend.graphql.application.types.Type
 import app.ehrenamtskarte.backend.graphql.exceptions.InvalidJsonException
 import com.expediagroup.graphql.generator.annotations.GraphQLDescription
-import java.time.LocalDate
-import java.time.format.DateTimeFormatter
-import java.time.format.DateTimeParseException
+import kotlinx.datetime.LocalDate
 
 @GraphQLDescription("A local date in the format yyyy-MM-dd")
 data class DateInput(val date: String) {
     init {
         try {
-            LocalDate.parse(date, DateTimeFormatter.ISO_LOCAL_DATE)
-        } catch (e: DateTimeParseException) {
+            LocalDate.parse(date)
+        } catch (e: IllegalArgumentException) {
             throw InvalidJsonException("Invalid date format.")
         }
     }
 
-    fun getDate(): LocalDate = LocalDate.parse(date, DateTimeFormatter.ISO_LOCAL_DATE)
+    fun getDate(): LocalDate = LocalDate.parse(date)
 
     fun toJsonField(fieldName: String): JsonField = JsonField(fieldName, Type.Date, date)
 }

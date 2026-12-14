@@ -16,7 +16,7 @@ import org.jetbrains.exposed.v1.core.neq
 import org.jetbrains.exposed.v1.core.or
 import org.jetbrains.exposed.v1.dao.IntEntity
 import org.jetbrains.exposed.v1.dao.IntEntityClass
-import org.jetbrains.exposed.v1.javatime.timestamp
+import org.jetbrains.exposed.v1.datetime.timestamp
 import org.jetbrains.exposed.v1.jdbc.transactions.transaction
 
 object Administrators : IntIdTable() {
@@ -80,7 +80,7 @@ class AdministratorEntity(id: EntityID<Int>) : IntEntity(id) {
     fun hasRole(role: Role, vararg other: Role): Boolean =
         this.role == role.db_value || other.any { this.role == it.db_value }
 
-    fun isInProject(project: String): Boolean = this.project?.project == project
+    fun isInProject(project: String): Boolean = this.project?.label == project
 
     fun isInProject(projectId: Int): Boolean = this.projectId?.value == projectId
 
