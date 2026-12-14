@@ -70,9 +70,12 @@ const CreateUserDialog = ({
     !isEmailValid(email)
 
   const onConfirm = async () => {
+    if (selectedRole === null) {
+      return
+    }
     const result = await createAdministratorMutation({
       email,
-      role: selectedRole as Role,
+      role: selectedRole,
       regionId: getRegionId(),
       sendWelcomeMail,
       projectLabel,

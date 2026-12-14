@@ -9,7 +9,7 @@ import DeleteUserDialog from './DeleteUserDialog'
 import EditUserDialog from './EditUserDialog'
 import { StyledTable } from './UsersTable'
 
-type ProjectAdmin = Pick<Administrator, 'id' | 'email' | 'projectLabel' | 'role'>
+type ProjectAdmin = Pick<Administrator, 'id' | 'email' | 'projectLabel' | 'regionId' | 'role'>
 
 const ProjectAdminsEntry = ({
   project,

@@ -3,6 +3,7 @@ query getProjectAdmins {
     id
     email
     projectLabel
+    regionId
     role
   }
 }
