@@ -3,26 +3,26 @@ import { ReactElement, useState } from 'react'
 
 import FormAlert from './FormAlert'
 
-type SelectOption = {
-  id: number | string
+type SelectOption<T extends string | number> = {
+  id: T
   name: number | string
 }
-type CustomSelectProps = {
+type CustomSelectProps<T extends string | number> = {
   id: string
   label: string
   fullWidth?: boolean
   // shows error message even there was no interaction with the component yet
   forceError?: boolean
-  value?: string | number
-  onChange: (value: string | number) => void
+  value?: T
+  onChange: (value: T) => void
   showError: boolean
   errorMessage: string | ReactElement | null
   required?: boolean
-  options: SelectOption[]
+  options: SelectOption<T>[]
   onBlur?: () => void
 }
 
-const CustomSelect = ({
+const CustomSelect = <T extends string | number>({
   id,
   label,
   value,
@@ -34,7 +34,7 @@ const CustomSelect = ({
   required = false,
   options,
   onBlur,
-}: CustomSelectProps): ReactElement => {
+}: CustomSelectProps<T>): ReactElement => {
   const [interacted, setInteracted] = useState(false)
   const showErrorAfterInteraction = (interacted || forceError) && showError
   return (
@@ -58,7 +58,12 @@ const CustomSelect = ({
               onBlur()
             }
           }}
-          onChange={event => onChange(event.target.value)}
+          onChange={event => {
+            const selectedOption = options.find(option => option.id === event.target.value)
+            if (selectedOption) {
+              onChange(selectedOption.id)
+            }
+          }}
         >
           {options.map(option => (
             <MenuItem key={option.id} value={option.id}>
