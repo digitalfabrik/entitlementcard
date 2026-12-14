@@ -106,9 +106,9 @@ adb reverse tcp:8081 tcp:8081 && adb reverse tcp:8000 tcp:8000 && adb reverse tc
 ```
 
 2. Run the app
-    - Bayern: `Run (env:local+buildConfig:bayern)`
-    - Nuernberg: `Run (env:local+buildConfig:nuernberg)`
-    - Koblenz: `Run (env:local+buildConfig:koblenz)`
+    - Bayern: `frontend | run (bayernDev)`
+    - Nuernberg: `frontend | run (nuernbergDev)`
+    - Koblenz: `frontend | run (koblenzDev)`
 
 ## Administration
 
@@ -194,7 +194,7 @@ Instead, you can create your own local copy:
 
 1. Set up the matomo instance [http://localhost:5003](http://localhost:5003).
    The public version is available at https://matomo-entitlementcard.tuerantuer.org.
-2. Login with your user. 
+2. Login with your user.
 3. Add a [new website](http://localhost:5003/index.php?module=SitesManager&action=index&date=yesterday&period=day) f.e. bavaria (if not already done). 
 4. Create an [access token](http://localhost:5003/index.php?module=UsersManager&action=userSecurity) and disable `Only allow secure requests` for local testing.
 5. Add your matomo config for each project as described in [Local Backend Configuration](#local-backend-configuration)
@@ -215,7 +215,7 @@ projects:
 7. Here you find [Events (card actions)](http://localhost:5003/index.php?module=CoreHome&action=index&idSite=1&period=day&date=today#?idSite=1&period=day&date=today&category=General_Actions&subcategory=Events_Events) and [Searches (stores in the app)](http://localhost:5003/index.php?module=CoreHome&action=index&idSite=1&period=day&date=today#?idSite=1&period=day&date=today&category=General_Actions&subcategory=Actions_SubmenuSitesearch)
 - Note: Before you find Events and Searches, the archiving cron job has to be run (scheduled every 5 minutes). Check your selected date filter if you can't find events or searches.
 
-Troubleshooting: 
+Troubleshooting:
 - If your matomo instance is corrupt, you can just delete `config/config.ini.php` in folder (
 var/www/html)
 - If you cannot send data to matomo check that your access token accepts unsecure request and `localhost:5003` was added to `matomos trusted_hosts` at `/var/www/html/config/config.ini.php`
@@ -224,12 +224,12 @@ var/www/html)
 
 - Adminer: [http://localhost:5001](http://127.0.0.1:5001/?pgsql=db&username=postgres&db=ehrenamtskarte)
   The credentials are:
-  |Property|Value|
+  | Property             | Value          |
   |---|---|
-  |Host (within Docker)|db|
-  |Username|postgres|
-  |Password|postgres|
-  |Database|ehrenamtskarte|
+  | Host (within Docker) | db             |
+  | Username             | postgres       |
+  | Password             | postgres       |
+  | Database             | ehrenamtskarte |
 - Martin
   endpoints: [http://localhost:5002/tiles/accepting_stores/index.json](http://localhost:5002/tiles/accepting_stores/index.json)
   and [http://localhost:5002/tiles/accepting_stores/rpc/index.json](http://localhost:5002/tiles/accepting_stores/rpc/index.json).

@@ -1,8 +1,8 @@
 <component name="ProjectRunConfigurationManager">
-  <configuration default="false" name="Test Frontend" type="FlutterTestConfigType" factoryName="Flutter Test">
+  <configuration default="false" name="frontend | test" type="FlutterTestConfigType" factoryName="Flutter Test">
     <option name="testDir" value="$PROJECT_DIR$/frontend/" />
     <option name="useRegexp" value="false" />
-    <option name="additionalArgs" value="" />
+    <option name="additionalArgs" value="--flavor bayernDev" />
     <method v="2" />
   </configuration>
 </component>
