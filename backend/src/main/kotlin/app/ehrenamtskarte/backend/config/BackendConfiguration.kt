@@ -50,7 +50,7 @@ data class ProjectConfig(
      */
     val administrationBaseUrl: String,
     /**
-     * Now: [app.ehrenamtskarte.backend.db.entities.Projects.sharedSenderName]
+     * Now: [app.ehrenamtskarte.backend.db.entities.ProjectVersionTextLabel.ProjectName]
      */
     val administrationName: String,
     /**
@@ -62,7 +62,7 @@ data class ProjectConfig(
      */
     val selfServiceEnabled: Boolean,
     /**
-     * Now: [app.ehrenamtskarte.backend.db.entities.Projects.sharedSenderSignature]
+     * Now: [app.ehrenamtskarte.backend.db.entities.ProjectVersionTextLabel.SenderSignature]
      */
     val emailSignature: String,
     val smtp: SmtpConfig,
