@@ -1,5 +1,5 @@
 import 'package:ehrenamtskarte/app.dart';
-import 'package:ehrenamtskarte/build_config/build_config.dart' show buildConfig;
+import 'package:ehrenamtskarte/configuration/flavors.dart';
 import 'package:ehrenamtskarte/configuration/settings_model.dart';
 import 'package:ehrenamtskarte/intro_slides/decorated_slider.dart';
 import 'package:ehrenamtskarte/location/determine_position.dart';
@@ -42,22 +42,22 @@ class _IntroPageState extends State<IntroPage> {
       IntroSlide(
         title: t.intro.welcomeTitle,
         description: t.intro.welcomeDescription,
-        pathImage: buildConfig.introSlidesImages[0],
+        pathImage: flavorConfig.introSlidesImages[0],
       ),
       IntroSlide(
         title: t.intro.applyTitle,
         description: t.intro.applyDescription,
-        pathImage: buildConfig.introSlidesImages[1],
+        pathImage: flavorConfig.introSlidesImages[1],
       ),
       IntroSlide(
         title: t.intro.usageTitle,
         description: t.intro.usageDescription,
-        pathImage: buildConfig.introSlidesImages[2],
+        pathImage: flavorConfig.introSlidesImages[2],
       ),
       IntroSlide(
         title: t.intro.locationTitle,
         description: t.intro.locationDescription,
-        pathImage: buildConfig.introSlidesImages[3],
+        pathImage: flavorConfig.introSlidesImages[3],
       ),
     ];
     return SafeArea(

@@ -1,4 +1,5 @@
 import 'package:carousel_slider/carousel_controller.dart';
+import 'package:ehrenamtskarte/configuration/flavors.dart';
 import 'package:ehrenamtskarte/configuration/settings_model.dart';
 import 'package:ehrenamtskarte/identification/activation_workflow/activation_code_scanner_page.dart';
 import 'package:ehrenamtskarte/identification/card_detail_view/card_carousel.dart';
@@ -12,7 +13,7 @@ import 'package:ehrenamtskarte/identification/verification_workflow/verification
 import 'package:ehrenamtskarte/l10n/translations.g.dart';
 import 'package:ehrenamtskarte/proto/card.pb.dart';
 import 'package:ehrenamtskarte/routing.dart';
-import 'package:ehrenamtskarte/util/get_application_url.dart';
+import 'package:ehrenamtskarte/util/application_data.dart';
 import 'package:ehrenamtskarte/widgets/app_bars.dart';
 import 'package:flutter/material.dart';
 import 'package:permission_handler/permission_handler.dart';
@@ -62,9 +63,17 @@ class IdentificationPageState extends State<IdentificationPage> {
         if (userCodeModel.userCodes.isNotEmpty) {
           final List<Widget> carouselCards = [];
           for (var code in userCodeModel.userCodes) {
+            var cardInfo = code.info;
+            final applicationBaseUrl = flavorConfig.cardApplicationUrlByEnvironment(effectiveEnvironment(context));
             final applicationUrl = isCardExtendable(code.info, code.cardVerification)
-                ? getApplicationUrlForCardExtension(context, code.info)
-                : getApplicationUrl(context);
+                ? applicationUrlForCardExtension(
+                    applicationUrl: applicationBaseUrl,
+                    cardInfo: cardInfo,
+                    applicationQueryKeyName: flavorConfig.applicationQueryKeyName,
+                    applicationQueryKeyBirthday: flavorConfig.applicationQueryKeyBirthday,
+                    applicationQueryKeyReferenceNumber: flavorConfig.applicationQueryKeyReferenceNumber,
+                  )
+                : applicationBaseUrl;
 
             carouselCards.add(
               CardDetailView(
@@ -92,7 +101,8 @@ class IdentificationPageState extends State<IdentificationPage> {
         return NoCardPage(
           startVerification: () => _showVerificationDialog(context, settings, userCodeModel),
           startActivation: () => _startActivation(context),
-          startApplication: () => _startApplication(getApplicationUrl(context)),
+          startApplication: () =>
+              _startApplication(flavorConfig.cardApplicationUrlByEnvironment(effectiveEnvironment(context))),
         );
       },
     );

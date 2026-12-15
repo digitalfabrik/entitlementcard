@@ -1,4 +1,36 @@
-export default `<p>Verantwortlich im Sinne § 7 TMG:</p>
+// Project specific HTML texts shown on the about page.
+
+const publisherText = r'''
+<p>Herausgegeben von (nach § 5 Abs. 1 TMG; § 55 Abs. 1 RStV):</p>
+<p>Stadt Nürnberg</p>
+<p>Amt für Existenzsicherung und soziale Integration – Sozialamt<br>
+Dietzstraße 4<br>
+90443 Nürnberg<br>
+Telefon: 0911 / 231 - 23 15<br>
+Telefax: 0911 / 231 - 58 80</p>
+<p>Vertretungsberechtigt (nach § 5 Abs. 1 TMG; § 55 Abs. 1 RStV):</p>
+<p>Oberbürgermeister Marcus König</p>
+<p>USt-Identifikations-Nr. gemäß § 27 a Umsatzsteuergesetz: DE - 133552578</p>
+<br>
+<br>
+<h4>Verantwortlich für den Inhalt:</h4>
+<p>Stadt Nürnberg – Sozialamt</p>
+<p>Volker Wolfrum<br>
+Leiter Amt für Existenzsicherung und soziale Integration<br>
+Dietzstraße 4<br>
+90443 Nürnberg</p>
+<p>Telefon: 0911 231-2315<br>
+Telefax: 0911 231 4644<br>
+E-Mail: <a href="mailto:SHA@stadt.nuernberg.de">SHA@stadt.nuernberg.de</a></p>
+<br>
+<br>
+<h4>Technische Umsetzung:</h4>
+<p>Tür an Tür - Digitalfabrik gemeinnützige GmbH<br>
+<a href="https://tuerantuer.de/digitalfabrik">https://tuerantuer.de/digitalfabrik</a></p>
+''';
+
+const disclaimerText = r'''
+<p>Verantwortlich im Sinne § 7 TMG:</p>
 </p>Volker Wolfrum<br>
 Leiter Amt für Existenzsicherung und soziale Integration – Sozialamt<br>
 Telefon: 0911 231-2315<br>
@@ -15,4 +47,4 @@ Bei der Zusammenstellung und Abgabe der Informationen von Vergünstigungen wird 
 <p>• Die App "Nürnberg-Pass" macht sich den Inhalt der zugänglich gemachten fremden Websites jedoch ausdrücklich nicht zu Eigen. Die Inhalte der Sites, auf die verwiesen wird, können sich ständig ändern - das macht gerade das Wesen eines WWW-Angebots aus. Aus diesem Grund übernimmt die App "Nürnberg-Pass" trotz Prüfung keine Gewähr für die Korrektheit, Vollständigkeit und Verfügbarkeit der jeweiligen fremden Website.</p>
 <p>• Die App "Nürnberg-Pass" hat keinen Einfluss auf die aktuelle und zukünftige Gestaltung und Inhalte der Seiten.</p>
 <p>• Die App "Nürnberg-Pass" übernimmt keine Haftung für Schäden, die aus der Benutzung der Links entstehen könnten.</p>
-`
+''';
