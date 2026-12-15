@@ -91,6 +91,8 @@ object Database {
                     maxLifetime = 1000 * 60 * 8 // 8 minutes - default psql idle timeout is 10 minutes.
                     // Set session time zone to UTC, to make timestamps work properly in every configuration.
                     connectionInitSql = "SET TIME ZONE 'UTC'"
+                    // Commit connectionInitSql, otherwise fresh connections start with an open transaction.
+                    isIsolateInternalQueries = true
                     dataSourceProperties = Properties().apply {
                         setProperty("url", config.postgres.url)
                         setProperty("reWriteBatchedInserts", "true")
