@@ -1,102 +1,21 @@
-import {
-  ACTIVATION_PATH,
-  KOBLENZ_PRODUCTION_ID,
-  KOBLENZ_STAGING_ID,
-  QUERY_PARAM_BIRTHDAY,
-  QUERY_PARAM_KOBLENZ_REFERENCE_NUMBER,
-  QUERY_PARAM_NAME
-} from '../constants/index.js'
+import { ACTIVATION_PATH, KOBLENZ_PRODUCTION_ID, KOBLENZ_STAGING_ID } from '../constants/index.js'
 import BuildConfigType, { CommonBuildConfigType } from '../types.js'
-import disclaimerText from './disclaimerText.js'
 import publisherText from './publisherText.js'
 
 const ANDROID_APPLICATION_ID = 'app.sozialpass.koblenz'
 const IOS_BUNDLE_IDENTIFIER = 'app.sozialpass.koblenz'
-const APP_NAME = 'KoblenzPass'
 
 export const koblenzCommon: CommonBuildConfigType = {
-  appName: APP_NAME,
+  appName: 'KoblenzPass',
   appIcon: 'app_icon_koblenz',
   projectId: {
+    dev: KOBLENZ_PRODUCTION_ID,
     production: KOBLENZ_PRODUCTION_ID,
-    showcase: 'showcase.entitlementcard.app',
-    local: KOBLENZ_PRODUCTION_ID,
     staging: KOBLENZ_STAGING_ID,
   },
   categories: [9, 10, 11, 12, 13, 14, 15, 16, 17, 18],
-  theme: {
-    primaryLight: '#d10074',
-    primaryDark: '#ff68bc',
-    fontFamily: 'TexGyreHeroes',
-  },
-  mapStyleUrl: {
-    production: 'https://api.entitlementcard.app/project/koblenz.sozialpass.app/map',
-    staging: 'https://api.staging.entitlementcard.app/project/koblenz.sozialpass.app/map',
-    showcase: 'https://api.entitlementcard.app/project/showcase.entitlementcard.app/map',
-    local: 'http://localhost:8000/project/koblenz.sozialpass.app/map',
-  },
-  mapAttribution: {
-    text: 'Stadt Koblenz',
-    url: 'https://koblenz.de/',
-  },
-  mapInitialCoordinatesLat: 50.3575886,
-  mapInitialCoordinatesLng: 7.5846829,
-  mapInitialZoomLevel: 10,
-  backendUrl: {
-    production: 'https://api.entitlementcard.app',
-    staging: 'https://api.staging.entitlementcard.app',
-    showcase: 'https://api.entitlementcard.app',
-    local: 'http://localhost:8000',
-  },
   appLocales: ['de'],
-  localeOverridePath: 'assets/koblenz/l10n',
-  cardBranding: {
-    headerTextColor: '#000000',
-    headerTextFontSize: 8,
-    headerColor: '#ffffff',
-    headerTitleLeft: 'Der KoblenzPass ist nur in Verbindung mit einem Ausweisdokument gültig.',
-    headerTitleRight: '',
-    headerLogo: 'assets/koblenz/header-logo.png',
-    headerLogoPadding: 6,
-    headerLogoWidth: 60,
-    headerLogoExtraScale: 1.5,
-    headerContainerPadding: { top: 0, right: 18, bottom: 0, left: 10 },
-    bodyContainerPadding: { top: 0, right: 20, bottom: 6, left: 18 },
-    bodyLogo: 'assets/koblenz/icon.png',
-    bodyLogoPosition: 'right',
-    bodyLogoWidth: 70,
-    bodyLabel: APP_NAME,
-    bodyTextColor: '#000000',
-    bodyBackgroundImage: false,
-    bodyBackgroundImageUrl: '',
-    colorStandard: '#ffffff',
-    colorPremium: '#ffffff',
-    boxDecorationRadius: 0,
-  },
-  iconInAboutTab: 'assets/koblenz/icon.png',
-  introSlidesImages: [
-    'assets/koblenz/icon.png',
-    'assets/koblenz/intro_slides/apply_for_sozialpass.png',
-    'assets/koblenz/intro_slides/map_zoom.png',
-    'assets/koblenz/intro_slides/search_with_location.png',
-  ],
-  featureFlags: {
-    favorites: false,
-  },
-  applicationUrl: {
-    production: `https://${KOBLENZ_PRODUCTION_ID}/erstellen`,
-    staging: `https://${KOBLENZ_STAGING_ID}/erstellen`,
-    local: 'http://localhost:3000/erstellen',
-  },
-  applicationQueryKeyName: QUERY_PARAM_NAME,
-  applicationQueryKeyBirthday: QUERY_PARAM_BIRTHDAY,
-  applicationQueryKeyReferenceNumber: QUERY_PARAM_KOBLENZ_REFERENCE_NUMBER,
-  dataPrivacyPolicyUrl: 'https://koblenz.sozialpass.app/data-privacy-policy',
-  publisherAddress: 'Stadt Koblenz\nWilli-Hörter-Platz 1\n56068 Koblenz',
   publisherText,
-  disclaimerText,
-  maxCardAmount: 5,
-  activationPath: ACTIVATION_PATH,
   appDeepLinkConfig: {
     projectName: 'koblenz',
     customScheme: 'koblenzpass',
