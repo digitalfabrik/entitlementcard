@@ -20,7 +20,7 @@ final _buttonTextStyle = WidgetStatePropertyAll(bodyLarge);
 
 /// Outlined, round chips. Selected chips are highlighted with the primary color.
 ChipThemeData _chipTheme(ColorScheme colorScheme) => ChipThemeData(
-  backgroundColor: colorScheme.surface,
+  backgroundColor: colorScheme.surfaceContainerLow,
   selectedColor: colorScheme.primary.withValues(alpha: 0.2),
   side: WidgetStateBorderSide.resolveWith(
     (states) => BorderSide(
@@ -50,6 +50,8 @@ ThemeData get lightTheme {
       primary: primaryColor,
       secondary: primaryColor,
       surface: backgroundColor,
+      // Background of tiles and chips, which must stand out from surfaceDim.
+      surfaceContainerLow: Colors.white,
       surfaceContainerHighest: const Color(0xffefefef),
       surfaceDim: const Color(0xfff5f5f5),
       outlineVariant: const Color(0xffeeeeee),
@@ -128,7 +130,9 @@ ThemeData get darkTheme {
       primary: primaryColor,
       secondary: primaryColor,
       surface: backgroundColor,
-      surfaceContainerHighest: const Color(0xff262626),
+      // Background of tiles and chips, which must stand out from surfaceDim.
+      surfaceContainerLow: const Color(0xff1e1e1e),
+      surfaceContainerHighest: const Color(0xff2e2e2e),
       surfaceDim: const Color(0xff080808),
       // Used for subtle borders and dividers. If unset, Flutter falls back to onSurface (white).
       outlineVariant: const Color(0xFF505050),

@@ -32,7 +32,7 @@ class GroupedListItem extends StatelessWidget {
       child: Container(
         foregroundDecoration: BoxDecoration(border: border, borderRadius: borderRadius),
         child: Material(
-          color: colorScheme.surface,
+          color: colorScheme.surfaceContainerLow,
           shape: RoundedRectangleBorder(borderRadius: borderRadius),
           // Clips the ink splashes of the child to the rounded corners
           clipBehavior: Clip.antiAlias,
