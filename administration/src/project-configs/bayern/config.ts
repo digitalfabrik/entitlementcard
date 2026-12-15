@@ -12,7 +12,6 @@ import {
   getCardTypeApplicationData,
   getPersonalApplicationData,
 } from '../../routes/applications/utils/applicationDataHelper'
-import { ActivationText } from '../common/ActivationText'
 import { commonColors } from '../common/colors'
 import type { InfoParams, ProjectConfig } from '../index'
 import { DataPrivacyAdditionalBaseText, DataPrivacyBaseText } from './dataPrivacy'

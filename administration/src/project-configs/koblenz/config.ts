@@ -8,7 +8,6 @@ import { Temporal } from 'temporal-polyfill'
 
 import BirthdayExtension from '../../cards/extensions/BirthdayExtension'
 import KoblenzReferenceNumberExtension from '../../cards/extensions/KoblenzReferenceNumberExtension'
-import { ActivationText } from '../common/ActivationText'
 import { commonColors } from '../common/colors'
 import { ProjectConfig } from '../index'
 import { storesManagementConfig } from '../storesManagementConfig'
