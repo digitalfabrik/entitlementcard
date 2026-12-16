@@ -290,7 +290,10 @@ type PhysicalStore {
 }
 
 type Project {
+  adminUiBaseUrl: String
   label: String!
+  state: ProjectState!
+  type: ProjectType!
 }
 
 type Query {

@@ -8,11 +8,21 @@ enum class ProjectState(val dbValue: DbProjectState) {
     ONBOARDING(DbProjectState.Onboarding),
     ACTIVE(DbProjectState.Active),
     OFFBOARDING(DbProjectState.Offboarding),
+    ;
+
+    companion object {
+        fun fromDbValue(dbValue: DbProjectState): ProjectState = entries.single { it.dbValue == dbValue }
+    }
 }
 
 enum class ProjectType(val dbValue: DbProjectType) {
     INDIVIDUAL(DbProjectType.Individual),
     COLLECTIVE(DbProjectType.Collective),
+    ;
+
+    companion object {
+        fun fromDbValue(dbValue: DbProjectType): ProjectType = entries.single { it.dbValue == dbValue }
+    }
 }
 
 enum class ProjectTextLabel(val dbValue: ProjectVersionTextLabel) {
