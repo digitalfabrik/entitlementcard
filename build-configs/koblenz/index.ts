@@ -1,11 +1,14 @@
-import { ACTIVATION_PATH, KOBLENZ_PRODUCTION_ID, KOBLENZ_STAGING_ID } from '../constants/index.js'
+import { ACTIVATION_PATH } from '../constants.js'
 import BuildConfigType, { CommonBuildConfigType } from '../types.js'
 import publisherText from './publisherText.js'
+
+export const KOBLENZ_PRODUCTION_ID = 'koblenz.sozialpass.app'
+export const KOBLENZ_STAGING_ID = 'staging.koblenz.sozialpass.app'
 
 const ANDROID_APPLICATION_ID = 'app.sozialpass.koblenz'
 const IOS_BUNDLE_IDENTIFIER = 'app.sozialpass.koblenz'
 
-export const koblenzCommon: CommonBuildConfigType = {
+const koblenzCommon: CommonBuildConfigType = {
   appName: 'KoblenzPass',
   appIcon: 'app_icon_koblenz',
   projectId: {
@@ -33,7 +36,7 @@ export const koblenzCommon: CommonBuildConfigType = {
   },
 }
 
-const koblenz: BuildConfigType = {
+export const buildConfigKoblenz: BuildConfigType = {
   common: koblenzCommon,
   android: {
     ...koblenzCommon,
@@ -52,4 +55,5 @@ const koblenz: BuildConfigType = {
   },
 }
 
-export default koblenz
+// The `app-toolbelt` CLI loads the build config of a project via the default export.
+export default buildConfigKoblenz

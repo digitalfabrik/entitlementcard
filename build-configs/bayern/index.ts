@@ -1,11 +1,14 @@
-import { ACTIVATION_PATH, BAYERN_PRODUCTION_ID, BAYERN_STAGING_ID } from '../constants/index.js'
+import { ACTIVATION_PATH } from '../constants.js'
 import BuildConfigType, { CommonBuildConfigType } from '../types.js'
 import publisherText from './publisherText.js'
+
+export const BAYERN_PRODUCTION_ID = 'bayern.ehrenamtskarte.app'
+export const BAYERN_STAGING_ID = 'staging.bayern.ehrenamtskarte.app'
 
 const ANDROID_APPLICATION_ID = 'de.nrw.it.giz.ehrensache.bayern.android'
 const IOS_BUNDLE_IDENTIFIER = 'de.nrw.it.ehrensachebayern'
 
-export const bayernCommon: CommonBuildConfigType = {
+const bayernCommon: CommonBuildConfigType = {
   appName: 'Ehrenamt',
   appIcon: 'app_icon_bayern',
   projectId: {
@@ -33,7 +36,7 @@ export const bayernCommon: CommonBuildConfigType = {
   },
 }
 
-const bayern: BuildConfigType = {
+export const buildConfigBayern: BuildConfigType = {
   common: bayernCommon,
   android: {
     ...bayernCommon,
@@ -52,4 +55,5 @@ const bayern: BuildConfigType = {
   },
 }
 
-export default bayern
+// The `app-toolbelt` CLI loads the build config of a project via the default export.
+export default buildConfigBayern
