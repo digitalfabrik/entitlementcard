@@ -26,7 +26,7 @@
             ActionType = "Xcode.IDEStandardExecutionActionsCore.ExecutionActionType.ShellScriptAction">
             <ActionContent
                title = "Run Script"
-               scriptText = "source $HOME/.bashrc&#10;cd &quot;$SRCROOT&quot; &amp;&amp; npx --no app-toolbelt v0 build-config write-xcconfig koblenz ios --directory &quot;$SRCROOT&quot;&#10;"
+               scriptText = "source &quot;$HOME/.bashrc&quot; 2&gt;/dev/null&#10;# Xcode does not run the login shell profile, so Node may only be available through mise.&#10;export PATH=&quot;/opt/homebrew/bin:/usr/local/bin:$PATH&quot;&#10;cd &quot;$SRCROOT&quot; || exit 1&#10;if command -v npx &gt;/dev/null 2&gt;&amp;1; then&#10;  npx --no app-toolbelt v0 build-config write-xcconfig koblenz ios --directory &quot;$SRCROOT&quot;&#10;else&#10;  mise exec -- npx --no app-toolbelt v0 build-config write-xcconfig koblenz ios --directory &quot;$SRCROOT&quot;&#10;fi&#10;"
                shellToInvoke = "/bin/bash">
                <EnvironmentBuildable>
                   <BuildableReference
