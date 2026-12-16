@@ -60,12 +60,10 @@ object ProjectVersionedTexts : LongIdTable("projectversionedtexts") {
     var modifiedAt = timestamp("modifiedAt")
     var modifiedByAdministratorId = reference("modifiedByAdministratorId", Administrators)
 
-    /** ISO 639-1 language code or null, if this is the default version */
-    var language = varchar("language", 2).nullable()
     var content = text("content")
 
     init {
-        uniqueIndex("projectversionedtexts__uidx", projectId, label, version, language)
+        uniqueIndex("projectversionedtexts__uidx", projectId, label, version)
     }
 }
 
@@ -79,6 +77,5 @@ class ProjectVersionedTextEntity(id: EntityID<Long>) : LongEntity(id) {
     var modifiedAt by ProjectVersionedTexts.modifiedAt
     var modifiedByAdministratorId by ProjectVersionedTexts.modifiedByAdministratorId
 
-    var language by ProjectVersionedTexts.language
     var content by ProjectVersionedTexts.content
 }

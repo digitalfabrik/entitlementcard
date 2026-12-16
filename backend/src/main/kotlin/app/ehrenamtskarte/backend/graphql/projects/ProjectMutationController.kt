@@ -83,8 +83,6 @@ class ProjectMutationController {
                     version = INITIAL_TEXT_VERSION
                     modifiedAt = now
                     modifiedByAdministratorId = authContext.admin.id
-                    // TODO 3276 Remove when the column language is dropped
-                    language = "de"
                     content = text.content
                 }
             }
