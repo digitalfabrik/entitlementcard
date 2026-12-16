@@ -1,5 +1,8 @@
 query getProjects {
   projects: getProjects {
     label
+    type
+    state
+    adminUiBaseUrl
   }
 }

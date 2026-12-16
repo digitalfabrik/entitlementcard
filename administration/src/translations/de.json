@@ -491,6 +491,10 @@
     "projectsOverviewTitle": "Projekte verwalten",
     "projectsOverviewDescription": "Hier können Sie neue Sammelprojekte anlegen.",
     "createProjectButton": "Projekt anlegen",
+    "projectsListColumnLabel": "Label",
+    "projectsListColumnType": "Projekttyp",
+    "projectsListColumnState": "Status",
+    "projectsListColumnUrl": "URL der Verwaltung",
     "createProjectDialogHeadline": "Projekt anlegen",
     "createProjectDialogDescription": "Legen Sie ein neues Projekt mit seiner ersten Region an. Alle Felder sind Pflichtfelder.",
     "projectCreated": "Das Projekt wurde angelegt."
