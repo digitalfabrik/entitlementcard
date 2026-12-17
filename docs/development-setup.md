@@ -102,7 +102,7 @@ the open-source Podman/Podman Compose or classic Docker/Docker Compose.
    The command has to be run every time a device is connected.
 
 ```shell
-adb reverse tcp:8081 tcp:8081 && adb reverse tcp:8000 tcp:8000 && adb reverse tcp:5002 tcp:5002
+adb reverse tcp:3000 tcp:3000 && adb reverse tcp:8000 tcp:8000 && adb reverse tcp:5002 tcp:5002
 ```
 
 2. Run the app
