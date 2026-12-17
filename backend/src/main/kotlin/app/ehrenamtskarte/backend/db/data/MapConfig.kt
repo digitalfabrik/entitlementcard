@@ -17,7 +17,7 @@ data class MapConfig00(
      * Originally `build-config:CommonBuildConfigType.mapInitialZoomLevel`
      */
     val initialZoomLevel: Double,
-)
+) : MapConfig()
 
 @Serializable
 data class Coordinates(

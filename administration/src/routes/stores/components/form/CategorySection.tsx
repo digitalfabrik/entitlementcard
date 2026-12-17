@@ -28,7 +28,7 @@ const CategorySection = ({
       <CustomSelect
         options={categories}
         forceError={formSendAttempt}
-        onChange={value => onUpdateStore('categoryId', Number(value))}
+        onChange={value => onUpdateStore('categoryId', value)}
         id={labelId}
         label={t('selectCategory')}
         fullWidth

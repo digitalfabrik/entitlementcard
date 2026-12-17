@@ -41,5 +41,6 @@ object MigrationsRegistry {
             V0036_AddAvailableCardFormatsToRegions(),
             V0037_AddProjectCreatorRole(),
             V0038_AddProjectConfig(),
+            V0039_DropLanguageFromProjectVersionedTexts(),
         )
 }

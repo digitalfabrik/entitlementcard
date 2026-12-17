@@ -35,6 +35,7 @@ import HomeController from './routes/home/HomeController'
 import ImprintPage from './routes/imprint/ImprintPage'
 import { Logout } from './routes/logout/Logout'
 import ProjectSettingsController from './routes/project/ProjectSettingsController'
+import ProjectsController from './routes/projects/ProjectsController'
 import RegionController from './routes/region/RegionController'
 import DataPrivacyController from './routes/region/data-privacy-policy/DataPrivacyController'
 import ResetPasswordController from './routes/reset-password/ResetPasswordController'
@@ -137,6 +138,7 @@ const Router = (): ReactElement => {
 
             <Route path='*' element={<AuthLayout />}>
               <Route path='project' element={<ProjectSettingsController />} />
+              <Route path='projects' element={<ProjectsController />} />
               <Route path='stores' element={<StoresController />} />
               <Route path='stores/import' element={<StoresImportController />} />
               <Route path='user-settings' element={<UserSettingsController />} />
