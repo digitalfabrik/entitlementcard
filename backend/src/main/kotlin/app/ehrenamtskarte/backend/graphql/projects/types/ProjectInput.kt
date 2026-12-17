@@ -32,30 +32,15 @@ data class ProjectInput(
     val texts: List<ProjectTextInput>,
 ) {
     fun validate() {
-        if (label.length > PROJECT_LABEL_MAX_LENGTH || !PROJECT_LABEL_REGEX.matches(label)) {
-            throw InvalidInputException("Invalid project label: $label")
-        }
-        requireHttpsUrl("adminUiBaseUrl", adminUiBaseUrl)
-        requireHttpsUrl("appDownloadLink", appDownloadLink)
-        try {
-            ZoneId.of(adminTimeZoneDefault)
-        } catch (_: DateTimeException) {
-            throw InvalidInputException("Invalid time zone: $adminTimeZoneDefault")
-        }
+        label.validateProjectLabel()
+        adminUiBaseUrl.validateHttpsUrl("adminUiBaseUrl")
+        adminTimeZoneDefault.validateTimeZone()
+        appDownloadLink.validateHttpsUrl("appDownloadLink")
         mapConfig.validate()
         appTheme.validate()
-        if (storeCategoryIds.isEmpty() || storeCategoryIds.distinct().size != storeCategoryIds.size) {
-            throw InvalidInputException("Store categories must be non-empty and unique")
-        }
+        storeCategoryIds.validateStoreCategoryIds()
         region.validate()
-        texts.forEach { it.validate() }
-        if (texts.distinctBy { it.label }.size != texts.size) {
-            throw InvalidInputException("Texts must be unique per label")
-        }
-        val missingLabels = ProjectTextLabel.entries - texts.map { it.label }.toSet()
-        if (missingLabels.isNotEmpty()) {
-            throw InvalidInputException("Missing texts: ${missingLabels.joinToString()}")
-        }
+        texts.validateTexts()
     }
 }
 
@@ -64,12 +49,8 @@ data class MapConfigInput(
     val initialZoomLevel: Double,
 ) {
     fun validate() {
-        if (initialFocus.lat !in LATITUDE_RANGE || initialFocus.lng !in LONGITUDE_RANGE) {
-            throw InvalidInputException("Invalid map coordinates")
-        }
-        if (initialZoomLevel !in ZOOM_LEVEL_RANGE) {
-            throw InvalidInputException("Invalid map zoom level: $initialZoomLevel")
-        }
+        initialFocus.validateMapCoordinates()
+        initialZoomLevel.validateZoomLevel()
     }
 }
 
@@ -80,12 +61,9 @@ data class AppThemeInput(
     val primaryDarkColor: Int,
 ) {
     fun validate() {
-        if (!isOpaque(primaryLightColor) || !isOpaque(primaryDarkColor)) {
-            throw InvalidInputException("App theme colors must be opaque")
-        }
+        primaryLightColor.validateOpaqueColor()
+        primaryDarkColor.validateOpaqueColor()
     }
-
-    private fun isOpaque(argbColor: Int): Boolean = (argbColor ushr 24) == 0xFF
 }
 
 data class ProjectRegionInput(
@@ -95,19 +73,10 @@ data class ProjectRegionInput(
     val website: String,
 ) {
     fun validate() {
-        if (name.isBlank() || name.length > REGION_NAME_MAX_LENGTH) {
-            throw InvalidInputException("Invalid region name")
-        }
-        if (prefix.isBlank() || prefix.length > REGION_PREFIX_MAX_LENGTH) {
-            throw InvalidInputException("Invalid region prefix")
-        }
-        if (!REGION_IDENTIFIER_REGEX.matches(regionIdentifier)) {
-            throw InvalidInputException("Invalid region identifier: $regionIdentifier")
-        }
-        if (website.length > REGION_WEBSITE_MAX_LENGTH) {
-            throw InvalidInputException("Region website is too long")
-        }
-        requireHttpsUrl("website", website)
+        name.validateRegionName()
+        prefix.validateRegionPrefix()
+        regionIdentifier.validateRegionIdentifier()
+        website.validateRegionWebsite()
     }
 }
 
@@ -122,18 +91,96 @@ data class ProjectTextInput(
     val content: String,
 ) {
     fun validate() {
-        if (content.isBlank()) {
-            throw InvalidInputException("Empty text passed for $label")
-        }
-        if (label in PLAIN_TEXT_LABELS && HTML_CHARACTERS_REGEX.containsMatchIn(content)) {
-            throw InvalidInputException("HTML is not allowed for $label")
-        }
+        content.validateTextContent(label)
     }
 }
 
-private fun requireHttpsUrl(fieldName: String, value: String) {
+private fun String.validateProjectLabel() {
+    if (length > PROJECT_LABEL_MAX_LENGTH || !PROJECT_LABEL_REGEX.matches(this)) {
+        throw InvalidInputException("Invalid project label: $this")
+    }
+}
+
+private fun String.validateTimeZone() {
+    try {
+        ZoneId.of(this)
+    } catch (_: DateTimeException) {
+        throw InvalidInputException("Invalid time zone: $this")
+    }
+}
+
+private fun List<Int>.validateStoreCategoryIds() {
+    if (isEmpty() || distinct().size != size) {
+        throw InvalidInputException("Store categories must be non-empty and unique")
+    }
+}
+
+private fun List<ProjectTextInput>.validateTexts() {
+    forEach { it.validate() }
+    if (distinctBy { it.label }.size != size) {
+        throw InvalidInputException("Texts must be unique per label")
+    }
+    val missingLabels = ProjectTextLabel.entries - map { it.label }.toSet()
+    if (missingLabels.isNotEmpty()) {
+        throw InvalidInputException("Missing texts: ${missingLabels.joinToString()}")
+    }
+}
+
+private fun Coordinates.validateMapCoordinates() {
+    if (lat !in LATITUDE_RANGE || lng !in LONGITUDE_RANGE) {
+        throw InvalidInputException("Invalid map coordinates")
+    }
+}
+
+private fun Double.validateZoomLevel() {
+    if (this !in ZOOM_LEVEL_RANGE) {
+        throw InvalidInputException("Invalid map zoom level: $this")
+    }
+}
+
+private fun Int.validateOpaqueColor() {
+    if ((this ushr 24) != 0xFF) {
+        throw InvalidInputException("App theme colors must be opaque")
+    }
+}
+
+private fun String.validateRegionName() {
+    if (isBlank() || length > REGION_NAME_MAX_LENGTH) {
+        throw InvalidInputException("Invalid region name")
+    }
+}
+
+private fun String.validateRegionPrefix() {
+    if (isBlank() || length > REGION_PREFIX_MAX_LENGTH) {
+        throw InvalidInputException("Invalid region prefix")
+    }
+}
+
+private fun String.validateRegionIdentifier() {
+    if (!REGION_IDENTIFIER_REGEX.matches(this)) {
+        throw InvalidInputException("Invalid region identifier: $this")
+    }
+}
+
+private fun String.validateRegionWebsite() {
+    if (length > REGION_WEBSITE_MAX_LENGTH) {
+        throw InvalidInputException("Region website is too long")
+    }
+    validateHttpsUrl("website")
+}
+
+private fun String.validateTextContent(label: ProjectTextLabel) {
+    if (isBlank()) {
+        throw InvalidInputException("Empty text passed for $label")
+    }
+    if (label in PLAIN_TEXT_LABELS && HTML_CHARACTERS_REGEX.containsMatchIn(this)) {
+        throw InvalidInputException("HTML is not allowed for $label")
+    }
+}
+
+private fun String.validateHttpsUrl(fieldName: String) {
     val uri = try {
-        URI(value)
+        URI(this)
     } catch (_: Exception) {
         null
     }
