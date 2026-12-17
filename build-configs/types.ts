@@ -1,7 +1,7 @@
-export type BuildConfigType = {
-  common: CommonBuildConfigType
-  android: AndroidBuildConfigType
-  ios: iOSBuildConfigType
+export type BuildConfig = {
+  common: CommonBuildConfig
+  android: AndroidBuildConfig
+  ios: IosBuildConfig
 }
 
 export type DeepLinkingConfig = {
@@ -26,7 +26,7 @@ export type EnvironmentSpecific<T> = {
   dev: T
 }
 
-export type CommonBuildConfigType = {
+export type CommonBuildConfig = {
   appName: string
   /** Deeplink settings for the app */
   appDeepLinkConfig: DeepLinkingConfig
@@ -42,7 +42,7 @@ export type CommonBuildConfigType = {
   projectId: EnvironmentSpecific<string>
 }
 
-export type AndroidBuildConfigType = CommonBuildConfigType & {
+export type AndroidBuildConfig = CommonBuildConfig & {
   // Shows the app icon as splash screen on app start.
   applicationId: string
   buildFeatures: {
@@ -52,11 +52,11 @@ export type AndroidBuildConfigType = CommonBuildConfigType & {
   appStoreLink: string
 }
 
-export type iOSBuildConfigType = CommonBuildConfigType & {
+export type IosBuildConfig = CommonBuildConfig & {
   // iOS application identifier.
   bundleIdentifier: string
   provisioningProfileSpecifier: string
   appStoreLink: string
 }
 
-export default BuildConfigType
+export default BuildConfig

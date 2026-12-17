@@ -1,5 +1,5 @@
 import { ACTIVATION_PATH } from '../constants.js'
-import BuildConfigType, { CommonBuildConfigType } from '../types.js'
+import BuildConfig, { CommonBuildConfig } from '../types.js'
 import publisherText from './publisherText.js'
 
 export const NUERNBERG_PRODUCTION_ID = 'nuernberg.sozialpass.app'
@@ -8,7 +8,7 @@ export const NUERNBERG_STAGING_ID = 'staging.nuernberg.sozialpass.app'
 const ANDROID_APPLICATION_ID = 'app.entitlementcard.nuernberg'
 const IOS_BUNDLE_IDENTIFIER = 'app.sozialpass.nuernberg'
 
-const nuernbergCommon: CommonBuildConfigType = {
+const nuernbergCommon: CommonBuildConfig = {
   appName: 'Nürnberg-Pass',
   appIcon: 'app_icon_nuernberg',
   projectId: {
@@ -36,7 +36,7 @@ const nuernbergCommon: CommonBuildConfigType = {
   },
 }
 
-export const buildConfigNuernberg: BuildConfigType = {
+export const buildConfigNuernberg: BuildConfig = {
   common: nuernbergCommon,
   android: {
     ...nuernbergCommon,

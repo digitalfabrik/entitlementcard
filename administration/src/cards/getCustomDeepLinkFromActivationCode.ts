@@ -1,8 +1,8 @@
-import { ACTIVATION_FRAGMENT, ACTIVATION_PATH, BuildConfigType } from 'build-configs'
+import { ACTIVATION_FRAGMENT, ACTIVATION_PATH, BuildConfig } from 'build-configs'
 
 const getCustomSchemeDeepLinkFromCode = (
   activationCode: string,
-  buildConfig: BuildConfigType,
+  buildConfig: BuildConfig,
 ): string => {
   const host = buildConfig.common.projectId.production
   const scheme = buildConfig.common.appDeepLinkConfig.customScheme

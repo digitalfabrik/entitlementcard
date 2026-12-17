@@ -1,5 +1,5 @@
 import { create, toBinary } from '@bufbuild/protobuf'
-import { ACTIVATION_FRAGMENT, ACTIVATION_PATH, BuildConfigType, HTTPS_SCHEME } from 'build-configs'
+import { ACTIVATION_FRAGMENT, ACTIVATION_PATH, BuildConfig, HTTPS_SCHEME } from 'build-configs'
 
 import { QrCodeSchema } from '../card_pb'
 import { uint8ArrayToBase64 } from './base64'
@@ -7,7 +7,7 @@ import type { PdfQrCode } from './pdf/elements'
 
 const getDeepLinkFromQrCode = (
   qrCode: PdfQrCode,
-  buildConfig: BuildConfigType,
+  buildConfig: BuildConfig,
   isProduction: boolean,
 ): string => {
   const qrCodeContent = toBinary(

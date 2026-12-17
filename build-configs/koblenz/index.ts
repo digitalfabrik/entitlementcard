@@ -1,5 +1,5 @@
 import { ACTIVATION_PATH } from '../constants.js'
-import BuildConfigType, { CommonBuildConfigType } from '../types.js'
+import BuildConfig, { CommonBuildConfig } from '../types.js'
 import publisherText from './publisherText.js'
 
 export const KOBLENZ_PRODUCTION_ID = 'koblenz.sozialpass.app'
@@ -8,7 +8,7 @@ export const KOBLENZ_STAGING_ID = 'staging.koblenz.sozialpass.app'
 const ANDROID_APPLICATION_ID = 'app.sozialpass.koblenz'
 const IOS_BUNDLE_IDENTIFIER = 'app.sozialpass.koblenz'
 
-const koblenzCommon: CommonBuildConfigType = {
+const koblenzCommon: CommonBuildConfig = {
   appName: 'KoblenzPass',
   appIcon: 'app_icon_koblenz',
   projectId: {
@@ -36,7 +36,7 @@ const koblenzCommon: CommonBuildConfigType = {
   },
 }
 
-export const buildConfigKoblenz: BuildConfigType = {
+export const buildConfigKoblenz: BuildConfig = {
   common: koblenzCommon,
   android: {
     ...koblenzCommon,

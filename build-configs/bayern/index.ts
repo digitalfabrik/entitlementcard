@@ -1,5 +1,5 @@
 import { ACTIVATION_PATH } from '../constants.js'
-import BuildConfigType, { CommonBuildConfigType } from '../types.js'
+import BuildConfig, { CommonBuildConfig } from '../types.js'
 import publisherText from './publisherText.js'
 
 export const BAYERN_PRODUCTION_ID = 'bayern.ehrenamtskarte.app'
@@ -8,7 +8,7 @@ export const BAYERN_STAGING_ID = 'staging.bayern.ehrenamtskarte.app'
 const ANDROID_APPLICATION_ID = 'de.nrw.it.giz.ehrensache.bayern.android'
 const IOS_BUNDLE_IDENTIFIER = 'de.nrw.it.ehrensachebayern'
 
-const bayernCommon: CommonBuildConfigType = {
+const bayernCommon: CommonBuildConfig = {
   appName: 'Ehrenamt',
   appIcon: 'app_icon_bayern',
   projectId: {
@@ -36,7 +36,7 @@ const bayernCommon: CommonBuildConfigType = {
   },
 }
 
-export const buildConfigBayern: BuildConfigType = {
+export const buildConfigBayern: BuildConfig = {
   common: bayernCommon,
   android: {
     ...bayernCommon,
