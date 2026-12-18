@@ -75,7 +75,6 @@ test.describe('Bayern regional admin', () => {
     await expectVisible(item, 'Tätigkeit: activity 1')
     await expectVisible(item, 'Arbeitsstunden pro Woche (Durchschnitt): 56')
     await expectVisible(item, 'Tätig seit: 10.10.1999')
-    await expectVisible(item, 'Art der Aufwandsentschädigung: Ehrenamtspauschale')
     await expectVisible(item, 'Höhe der Aufwandsentschädigung pro Jahr (in Euro): 840')
     await expect(item.getByText(/^Tätigkeitsnachweis:/)).toHaveCount(0)
     await expectVisible(

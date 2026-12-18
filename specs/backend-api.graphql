@@ -436,12 +436,6 @@ enum CodeType {
   STATIC
 }
 
-enum CompensationType {
-  NONE
-  TRAINER_ALLOWANCE
-  VOLUNTEER_ALLOWANCE
-}
-
 enum GoldenCardEntitlementType {
   HONORED_BY_MINISTER_PRESIDENT
   MILITARY_RESERVE
@@ -774,10 +768,9 @@ input WorkAtOrganizationInput {
   amountOfWork: Float!
   certificate: AttachmentInput
   compensationAmount: Int
-  compensationType: CompensationType
   isAlreadyVerified: Boolean
   organization: OrganizationInput!
-  payment: Boolean @deprecated(reason : "Use compensationType and compensationAmount instead")
+  payment: Boolean @deprecated(reason : "Use compensationAmount instead")
   responsibility: ShortTextInput!
   workSinceDate: DateInput!
 }
