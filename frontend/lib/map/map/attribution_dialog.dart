@@ -1,4 +1,4 @@
-import 'package:ehrenamtskarte/build_config/build_config.dart' show buildConfig;
+import 'package:ehrenamtskarte/configuration/flavors.dart';
 import 'package:ehrenamtskarte/map/map/attribution_dialog_item.dart';
 import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher_string.dart';
@@ -42,9 +42,9 @@ class AttributionDialog extends StatelessWidget {
         AttributionDialogItem(
           icon: Icons.copyright,
           color: color,
-          text: buildConfig.mapAttribution.text,
+          text: flavorConfig.mapAttribution.text,
           onPressed: () {
-            launchUrlString(buildConfig.mapAttribution.url, mode: LaunchMode.externalApplication);
+            launchUrlString(flavorConfig.mapAttribution.url, mode: LaunchMode.externalApplication);
           },
         ),
       ],

@@ -1,4 +1,4 @@
-import 'package:ehrenamtskarte/build_config/build_config.dart' show buildConfig;
+import 'package:ehrenamtskarte/configuration/flavors.dart';
 import 'package:ehrenamtskarte/identification/id_card/card_header_logo.dart';
 import 'package:ehrenamtskarte/identification/id_card/id_card.dart';
 import 'package:ehrenamtskarte/identification/util/card_info_utils.dart';
@@ -9,13 +9,13 @@ import 'package:intl/intl.dart';
 
 import 'package:ehrenamtskarte/l10n/translations.g.dart';
 
-Color standardCardColor = getColorFromHex(buildConfig.cardBranding.colorStandard);
-Color premiumCardColor = getColorFromHex(buildConfig.cardBranding.colorPremium);
-Color textColor = getColorFromHex(buildConfig.cardBranding.bodyTextColor);
-Color headerColor = getColorFromHex(buildConfig.cardBranding.headerColor);
-String headerLogo = buildConfig.cardBranding.headerLogo;
-String bodyLogo = buildConfig.cardBranding.bodyLogo;
-String bodyLabel = buildConfig.cardBranding.bodyLabel;
+Color standardCardColor = getColorFromHex(flavorConfig.cardBranding.colorStandard);
+Color premiumCardColor = getColorFromHex(flavorConfig.cardBranding.colorPremium);
+Color textColor = getColorFromHex(flavorConfig.cardBranding.bodyTextColor);
+Color headerColor = getColorFromHex(flavorConfig.cardBranding.headerColor);
+String headerLogo = flavorConfig.cardBranding.headerLogo;
+String bodyLogo = flavorConfig.cardBranding.bodyLogo;
+String bodyLabel = flavorConfig.cardBranding.bodyLabel;
 
 class PaddingStyle {
   final double left;
@@ -27,17 +27,17 @@ class PaddingStyle {
 }
 
 PaddingStyle paddingBody = PaddingStyle(
-  buildConfig.cardBranding.bodyContainerPadding.left.toDouble(),
-  buildConfig.cardBranding.bodyContainerPadding.right.toDouble(),
-  buildConfig.cardBranding.bodyContainerPadding.top.toDouble(),
-  buildConfig.cardBranding.bodyContainerPadding.bottom.toDouble(),
+  flavorConfig.cardBranding.bodyContainerPadding.left.toDouble(),
+  flavorConfig.cardBranding.bodyContainerPadding.right.toDouble(),
+  flavorConfig.cardBranding.bodyContainerPadding.top.toDouble(),
+  flavorConfig.cardBranding.bodyContainerPadding.bottom.toDouble(),
 );
 
 PaddingStyle paddingHeader = PaddingStyle(
-  buildConfig.cardBranding.headerContainerPadding.left.toDouble(),
-  buildConfig.cardBranding.headerContainerPadding.right.toDouble(),
-  buildConfig.cardBranding.headerContainerPadding.top.toDouble(),
-  buildConfig.cardBranding.headerContainerPadding.bottom.toDouble(),
+  flavorConfig.cardBranding.headerContainerPadding.left.toDouble(),
+  flavorConfig.cardBranding.headerContainerPadding.right.toDouble(),
+  flavorConfig.cardBranding.headerContainerPadding.top.toDouble(),
+  flavorConfig.cardBranding.headerContainerPadding.bottom.toDouble(),
 );
 
 class CardContent extends StatelessWidget {
@@ -95,9 +95,9 @@ class CardContent extends StatelessWidget {
         final scaleFactor = constraints.maxWidth / 300;
         final bodyTextStyle = theme.textTheme.bodyMedium?.apply(fontSizeFactor: scaleFactor, color: textColor);
         final currentRegion = region;
-        final headerLeftTitle = buildConfig.cardBranding.headerTitleLeft.isEmpty && currentRegion != null
+        final headerLeftTitle = flavorConfig.cardBranding.headerTitleLeft.isEmpty && currentRegion != null
             ? '${currentRegion.prefix} ${currentRegion.name}'
-            : buildConfig.cardBranding.headerTitleLeft;
+            : flavorConfig.cardBranding.headerTitleLeft;
         return Column(
           mainAxisAlignment: MainAxisAlignment.start,
           crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -126,11 +126,11 @@ class CardContent extends StatelessWidget {
                       ),
                       Flexible(
                         child: CardHeaderLogo(
-                          title: buildConfig.cardBranding.headerTitleRight,
-                          scaleFactor: scaleFactor / buildConfig.cardBranding.headerLogoExtraScale,
+                          title: flavorConfig.cardBranding.headerTitleRight,
+                          scaleFactor: scaleFactor / flavorConfig.cardBranding.headerLogoExtraScale,
                           logo: Image(
-                            image: AssetImage(buildConfig.cardBranding.headerLogo),
-                            width: buildConfig.cardBranding.headerLogoWidth * scaleFactor,
+                            image: AssetImage(flavorConfig.cardBranding.headerLogo),
+                            width: flavorConfig.cardBranding.headerLogoWidth * scaleFactor,
                             fit: BoxFit.contain,
                           ),
                           alignment: CrossAxisAlignment.end,
@@ -145,15 +145,15 @@ class CardContent extends StatelessWidget {
             Flexible(
               child: DecoratedBox(
                 decoration: BoxDecoration(
-                  image: buildConfig.cardBranding.bodyBackgroundImage
+                  image: flavorConfig.cardBranding.bodyBackgroundImage
                       ? DecorationImage(
-                          image: AssetImage(buildConfig.cardBranding.bodyBackgroundImageUrl),
+                          image: AssetImage(flavorConfig.cardBranding.bodyBackgroundImageUrl),
                           fit: BoxFit.fill,
                         )
                       : null,
                   gradient: RadialGradient(
                     colors: [cardColor.withAlpha(100), cardColor],
-                    radius: buildConfig.cardBranding.boxDecorationRadius.toDouble(),
+                    radius: flavorConfig.cardBranding.boxDecorationRadius.toDouble(),
                   ),
                 ),
                 child: Padding(
@@ -169,12 +169,12 @@ class CardContent extends StatelessWidget {
                       AspectRatio(
                         aspectRatio: 6 / 1.5,
                         child: Align(
-                          alignment: buildConfig.cardBranding.bodyLogoPosition == 'center'
+                          alignment: flavorConfig.cardBranding.bodyLogoPosition == 'center'
                               ? Alignment.center
                               : Alignment.centerRight,
                           child: Image(
-                            image: AssetImage(buildConfig.cardBranding.bodyLogo),
-                            width: buildConfig.cardBranding.bodyLogoWidth * scaleFactor,
+                            image: AssetImage(flavorConfig.cardBranding.bodyLogo),
+                            width: flavorConfig.cardBranding.bodyLogoWidth * scaleFactor,
                           ),
                         ),
                       ),

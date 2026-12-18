@@ -1,11 +1,9 @@
 <component name="ProjectRunConfigurationManager">
-  <configuration default="false" name="Run (env:local+buildConfig:koblenz)" type="FlutterRunConfigurationType" factoryName="Flutter">
-    <option name="additionalArgs" value="--dart-define=environment=local" />
-    <option name="attachArgs" value="--dart-define=environment=local" />
-    <option name="buildFlavor" value="koblenz" />
+  <configuration default="false" name="frontend | run (bayernDev)" type="FlutterRunConfigurationType" factoryName="Flutter">
+    <option name="buildFlavor" value="bayernDev" />
     <option name="filePath" value="$PROJECT_DIR$/frontend/lib/main.dart" />
     <method v="2">
-      <option name="RunConfigurationTask" enabled="false" run_configuration_name="Set build config koblenz" run_configuration_type="ShConfigurationType" />
+      <option name="RunConfigurationTask" enabled="true" run_configuration_name="Set build config bayern" run_configuration_type="ShConfigurationType" />
       <option name="NpmBeforeRunTask" enabled="true">
         <package-json value="$PROJECT_DIR$/package.json" />
         <command value="run" />

@@ -1,8 +1,8 @@
 import 'dart:io';
 import 'dart:math' as math;
 
-import 'package:ehrenamtskarte/build_config/build_config.dart';
 import 'package:ehrenamtskarte/configuration/configuration.dart';
+import 'package:ehrenamtskarte/configuration/flavors.dart';
 import 'package:ehrenamtskarte/map/map/attribution_dialog.dart';
 import 'package:ehrenamtskarte/map/map/map_controller.dart';
 import 'package:flutter/material.dart';
@@ -18,10 +18,10 @@ typedef OnMapCreatedCallback = void Function(MapController controller);
 
 class MapContainer extends StatefulWidget {
   static const double zoomLevelUserLocation = 13;
-  static final double zoomLevelOverview = buildConfig.mapInitialZoomLevel.toDouble();
+  static final double zoomLevelOverview = flavorConfig.mapConfig.initialZoomLevel;
   static final LatLng centerOfProject = LatLng(
-    buildConfig.mapInitialCoordinatesLat,
-    buildConfig.mapInitialCoordinatesLng,
+    flavorConfig.mapConfig.initialLatitude,
+    flavorConfig.mapConfig.initialLongitude,
   );
   final OnFeatureClickCallback? onFeatureClick;
   final OnNoFeatureClickCallback? onNoFeatureClick;

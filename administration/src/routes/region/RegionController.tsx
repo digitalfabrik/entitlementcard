@@ -15,7 +15,7 @@ import FreinetSettingsController from './freinet/FreinetSettingsController'
 
 const RegionController = (): ReactElement => {
   const { region } = useWhoAmI().me
-  const { freinetDataTransferEnabled } = useContext(ProjectConfigContext)
+  const { freinetEnabled } = useContext(ProjectConfigContext)
   const { t } = useTranslation('errors')
 
   return (
@@ -39,7 +39,7 @@ const RegionController = (): ReactElement => {
             <RegionSettingsController regionId={region.id} />
             <ApplicationConfirmationNoteController regionId={region.id} />
             <ContactInformationController regionId={region.id} />
-            {freinetDataTransferEnabled && <FreinetSettingsController regionId={region.id} />}
+            {freinetEnabled && <FreinetSettingsController regionId={region.id} />}
           </SettingsCardGroup>
         </Stack>
       )}

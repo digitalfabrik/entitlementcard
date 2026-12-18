@@ -1,9 +1,9 @@
 import { ReactElement } from 'react'
-import { useTranslation } from 'react-i18next'
 
 import getCustomDeepLinkFromActivationCode from '../../../cards/getCustomDeepLinkFromActivationCode'
 import ProjectSwitcher from '../../../components/ProjectSwitcher'
 import { ProjectConfig } from '../../../project-configs'
+import { ActivationText } from '../../../project-configs/common/ActivationText'
 import { getBuildConfig } from '../../../util/getBuildConfig'
 
 const ActivationPageContent = ({
@@ -13,24 +13,20 @@ const ActivationPageContent = ({
   config: ProjectConfig
   activationCode: string
 }): ReactElement => {
-  const { t } = useTranslation('activation')
   if (!config.activation) {
     return <ProjectSwitcher />
   }
-  const { activationText, downloadLink } = config.activation
+  const { downloadLink } = config.activation
 
   return (
-    <>
-      {activationText(
-        config.name,
-        downloadLink,
-        getCustomDeepLinkFromActivationCode(
-          activationCode,
-          getBuildConfig(window.location.hostname),
-        ),
-        t,
+    <ActivationText
+      applicationName={config.name}
+      downloadLink={downloadLink}
+      deepLink={getCustomDeepLinkFromActivationCode(
+        activationCode,
+        getBuildConfig(window.location.hostname),
       )}
-    </>
+    />
   )
 }
 

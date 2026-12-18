@@ -1,8 +1,7 @@
 import 'dart:io';
 
 import 'package:ehrenamtskarte/app.dart';
-import 'package:ehrenamtskarte/build_config/build_config.dart';
-import 'package:ehrenamtskarte/configuration/definitions.dart';
+import 'package:ehrenamtskarte/configuration/flavors.dart';
 import 'package:ehrenamtskarte/l10n/translations.g.dart';
 import 'package:ehrenamtskarte/sentry.dart';
 import 'package:ehrenamtskarte/settings_provider.dart';
@@ -25,7 +24,7 @@ Future<void> main() async {
 
   initializeTimeZones();
 
-  debugPrint('Environment: $appEnvironment');
+  debugPrint('Flavor: ${flavorConfig.name}, Environment: ${flavorConfig.environment}');
 
   Future<void> run() {
     return SystemChrome.setPreferredOrientations([DeviceOrientation.portraitUp, DeviceOrientation.portraitDown])
@@ -42,17 +41,16 @@ Future<void> main() async {
 Future<void> initializeTranslations() async {
   // Only use device locale if set as available in build config, otherwise fallback to de
   final locale = Platform.localeName.split('_')[0];
-  if (buildConfig.appLocales.contains(locale)) {
+  if (flavorConfig.appLocales.contains(locale)) {
     await LocaleSettings.useDeviceLocale();
-  } else if (buildConfig.appLocales.contains('en')) {
+  } else if (flavorConfig.appLocales.contains('en')) {
     await LocaleSettings.setLocale(AppLocale.en);
   } else {
     await LocaleSettings.setLocale(AppLocale.de);
   }
 
   // Use override locales for whitelabels (e.g. nuernberg)
-  // ignore: unnecessary_null_comparison
-  if (buildConfig.localeOverridePath != null) {
+  if (flavorConfig.localeOverridePath != null) {
     Future.forEach(AppLocale.values, (locale) async {
       await overrideLocale(locale);
     });
@@ -60,7 +58,7 @@ Future<void> initializeTranslations() async {
 }
 
 Future<String?> loadLocaleOverride(AppLocale locale) async {
-  final path = '${buildConfig.localeOverridePath}/override_${locale.languageCode}.json';
+  final path = '${flavorConfig.localeOverridePath}/override_${locale.languageCode}.json';
   try {
     return await rootBundle.loadString(path);
   } on FlutterError catch (e) {

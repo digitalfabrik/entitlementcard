@@ -4,21 +4,10 @@ import { config as bayernConfig } from '../../../../project-configs/bayern/confi
 import { getCsvHeaders } from '../../../../project-configs/helper'
 import { config as koblenzConfig } from '../../../../project-configs/koblenz/config'
 import { config as nuernbergConfig } from '../../../../project-configs/nuernberg/config'
-import { config as showcaseConfig } from '../../../../project-configs/showcase/config'
 import { renderWithOptions } from '../../../../testing/render'
 import ImportCardsRequirementsText from './ImportCardsRequirementsText'
 
 describe('ImportCardsRequirementsText', () => {
-  it('should show mandatory requirements with asterisks at Showcase', () => {
-    const projectConfig = showcaseConfig
-    const csvHeaders = getCsvHeaders(projectConfig)
-    const { getByText } = renderWithOptions(
-      <ImportCardsRequirementsText csvHeaders={csvHeaders} isFreinetFormat={false} />,
-      { projectConfig, translation: true },
-    )
-    expect(getByText('Spaltenformat: Name*, Ablaufdatum*, Kartentyp*')).toBeTruthy()
-  })
-
   it('should show mandatory requirements with asterisks at Bayern', () => {
     const projectConfig = bayernConfig
     const csvHeaders = getCsvHeaders(projectConfig)

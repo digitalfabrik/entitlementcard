@@ -1,4 +1,4 @@
-import 'package:ehrenamtskarte/build_config/build_config.dart' show buildConfig;
+import 'package:ehrenamtskarte/configuration/flavors.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_html/flutter_html.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -18,7 +18,7 @@ List<Widget> getCopyrightText(BuildContext context) {
 List<Widget> getDisclaimerText(BuildContext context) {
   return [
     Html(
-      data: buildConfig.disclaimerText,
+      data: flavorConfig.disclaimerText,
       style: _getHtmlStyle(),
       onLinkTap: (url, attributes, element) => _onLinkTap(url),
     ),
@@ -28,7 +28,7 @@ List<Widget> getDisclaimerText(BuildContext context) {
 List<Widget> getPublisherText(BuildContext context) {
   return [
     Html(
-      data: buildConfig.publisherText,
+      data: flavorConfig.publisherText,
       style: _getHtmlStyle(),
       onLinkTap: (url, attributes, element) => _onLinkTap(url),
     ),

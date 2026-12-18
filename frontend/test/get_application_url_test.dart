@@ -1,5 +1,5 @@
 import 'package:ehrenamtskarte/proto/card.pb.dart';
-import 'package:ehrenamtskarte/util/get_application_url.dart';
+import 'package:ehrenamtskarte/util/application_data.dart';
 import 'package:test/test.dart';
 
 void main() {
@@ -12,7 +12,7 @@ void main() {
         ..extensionKoblenzReferenceNumber = (KoblenzReferenceNumberExtension()..referenceNumber = '123K'));
 
     test('should add all query parameters when all keys and card data are present', () {
-      final applicationUrlWithParameters = constructApplicationUrlForCardExtension(
+      final applicationUrlWithParameters = applicationUrlForCardExtension(
         applicationUrl: 'https://koblenz.sozialpass.app/erstellen',
         cardInfo: koblenzCardInfo,
         applicationQueryKeyName: 'Name',
@@ -26,7 +26,7 @@ void main() {
     });
 
     test('should return the original URL if one of query keys is not configured', () {
-      final applicationUrlWithParameters = constructApplicationUrlForCardExtension(
+      final applicationUrlWithParameters = applicationUrlForCardExtension(
         applicationUrl: 'https://koblenz.sozialpass.app/erstellen',
         cardInfo: koblenzCardInfo,
         applicationQueryKeyName: 'Name',
@@ -38,7 +38,7 @@ void main() {
 
     test('should return the original URL if no query keys are configured', () {
       final cardInfo = CardInfo()..fullName = 'Max Mustermann';
-      final applicationUrlWithParameters = constructApplicationUrlForCardExtension(
+      final applicationUrlWithParameters = applicationUrlForCardExtension(
         applicationUrl: 'https://bayern.ehrenamtskarte.app/beantragen',
         cardInfo: cardInfo,
         applicationQueryKeyName: null,

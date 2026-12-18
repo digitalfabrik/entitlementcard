@@ -1,11 +1,10 @@
 import 'dart:collection';
 
-import 'package:ehrenamtskarte/build_config/build_config.dart';
+import 'package:ehrenamtskarte/configuration/flavors.dart';
 import 'package:ehrenamtskarte/identification/user_code_store.dart';
 import 'package:ehrenamtskarte/proto/card.pb.dart';
-import 'package:flutter/foundation.dart';
-
 import 'package:ehrenamtskarte/sentry.dart';
+import 'package:flutter/foundation.dart';
 
 enum _InitializationState { uninitialized, initializing, failed, initialized }
 
@@ -99,5 +98,5 @@ bool isAlreadyInList(List<DynamicUserCode> userCodes, CardInfo info, List<int> p
 }
 
 bool hasReachedCardLimit(List<DynamicUserCode> userCodes) {
-  return userCodes.length >= buildConfig.maxCardAmount;
+  return userCodes.length >= flavorConfig.cardMaxAmount;
 }

@@ -1,11 +1,11 @@
 import 'package:ehrenamtskarte/activation/deeplink_activation.dart';
 import 'package:ehrenamtskarte/app_lifecycle_observer.dart';
-import 'package:ehrenamtskarte/build_config/build_config.dart';
 import 'package:ehrenamtskarte/configuration/configuration.dart';
-import 'package:ehrenamtskarte/configuration/definitions.dart';
+import 'package:ehrenamtskarte/configuration/flavors.dart';
 import 'package:ehrenamtskarte/configuration/settings_model.dart';
 import 'package:ehrenamtskarte/favorites/favorites_model.dart';
 import 'package:ehrenamtskarte/graphql/configured_graphql_provider.dart';
+import 'package:ehrenamtskarte/home/home_page.dart';
 import 'package:ehrenamtskarte/identification/user_code_model.dart';
 import 'package:ehrenamtskarte/intro_slides/intro_page.dart';
 import 'package:ehrenamtskarte/l10n/translations.g.dart';
@@ -15,8 +15,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
-
-import 'package:ehrenamtskarte/home/home_page.dart';
 
 const initialRouteName = '/';
 const activationRouteCodeParamName = 'base64qrcode';
@@ -73,26 +71,7 @@ class App extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final settings = Provider.of<SettingsModel>(context);
-
-    final mapStyleUrl = settings.enableStaging
-        ? buildConfig.mapStyleUrl.staging
-        : switch (appEnvironment) {
-            'production' => buildConfig.mapStyleUrl.production,
-            'local' => buildConfig.mapStyleUrl.local,
-            _ => buildConfig.mapStyleUrl.showcase,
-          };
-
-    final graphqlUrl = settings.enableStaging
-        ? buildConfig.backendUrl.staging
-        : switch (appEnvironment) {
-            'production' => buildConfig.backendUrl.production,
-            'local' => buildConfig.backendUrl.local,
-            _ => buildConfig.backendUrl.showcase,
-          };
-
-    final projectId = isProduction()
-        ? buildConfig.projectId.production
-        : (isLocal() ? buildConfig.projectId.local : buildConfig.projectId.showcase);
+    final environment = effectiveEnvironment(context);
 
     // Load default language from settings
     WidgetsBinding.instance.addPostFrameCallback((_) {
@@ -102,9 +81,9 @@ class App extends StatelessWidget {
     });
 
     return Configuration(
-      mapStyleUrl: mapStyleUrl,
-      graphqlUrl: graphqlUrl,
-      projectId: projectId,
+      mapStyleUrl: flavorConfig.mapStyleUrlByEnvironment(environment),
+      graphqlUrl: flavorConfig.backendUrlByEnvironment(environment),
+      projectId: flavorConfig.projectIdByEnvironment(environment),
       showDevSettings: kDebugMode,
       child: ConfiguredGraphQlProvider(
         child: MultiProvider(
@@ -124,7 +103,7 @@ class App extends StatelessWidget {
                 GlobalWidgetsLocalizations.delegate,
                 GlobalCupertinoLocalizations.delegate,
               ],
-              supportedLocales: buildConfig.appLocales.map((locale) => Locale(locale)),
+              supportedLocales: flavorConfig.appLocales.map((locale) => Locale(locale)),
               locale: TranslationProvider.of(context).flutterLocale,
               routerConfig: router,
             ),

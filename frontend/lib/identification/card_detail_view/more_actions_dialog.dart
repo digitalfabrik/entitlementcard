@@ -1,9 +1,8 @@
-import 'package:ehrenamtskarte/build_config/build_config.dart' show buildConfig;
+import 'package:ehrenamtskarte/configuration/flavors.dart';
 import 'package:ehrenamtskarte/identification/user_code_model.dart';
+import 'package:ehrenamtskarte/l10n/translations.g.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-
-import 'package:ehrenamtskarte/l10n/translations.g.dart';
 
 class MoreActionsDialog extends StatelessWidget {
   final VoidCallback startActivation;
@@ -23,7 +22,7 @@ class MoreActionsDialog extends StatelessWidget {
   Widget build(BuildContext context) {
     final userCodeModel = Provider.of<UserCodeModel>(context, listen: false);
     final String cardsInUse = userCodeModel.userCodes.length.toString();
-    final String maxCardAmount = buildConfig.maxCardAmount.toString();
+    final String maxCardAmount = flavorConfig.cardMaxAmount.toString();
     final bool cardLimitIsReached = hasReachedCardLimit(userCodeModel.userCodes);
     final t = context.t;
     final theme = Theme.of(context);

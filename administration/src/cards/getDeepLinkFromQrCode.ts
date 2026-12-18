@@ -1,5 +1,5 @@
 import { create, toBinary } from '@bufbuild/protobuf'
-import { ACTIVATION_FRAGMENT, ACTIVATION_PATH, BuildConfigType, HTTPS_SCHEME } from 'build-configs'
+import { ACTIVATION_FRAGMENT, ACTIVATION_PATH, BuildConfig, HTTPS_SCHEME } from 'build-configs'
 
 import { QrCodeSchema } from '../card_pb'
 import { uint8ArrayToBase64 } from './base64'
@@ -7,7 +7,7 @@ import type { PdfQrCode } from './pdf/elements'
 
 const getDeepLinkFromQrCode = (
   qrCode: PdfQrCode,
-  buildConfig: BuildConfigType,
+  buildConfig: BuildConfig,
   isProduction: boolean,
 ): string => {
   const qrCodeContent = toBinary(
@@ -19,13 +19,9 @@ const getDeepLinkFromQrCode = (
   const buildConfigProjectId = buildConfig.common.projectId
   // Custom link schemes do not work in browsers or PDFs, so use the staging link scheme also for development
   const host = isProduction ? buildConfigProjectId.production : buildConfigProjectId.staging
-  const deepLink = `${HTTPS_SCHEME}://${host}/${ACTIVATION_PATH}/${ACTIVATION_FRAGMENT}#${encodeURIComponent(
-    uint8ArrayToBase64(qrCodeContent),
-  )}`
-  if (!isProduction) {
-    console.log(deepLink)
-  }
-  return deepLink
+  const fragment = encodeURIComponent(uint8ArrayToBase64(qrCodeContent))
+
+  return `${HTTPS_SCHEME}://${host}/${ACTIVATION_PATH}/${ACTIVATION_FRAGMENT}#${fragment}`
 }
 
 export default getDeepLinkFromQrCode

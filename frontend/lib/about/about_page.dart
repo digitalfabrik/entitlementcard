@@ -5,16 +5,14 @@ import 'package:ehrenamtskarte/about/language_change.dart';
 import 'package:ehrenamtskarte/about/license_page.dart';
 import 'package:ehrenamtskarte/about/section.dart';
 import 'package:ehrenamtskarte/about/texts.dart';
-import 'package:ehrenamtskarte/build_config/build_config.dart' show buildConfig;
 import 'package:ehrenamtskarte/configuration/configuration.dart';
+import 'package:ehrenamtskarte/configuration/flavors.dart';
+import 'package:ehrenamtskarte/l10n/translations.g.dart';
 import 'package:ehrenamtskarte/routing.dart';
+import 'package:ehrenamtskarte/widgets/app_bars.dart';
 import 'package:flutter/material.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 import 'package:url_launcher/url_launcher_string.dart';
-
-import 'package:ehrenamtskarte/l10n/translations.g.dart';
-
-import 'package:ehrenamtskarte/widgets/app_bars.dart';
 
 const String accessibilityPolicyUrl = 'https://berechtigungskarte.app/barrierefreiheit/';
 
@@ -43,6 +41,8 @@ class AboutPageState extends State<AboutPage> {
     final colorTheme = Theme.of(context).colorScheme;
     final config = Configuration.of(context);
     final t = context.t;
+    final environment = effectiveEnvironment(context);
+
     return FutureBuilder<PackageInfo>(
       future: packageInfo,
       builder: (context, snapshot) {
@@ -59,7 +59,7 @@ class AboutPageState extends State<AboutPage> {
                   child: GestureDetector(
                     onTap: () => activateDialog(context),
                     child: Image(
-                      image: AssetImage(buildConfig.iconInAboutTab),
+                      image: AssetImage(flavorConfig.projectIcon),
                       height: 100.0,
                       width: 100.0,
                       fit: BoxFit.cover,
@@ -82,7 +82,7 @@ class AboutPageState extends State<AboutPage> {
                     Center(child: Text(t.about.publisher, style: textTheme.titleSmall)),
                     Padding(
                       padding: const EdgeInsets.only(left: 10, right: 10, top: 16, bottom: 16),
-                      child: Text(buildConfig.publisherAddress),
+                      child: Text(flavorConfig.publisherAddress),
                     ),
                     Text(t.about.moreInformation, style: textTheme.bodyLarge?.apply(color: colorTheme.secondary)),
                   ],
@@ -96,7 +96,7 @@ class AboutPageState extends State<AboutPage> {
                 );
               },
             ),
-            if (buildConfig.appLocales.length > 1)
+            if (flavorConfig.appLocales.length > 1)
               Column(
                 children: [
                   const Divider(height: 1, thickness: 1),
@@ -116,7 +116,10 @@ class AboutPageState extends State<AboutPage> {
                 ListTile(
                   leading: const Icon(Icons.privacy_tip_outlined),
                   title: Text(t.about.privacyPolicy),
-                  onTap: () => launchUrlString(buildConfig.dataPrivacyPolicyUrl, mode: LaunchMode.externalApplication),
+                  onTap: () => launchUrlString(
+                    flavorConfig.dataPrivacyPolicyUrlByEnvironment(environment),
+                    mode: LaunchMode.externalApplication,
+                  ),
                 ),
                 ListTile(
                   leading: const Icon(Icons.accessibility_new_outlined),

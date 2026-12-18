@@ -94,9 +94,22 @@ dependency_overrides:
 # For information on the generic Dart part of this file, see the
 # following page: https://dart.dev/tools/pub/pubspec
 
-# The following section is specific to Flutter.
-flutter:
+x-flavors-bayern: &x-flavors-bayern
+  - bayernDev
+  - bayernStaging
+  - bayernProduction
 
+x-flavors-nuernberg: &x-flavors-nuernberg
+  - nuernbergDev
+  - nuernbergStaging
+  - nuernbergProduction
+
+x-flavors-koblenz: &x-flavors-koblenz
+  - koblenzDev
+  - koblenzStaging
+  - koblenzProduction
+
+flutter:
   # The following line ensures that the Material Icons font is
   # included with your application, so that you can use the icons in
   # the material Icons class.
@@ -107,29 +120,21 @@ flutter:
     - assets/ca/
     - assets/icons/
     - path: assets/bayern/
-      flavors:
-        - bayern
+      flavors: *x-flavors-bayern
     - path: assets/bayern/intro_slides/
-      flavors:
-        - bayern
+      flavors: *x-flavors-bayern
     - path: assets/nuernberg/
-      flavors:
-        - nuernberg
+      flavors: *x-flavors-nuernberg
     - path: assets/nuernberg/intro_slides/
-      flavors:
-        - nuernberg
+      flavors: *x-flavors-nuernberg
     - path: assets/nuernberg/l10n/
-      flavors:
-        - nuernberg
+      flavors: *x-flavors-nuernberg
     - path: assets/koblenz/
-      flavors:
-        - koblenz
+      flavors: *x-flavors-koblenz
     - path: assets/koblenz/intro_slides/
-      flavors:
-        - koblenz
+      flavors: *x-flavors-koblenz
     - path: assets/koblenz/l10n/
-      flavors:
-        - koblenz
+      flavors: *x-flavors-koblenz
 
   # An image asset can refer to one or more resolution-specific 'variants', see
   # https://flutter.dev/assets-and-images/#resolution-aware.
