@@ -1,7 +1,7 @@
 import {
   BAYERN_PRODUCTION_ID,
   BAYERN_STAGING_ID,
-  BuildConfigType,
+  BuildConfig,
   KOBLENZ_PRODUCTION_ID,
   KOBLENZ_STAGING_ID,
   NUERNBERG_PRODUCTION_ID,
@@ -13,7 +13,7 @@ import {
 
 export const LOCAL_STORAGE_PROJECT_KEY = 'project-override'
 
-export const getBuildConfig = (hostname: string): BuildConfigType => {
+export const getBuildConfig = (hostname: string): BuildConfig => {
   switch (window.localStorage.getItem(LOCAL_STORAGE_PROJECT_KEY) ?? hostname) {
     case BAYERN_PRODUCTION_ID:
     case BAYERN_STAGING_ID:

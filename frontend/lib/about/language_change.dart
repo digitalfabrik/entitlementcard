@@ -1,4 +1,4 @@
-import 'package:ehrenamtskarte/build_config/build_config.dart' show buildConfig;
+import 'package:ehrenamtskarte/configuration/flavors.dart';
 import 'package:ehrenamtskarte/configuration/settings_model.dart';
 import 'package:ehrenamtskarte/l10n/translations.g.dart';
 import 'package:flutter/material.dart';
@@ -14,7 +14,7 @@ class LanguageChange extends StatelessWidget {
     final theme = Theme.of(context);
     return Column(
       children: [
-        ...buildConfig.appLocales.map(
+        ...flavorConfig.appLocales.map(
           (item) => DecoratedBox(
             decoration: BoxDecoration(
               color: LocaleSettings.currentLocale.languageCode == item

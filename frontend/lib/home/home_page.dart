@@ -1,5 +1,5 @@
 import 'package:ehrenamtskarte/about/about_page.dart';
-import 'package:ehrenamtskarte/build_config/build_config.dart' show buildConfig;
+import 'package:ehrenamtskarte/configuration/flavors.dart';
 import 'package:ehrenamtskarte/configuration/settings_model.dart';
 import 'package:ehrenamtskarte/home/app_flow.dart';
 import 'package:ehrenamtskarte/home/app_flows_stack.dart';
@@ -20,7 +20,7 @@ enum HomeTab { search, map, favorites, identification, about }
 List<HomeTab> get homeTabs => [
   HomeTab.search,
   HomeTab.map,
-  if (buildConfig.featureFlags.favorites) HomeTab.favorites,
+  if (flavorConfig.featureFlags.favorites) HomeTab.favorites,
   HomeTab.identification,
   HomeTab.about,
 ];
@@ -96,7 +96,7 @@ class HomePageState extends State<HomePage> {
       HomeTab.about => AppFlow(
         const AboutPage(),
         // Projects with multiple languages show a menu icon, as the page also contains the language selection
-        Icon(buildConfig.appLocales.length > 1 ? Icons.menu : Icons.info_outline),
+        Icon(flavorConfig.appLocales.length > 1 ? Icons.menu : Icons.info_outline),
         (BuildContext context) => t.about.title,
         GlobalKey<NavigatorState>(debugLabel: 'About tab key'),
       ),

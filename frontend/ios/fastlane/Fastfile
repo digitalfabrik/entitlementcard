@@ -87,13 +87,16 @@ platform :ios do
      # use base64 encoded variable "environment=production" directly, because shell result does not work for gym as it does for gradle (android/Fastfile)
     env_prod_base64 = "ZW52aXJvbm1lbnQ9cHJvZHVjdGlvbg=="
 
+    # Release builds use the production environment flavor, e.g. bayernProduction
+    flavor = "#{build_config_name}Production"
+
     build_app(
        workspace: "Runner.xcworkspace",
-       scheme: build_config_name,
+       scheme: flavor,
        output_directory: "#{ENV['HOME']}",
        output_name: "#{build_config_name}.ipa",
        export_method: "app-store",
-       xcargs: "DART_DEFINES='#{env_prod_base64}' FLAVOR='#{build_config_name}'"
+       xcargs: "DART_DEFINES='#{env_prod_base64}' FLAVOR='#{flavor}'"
      )
   end
 
@@ -193,7 +196,7 @@ platform :ios do
    bundle_identifier = "de.nrw.it.ehrensachebayern"
     capture_screenshots(
       workspace: "Runner.xcworkspace", 
-      scheme: "bayern",
+      scheme: "bayernProduction",
       app_identifier: bundle_identifier,
       output_directory: "./fastlane/screenshots/bayern",
       launch_arguments: [bundle_identifier]
@@ -205,7 +208,7 @@ platform :ios do
     bundle_identifier = "app.sozialpass.nuernberg"
     capture_screenshots(
       workspace: "Runner.xcworkspace", 
-      scheme: "nuernberg",
+      scheme: "nuernbergProduction",
       app_identifier: bundle_identifier,
       output_directory: "./fastlane/screenshots/nuernberg",
       launch_arguments: [bundle_identifier]
@@ -217,7 +220,7 @@ platform :ios do
     bundle_identifier = "app.sozialpass.koblenz"
     capture_screenshots(
       workspace: "Runner.xcworkspace",
-      scheme: "koblenz",
+      scheme: "koblenzProduction",
       app_identifier: bundle_identifier,
       output_directory: "./fastlane/screenshots/koblenz",
       launch_arguments: [bundle_identifier]

@@ -17,7 +17,7 @@ const buttonStyle: SxProps = {
 
 const CreateCardsController = (): ReactElement => {
   const { region } = useWhoAmI().me
-  const { freinetCSVImportEnabled } = useContext(ProjectConfigContext)
+  const { freinetEnabled } = useContext(ProjectConfigContext)
   const { t } = useTranslation('cards')
 
   return (
@@ -36,7 +36,7 @@ const CreateCardsController = (): ReactElement => {
           <Button sx={buttonStyle} startIcon={<UploadFile />} size='large' href='./import'>
             {t('importMultipleCards')}
           </Button>
-          {freinetCSVImportEnabled && (
+          {freinetEnabled && (
             <Button
               sx={buttonStyle}
               startIcon={<UploadFile />}

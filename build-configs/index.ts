@@ -1,5 +1,9 @@
-export { default as buildConfigNuernberg } from './nuernberg/index.js'
-export { default as buildConfigBayern } from './bayern/index.js'
-export { default as buildConfigKoblenz } from './koblenz/index.js'
-export type { DeepLinkingConfig, BuildConfigType } from './types.js'
-export * from './constants/index.js'
+export {
+  buildConfigNuernberg,
+  NUERNBERG_PRODUCTION_ID,
+  NUERNBERG_STAGING_ID,
+} from './nuernberg/index.js'
+export { buildConfigBayern, BAYERN_PRODUCTION_ID, BAYERN_STAGING_ID } from './bayern/index.js'
+export { buildConfigKoblenz, KOBLENZ_PRODUCTION_ID, KOBLENZ_STAGING_ID } from './koblenz/index.js'
+export * from './constants.js'
+export type { BuildConfig, DeepLinkingConfig } from './types.js'

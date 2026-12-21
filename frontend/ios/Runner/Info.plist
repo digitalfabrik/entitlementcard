@@ -26,7 +26,7 @@
 		<dict>
 			<key>CFBundleURLSchemes</key>
 			<array>
-				<string>$(BUILD_CONFIG_DEEP_LINKING_CUSTOM_SCHEME)</string>
+				<string>$(BUILD_CONFIG_APP_DEEP_LINK_CONFIG_CUSTOM_SCHEME)</string>
 			</array>
 			<key>CFBundleURLName</key>
 			<string>$(BUILD_CONFIG_PROJECT_ID_PRODUCTION)</string>

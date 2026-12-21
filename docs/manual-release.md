@@ -89,11 +89,11 @@ fvm flutter pub run build_runner build --define df_build_config=name=bayern
 
 ```bash
 # Android
-fvm flutter build appbundle --flavor bayern --release --dart-define=environment=production
+fvm flutter build appbundle --flavor bayernProduction --release
 
 # iOS
 # Make sure the correct certificate is selected for the release job in xcode
-fvm flutter build ipa --flavor bayern --release --dart-define=environment=production
+fvm flutter build ipa --flavor bayernProduction --release
 # Ensure the correct bundle identifier is used in XCode
 # This will show an error "exportArchive: "Runner.app" requires a provisioning profile."
 # but an xcarchive will still be created which then can be distributed via xcode
@@ -103,7 +103,7 @@ fvm flutter build ipa --flavor bayern --release --dart-define=environment=produc
 
 #### Android:
 - In the Google Play Console create a new release for Open Testing. 
-- For this upload the app bundle from `build/app/outputs/bundle/bayernRelease/app-bayern-release.aab` and save. 
+- For this upload the app bundle from `build/app/outputs/bundle/bayernProductionRelease/app-bayern-production-release.aab` and save. 
 - Go to "Release-Overview" and send the changes to google. Once the release is approved by Google Play promote to production.
 
 #### iOS:

@@ -1,10 +1,10 @@
-import 'package:ehrenamtskarte/build_config/build_config.dart';
+import 'package:ehrenamtskarte/configuration/flavors.dart';
 import 'package:ehrenamtskarte/util/color_utils.dart';
 import 'package:flutter/material.dart';
 
-Color textColor = getColorFromHex(buildConfig.cardBranding.headerTextColor);
-int fontSize = buildConfig.cardBranding.headerTextFontSize;
-double logoPadding = buildConfig.cardBranding.headerLogoPadding.toDouble();
+Color textColor = getColorFromHex(flavorConfig.cardBranding.headerTextColor);
+int fontSize = flavorConfig.cardBranding.headerTextFontSize;
+double logoPadding = flavorConfig.cardBranding.headerLogoPadding.toDouble();
 
 class CardHeaderLogo extends StatelessWidget {
   final String title;
@@ -28,7 +28,7 @@ class CardHeaderLogo extends StatelessWidget {
             style: TextStyle(
               fontSize: fontSize * scaleFactor,
               color: textColor,
-              fontFamily: buildConfig.theme.fontFamily,
+              fontFamily: flavorConfig.theme.fontFamily,
             ),
             textAlign: TextAlign.start,
           ),

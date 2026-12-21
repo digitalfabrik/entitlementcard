@@ -36,8 +36,8 @@ steps:
   - run:
       name: Move artifacts
       command: |
-        mv build/app/outputs/bundle/<< parameters.build_config >>Release/app-<< parameters.build_config >>-release.aab ~/attached_workspace/<< parameters.build_config >>.aab
-        mv build/app/outputs/apk/<< parameters.build_config >>/release/app-<< parameters.build_config >>-release.apk ~/attached_workspace/<< parameters.build_config >>.apk
+        mv build/app/outputs/bundle/<< parameters.build_config >>ProductionRelease/app-<< parameters.build_config >>-production-release.aab ~/attached_workspace/<< parameters.build_config >>.aab
+        mv build/app/outputs/apk/<< parameters.build_config >>Production/release/app-<< parameters.build_config >>-production-release.apk ~/attached_workspace/<< parameters.build_config >>.apk
   - persist_to_workspace:
       root: ~/attached_workspace
       paths:

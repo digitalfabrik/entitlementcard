@@ -15,11 +15,11 @@ describe('Custom scheme deepLink generation', () => {
   it.each(buildConfigs)(
     'should generate a correct link for $buildConfig.common.projectId.production',
     ({ buildConfig }) => {
-      const { projectId, deepLinking } = buildConfig.common
-      const { production: host } = projectId
-      const { customScheme } = deepLinking
+      const host = buildConfig.common.projectId.production
+      const scheme = buildConfig.common.appDeepLinkConfig.customScheme
+
       expect(getCustomDeepLinkFromActivationCode(activationCodeFromUrl, buildConfig)).toBe(
-        `${customScheme}://${host}/${ACTIVATION_PATH}/${ACTIVATION_FRAGMENT}${activationCodeFromUrl}`,
+        `${scheme}://${host}/${ACTIVATION_PATH}/${ACTIVATION_FRAGMENT}${activationCodeFromUrl}`,
       )
     },
   )

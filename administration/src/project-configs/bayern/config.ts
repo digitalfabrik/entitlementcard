@@ -12,7 +12,6 @@ import {
   getCardTypeApplicationData,
   getPersonalApplicationData,
 } from '../../routes/applications/utils/applicationDataHelper'
-import { ActivationText } from '../common/ActivationText'
 import { commonColors } from '../common/colors'
 import type { InfoParams, ProjectConfig } from '../index'
 import { DataPrivacyAdditionalBaseText, DataPrivacyBaseText } from './dataPrivacy'
@@ -95,10 +94,9 @@ export const config: ProjectConfig = {
   dataPrivacyContent: DataPrivacyBaseText,
   dataPrivacyAdditionalBaseContent: DataPrivacyAdditionalBaseText,
   activation: {
-    activationText: ActivationText,
     downloadLink: 'https://download.bayern.ehrenamtskarte.app/',
   },
-  timezone: 'Europe/Berlin',
+  defaultTimezone: 'Europe/Berlin',
   pdf: {
     title: 'Ehrenamtskarten',
     templatePath: pdfTemplate,
@@ -125,8 +123,7 @@ export const config: ProjectConfig = {
       colorActivatedGoldenCard: '#EFBF04',
     },
   },
-  freinetCSVImportEnabled: true,
-  freinetDataTransferEnabled: true,
+  freinetEnabled: true,
   cardCreation: true,
   selfServiceEnabled: false,
   storesManagement: {

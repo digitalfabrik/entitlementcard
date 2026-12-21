@@ -1,7 +1,7 @@
 import 'dart:convert';
 
 import 'package:ehrenamtskarte/app.dart';
-import 'package:ehrenamtskarte/build_config/build_config.dart' show buildConfig;
+import 'package:ehrenamtskarte/configuration/flavors.dart';
 import 'package:ehrenamtskarte/home/home_page.dart';
 import 'package:ehrenamtskarte/identification/activation_workflow/activate_code.dart';
 import 'package:ehrenamtskarte/identification/activation_workflow/activation_code_parser.dart';
@@ -196,7 +196,7 @@ class _WarningText extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final String cardsInUse = userCodeModel.userCodes.length.toString();
-    final String maxCardAmount = buildConfig.maxCardAmount.toString();
+    final String maxCardAmount = flavorConfig.cardMaxAmount.toString();
     final text = switch (status) {
       DeepLinkActivationStatus.invalid => errorMessage ?? t.deeplinkActivation.activationInvalid,
       DeepLinkActivationStatus.limitReached => '${t.deeplinkActivation.limitReached} ($cardsInUse/$maxCardAmount)',

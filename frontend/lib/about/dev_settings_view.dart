@@ -3,8 +3,8 @@ import 'dart:developer';
 
 import 'package:base32/base32.dart';
 import 'package:ehrenamtskarte/app.dart';
-import 'package:ehrenamtskarte/build_config/build_config.dart' show buildConfig;
 import 'package:ehrenamtskarte/configuration/configuration.dart';
+import 'package:ehrenamtskarte/configuration/flavors.dart';
 import 'package:ehrenamtskarte/configuration/settings_model.dart';
 import 'package:ehrenamtskarte/identification/card_detail_view/self_verify_card.dart';
 import 'package:ehrenamtskarte/identification/user_code_model.dart';
@@ -57,7 +57,7 @@ class DevSettingsView extends StatelessWidget {
           ListTile(title: const Text('Reset cards'), onTap: () => _resetEakData(context, userCodeModel)),
           ListTile(title: const Text('Set (invalid) sample card'), onTap: () => _setSampleCard(context)),
           ListTile(
-            title: Text('Set base64 card (Limit: ${buildConfig.maxCardAmount})'),
+            title: Text('Set base64 card (Limit: ${flavorConfig.cardMaxAmount})'),
             enabled: !hasReachedCardLimit(userCodeModel.userCodes),
             onTap: () => _showRawCardInput(context),
           ),
@@ -116,7 +116,8 @@ class DevSettingsView extends StatelessWidget {
   }
 
   Future<void> _setSampleCard(BuildContext context) async {
-    Provider.of<UserCodeModel>(context, listen: false).insertCode(_determineUserCode(buildConfig.projectId.local));
+    final devProjectId = flavorConfig.projectIdByEnvironment(Environment.dev);
+    Provider.of<UserCodeModel>(context, listen: false).insertCode(_determineUserCode(devProjectId));
   }
 
   Future<void> _showRawCardInput(BuildContext context) async {

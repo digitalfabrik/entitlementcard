@@ -1,4 +1,29 @@
-export default `<p>Verantwortlich im Sinne § 7 TMG:</p>
+// Project specific HTML texts shown on the about page.
+
+const publisherText = r'''
+<h4>Bayerisches Staatsministerium für Familie, Arbeit und Soziales</h4>
+<p>Winzererstraße 9<br>
+80797 München</p>
+<p>Telefon: 089 1261-01<br>
+Telefax: 089 1261-1122<br>
+E-Mail: <a href="mailto:poststelle@stmas.bayern.de">poststelle@stmas.bayern.de</a></p>
+<p>USt-Identifikations-Nr. gemäß § 27 a Umsatzsteuergesetz: DE - 811335517</p>
+<br>
+<br>
+<h4>Verantwortlich für den Inhalt:</h4>
+<p>Referat III 3<br>
+Telefon: 089 1261-01<br>
+E-Mail: <a href="mailto:poststelle@stmas.bayern.de">poststelle@stmas.bayern.de</a></p>
+<p>E-Mail zur Ehrenamtskarte: <a href="mailto:ehrenamtskarte@stmas.bayern.de">ehrenamtskarte@stmas.bayern.de</a></p>
+<br>
+<br>
+<h4>Technische Umsetzung:</h4>
+<p>Tür an Tür - Digitalfabrik gemeinnützige GmbH<br>
+<a href="https://tuerantuer.de/digitalfabrik">https://tuerantuer.de/digitalfabrik</a></p>
+''';
+
+const disclaimerText = r'''
+<p>Verantwortlich im Sinne § 7 TMG:</p>
 <p>Referat III 3<br>
 Telefon: 089 1261-01<br>
 E-Mail: <a href="mailto:poststelle@stmas.bayern.de">poststelle@stmas.bayern.de</a><br>
@@ -11,4 +36,4 @@ Bei der Zusammenstellung und Abgabe der Informationen von Vergünstigungen wird 
 <p>• Die App "Ehrenamtskarte" macht sich den Inhalt der zugänglich gemachten fremden Websites jedoch ausdrücklich nicht zu Eigen. Die Inhalte der Sites, auf die verwiesen wird, können sich ständig ändern - das macht gerade das Wesen eines WWW-Angebots aus. Aus diesem Grund übernimmt die App "Ehrenamtskarte" trotz Prüfung keine Gewähr für die Korrektheit, Vollständigkeit und Verfügbarkeit der jeweiligen fremden Website.</p>
 <p>• Die App "Ehrenamtskarte" hat keinen Einfluss auf die aktuelle und zukünftige Gestaltung und Inhalte der Seiten.</p>
 <p>• Die App "Ehrenamtskarte" übernimmt keine Haftung für Schäden, die aus der Benutzung der Links entstehen könnten.</p>
-`
+''';

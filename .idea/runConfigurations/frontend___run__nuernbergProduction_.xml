@@ -1,0 +1,9 @@
+<component name="ProjectRunConfigurationManager">
+  <configuration default="false" name="frontend | run (nuernbergProduction)" type="FlutterRunConfigurationType" factoryName="Flutter">
+    <option name="buildFlavor" value="nuernbergProduction" />
+    <option name="filePath" value="$PROJECT_DIR$/frontend/lib/main.dart" />
+    <method v="2">
+      <option name="RunConfigurationTask" enabled="true" run_configuration_name="Set build config nuernberg" run_configuration_type="ShConfigurationType" />
+    </method>
+  </configuration>
+</component>

@@ -1,4 +1,4 @@
-import 'package:ehrenamtskarte/build_config/build_config.dart';
+import 'package:ehrenamtskarte/configuration/flavors.dart';
 import 'package:ehrenamtskarte/util/color_utils.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -41,11 +41,11 @@ SystemUiOverlayStyle systemOverlayStyleFromAppBarBackgroundColor(Color color) {
 ThemeData get lightTheme {
   final textColor = Colors.black87;
   final defaultTypography = Typography.blackMountainView;
-  final primaryColor = getColorFromHex(buildConfig.theme.primaryLight);
+  final primaryColor = getColorFromHex(flavorConfig.theme.primaryLight);
   final backgroundColor = Colors.white;
 
   final lightTheme = ThemeData(
-    fontFamily: buildConfig.theme.fontFamily,
+    fontFamily: flavorConfig.theme.fontFamily,
     colorScheme: ColorScheme.light(
       primary: primaryColor,
       secondary: primaryColor,
@@ -121,11 +121,11 @@ ThemeData get lightTheme {
 
 ThemeData get darkTheme {
   final defaultTypography = Typography.whiteMountainView;
-  final primaryColor = getColorFromHex(buildConfig.theme.primaryDark);
+  final primaryColor = getColorFromHex(flavorConfig.theme.primaryDark);
   final backgroundColor = const Color(0xff121212);
 
   final theme = ThemeData(
-    fontFamily: buildConfig.theme.fontFamily,
+    fontFamily: flavorConfig.theme.fontFamily,
     colorScheme: ColorScheme.dark(
       primary: primaryColor,
       secondary: primaryColor,

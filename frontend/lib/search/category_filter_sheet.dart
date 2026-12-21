@@ -1,6 +1,6 @@
 import 'package:collection/collection.dart';
-import 'package:ehrenamtskarte/build_config/build_config.dart' show buildConfig;
 import 'package:ehrenamtskarte/category_assets.dart' show categoryAssets, CategoryAsset;
+import 'package:ehrenamtskarte/configuration/flavors.dart';
 import 'package:ehrenamtskarte/l10n/translations.g.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
@@ -11,7 +11,7 @@ const _otherCategoryId = 9;
 /// so that longer names appear in the last rows to optimise space.
 /// The category "other" is always last.
 List<CategoryAsset> _filterableCategories(BuildContext context) {
-  final assets = categoryAssets(context).where((category) => buildConfig.categories.contains(category.id));
+  final assets = categoryAssets(context).where((category) => flavorConfig.storeCategories.contains(category.id));
   return [
     ...assets.where((category) => category.id != _otherCategoryId).sortedBy<num>((a) => a.shortName.length),
     ...assets.where((category) => category.id == _otherCategoryId),

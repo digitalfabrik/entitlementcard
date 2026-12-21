@@ -1,6 +1,6 @@
 import 'dart:developer';
 
-import 'package:ehrenamtskarte/build_config/build_config.dart' show buildConfig;
+import 'package:ehrenamtskarte/configuration/flavors.dart';
 import 'package:ehrenamtskarte/category_assets.dart';
 import 'package:ehrenamtskarte/favorites/favorites_model.dart';
 import 'package:ehrenamtskarte/favorites/favorite_store.dart';
@@ -70,7 +70,7 @@ class DetailAppBar extends StatelessWidget {
           ),
         ),
         actions: [
-          if (buildConfig.featureFlags.favorites && showFavoriteButton)
+          if (flavorConfig.featureFlags.favorites && showFavoriteButton)
             IconButton(
               color: foregroundColor,
               icon: isFavorite ? Icon(Icons.favorite) : Icon(Icons.favorite_border_outlined),

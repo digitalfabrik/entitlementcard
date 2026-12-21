@@ -8,7 +8,6 @@ import { Temporal } from 'temporal-polyfill'
 
 import BirthdayExtension from '../../cards/extensions/BirthdayExtension'
 import KoblenzReferenceNumberExtension from '../../cards/extensions/KoblenzReferenceNumberExtension'
-import { ActivationText } from '../common/ActivationText'
 import { commonColors } from '../common/colors'
 import { ProjectConfig } from '../index'
 import { storesManagementConfig } from '../storesManagementConfig'
@@ -37,7 +36,7 @@ export const config: ProjectConfig = {
   dataPrivacyHeadline:
     'Datenschutzerklärung für die Nutzung und Aktivierung des digitalen KoblenzPasses',
   dataPrivacyContent: DataPrivacyBaseText,
-  timezone: 'Europe/Berlin',
+  defaultTimezone: 'Europe/Berlin',
   pdf: {
     title: 'KoblenzPass',
     templatePath: pdfTemplate,
@@ -71,12 +70,10 @@ export const config: ProjectConfig = {
     enabled: false,
   },
   activation: {
-    activationText: ActivationText,
     downloadLink: 'https://download.koblenz.sozialpass.app/',
   },
   cardStatistics: { enabled: false },
-  freinetCSVImportEnabled: false,
-  freinetDataTransferEnabled: false,
+  freinetEnabled: false,
   cardCreation: false,
   selfServiceEnabled: true,
   storesManagement: storesManagementConfig,

@@ -1,11 +1,7 @@
-export type BuildConfigType = {
-  common: CommonBuildConfigType
-  android: AndroidBuildConfigType
-  ios: iOSBuildConfigType
-}
-
-export type FeatureFlagsType = {
-  favorites: boolean
+export type BuildConfig = {
+  common: CommonBuildConfig
+  android: AndroidBuildConfig
+  ios: IosBuildConfig
 }
 
 export type DeepLinkingConfig = {
@@ -23,100 +19,30 @@ export type DeepLinkingConfig = {
   customScheme: string
 }
 
-export type ThemeType = {
-  primaryLight: string
-  primaryDark: string
-  fontFamily: string
+/** A generic type for values that are specific to deployment environment. */
+export type EnvironmentSpecific<T> = {
+  staging: T
+  production: T
+  dev: T
 }
 
-export type MapAttribution = {
-  text: string
-  url: string
-}
-
-export type CommonBuildConfigType = {
+export type CommonBuildConfig = {
   appName: string
+  /** Deeplink settings for the app */
+  appDeepLinkConfig: DeepLinkingConfig
   appIcon: string
-  projectId: {
-    showcase: string
-    production: string
-    local: string
-    staging: string
-  }
-  mapStyleUrl: {
-    showcase: string
-    staging: string
-    production: string
-    local: string
-  }
-  mapInitialCoordinatesLat: number
-  mapInitialCoordinatesLng: number
-  mapInitialZoomLevel: number
-  mapAttribution: MapAttribution
-  backendUrl: {
-    showcase: string
-    staging: string
-    production: string
-    local: string
-  }
   appLocales: string[]
-  localeOverridePath: string | null
-  cardBranding: {
-    headerTextColor: string
-    headerColor: string
-    headerTitleLeft: string
-    headerTitleRight: string
-    headerLogo: string
-    headerLogoExtraScale: number
-    headerLogoPadding: number
-    headerContainerPadding: {
-      top: number
-      left: number
-      bottom: number
-      right: number
-    }
-    headerTextFontSize: number
-    headerLogoWidth: number
-    bodyTextColor: string
-    colorPremium: string
-    colorStandard: string
-    bodyContainerPadding: {
-      top: number
-      left: number
-      bottom: number
-      right: number
-    }
-    bodyLogo: string
-    bodyLogoPosition: string
-    bodyLogoWidth: number
-    bodyLabel: string
-    bodyBackgroundImage: boolean
-    bodyBackgroundImageUrl: string
-    boxDecorationRadius: number
-  }
-  iconInAboutTab: string
-  introSlidesImages: [string, string, string, string]
-  theme: ThemeType
   categories: number[]
-  featureFlags: FeatureFlagsType
-  applicationUrl: {
-    staging: string
-    production: string
-    local: string
-  }
-  applicationQueryKeyName: string | null
-  applicationQueryKeyBirthday: string | null
-  applicationQueryKeyReferenceNumber: string | null
-  dataPrivacyPolicyUrl: string
-  publisherAddress: string
   publisherText: string
-  disclaimerText: string
-  maxCardAmount: number
-  activationPath: string
-  deepLinking: DeepLinkingConfig
+  /**
+   * A generic project ID
+   *
+   * Also used as hostname and file name in various places, e.g. for deep links in the native app manifests.
+   */
+  projectId: EnvironmentSpecific<string>
 }
 
-export type AndroidBuildConfigType = CommonBuildConfigType & {
+export type AndroidBuildConfig = CommonBuildConfig & {
   // Shows the app icon as splash screen on app start.
   applicationId: string
   buildFeatures: {
@@ -126,11 +52,11 @@ export type AndroidBuildConfigType = CommonBuildConfigType & {
   appStoreLink: string
 }
 
-export type iOSBuildConfigType = CommonBuildConfigType & {
+export type IosBuildConfig = CommonBuildConfig & {
   // iOS application identifier.
   bundleIdentifier: string
   provisioningProfileSpecifier: string
   appStoreLink: string
 }
 
-export default BuildConfigType
+export default BuildConfig
