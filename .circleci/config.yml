@@ -753,7 +753,7 @@ jobs:
                 success_message: '<<^ parameters.production_delivery >>[Beta] <</ parameters.production_delivery >>[<< parameters.platform >>] Ehrenamtskarte Bayern, Sozialpass Nürnberg und Sozialpass Koblenz ${NEW_VERSION_NAME} have been released successfully! :tada:\nRelease Notes: https://github.com/${CIRCLE_PROJECT_USERNAME}/${CIRCLE_PROJECT_REPONAME}/releases/tag/${NEW_VERSION_NAME}'
     pack_administration:
         docker:
-            - image: debian:12
+            - image: debian:13
         resource_class: small
         steps:
             - prepare_workspace
@@ -774,12 +774,12 @@ jobs:
             - notify
     pack_backend:
         docker:
-            - image: debian:12
+            - image: debian:13
             - environment:
                 - POSTGRES_DB=ehrenamtskarte
                 - POSTGRES_USER=postgres
                 - POSTGRES_PASSWORD=postgres
-              image: postgis/postgis:13-3.0
+              image: postgis/postgis:17
         resource_class: small
         steps:
             - prepare_workspace
@@ -803,7 +803,7 @@ jobs:
             - notify
     pack_martin:
         docker:
-            - image: debian:12
+            - image: debian:13
         resource_class: small
         steps:
             - prepare_workspace
@@ -838,7 +838,7 @@ jobs:
             - notify
     pack_meta:
         docker:
-            - image: debian:12
+            - image: debian:13
         resource_class: small
         steps:
             - prepare_workspace

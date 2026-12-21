@@ -1,6 +1,7 @@
 docker:
-  - image: debian:12 # We deploy on debian -> pack on debian
-  - image: postgis/postgis:13-3.0 # For check_backend_health
+  # Keep in sync with production version
+  - image: debian:13
+  - image: postgis/postgis:17 # For check_backend_health
     environment:
       - POSTGRES_DB=ehrenamtskarte
       - POSTGRES_USER=postgres
