@@ -2,6 +2,7 @@
 /*
 
 # Whitelist project config
+!/.name
 !/codeStyles
 !/dataSources.xml
 !/runConfigurations
