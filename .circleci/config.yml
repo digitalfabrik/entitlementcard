@@ -621,7 +621,7 @@ jobs:
                 POSTGRES_DB: ehrenamtskarte
                 POSTGRES_PASSWORD: postgres
                 POSTGRES_USER: postgres
-              image: postgis/postgis:17-3.5
+              image: postgis/postgis:17-3.7
         environment:
             _JAVA_OPTIONS: -Xmx1g
         resource_class: medium
@@ -779,7 +779,7 @@ jobs:
                 - POSTGRES_DB=ehrenamtskarte
                 - POSTGRES_USER=postgres
                 - POSTGRES_PASSWORD=postgres
-              image: postgis/postgis:17
+              image: postgis/postgis:17-3.7
         resource_class: small
         steps:
             - prepare_workspace

@@ -1,7 +1,7 @@
 docker:
   # Keep in sync with production version
   - image: debian:13
-  - image: postgis/postgis:17 # For check_backend_health
+  - image: postgis/postgis:17-3.7 # For check_backend_health
     environment:
       - POSTGRES_DB=ehrenamtskarte
       - POSTGRES_USER=postgres
