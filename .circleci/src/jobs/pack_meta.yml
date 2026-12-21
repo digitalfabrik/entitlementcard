@@ -1,5 +1,6 @@
 docker:
-  - image: debian:12 # We deploy on debian -> pack on debian
+  # Keep in sync with production version
+  - image: debian:13
 resource_class: small
 steps:
   - prepare_workspace
