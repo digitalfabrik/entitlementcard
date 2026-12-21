@@ -200,9 +200,9 @@ const applicationDetailsBlue: JsonField<'Array'> = {
               value: '2000-02-02',
             },
             {
-              name: 'compensationType',
-              type: 'TranslatableString',
-              value: 'compensationTypeNone',
+              name: 'compensationAmount',
+              type: 'Number',
+              value: 0,
             },
             {
               name: 'isAlreadyVerified',
@@ -348,9 +348,9 @@ const applicationDetailsGold: JsonField<'Array'> = {
               value: '2000-02-02',
             },
             {
-              name: 'compensationType',
-              type: 'TranslatableString',
-              value: 'compensationTypeNone',
+              name: 'compensationAmount',
+              type: 'Number',
+              value: 0,
             },
             {
               name: 'isAlreadyVerified',

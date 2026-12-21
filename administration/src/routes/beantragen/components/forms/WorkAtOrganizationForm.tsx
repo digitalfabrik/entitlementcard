@@ -5,7 +5,7 @@ import { useTranslation } from 'react-i18next'
 
 import ConfirmDialog from '../../../../components/ConfirmDialog'
 import CustomDivider from '../../../../components/CustomDivider'
-import { CompensationType, WorkAtOrganizationInput } from '../../../../graphql'
+import { WorkAtOrganizationInput } from '../../../../graphql'
 import { useUpdateStateCallback } from '../../hooks/useUpdateStateCallback'
 import {
   CompoundState,
@@ -16,7 +16,6 @@ import {
 import { Form, FormComponentProps } from '../../util/formType'
 import DateForm from '../primitive-inputs/DateForm'
 import NumberForm from '../primitive-inputs/NumberForm'
-import SelectForm from '../primitive-inputs/SelectForm'
 import ShortTextForm from '../primitive-inputs/ShortTextForm'
 import ActivityVerificationForm from './ActivityVerificationForm'
 import OrganizationForm from './OrganizationForm'
@@ -49,29 +48,13 @@ const ActivityDivider = ({ onDelete }: { onDelete?: () => void }) => {
 const amountOfWorkOptions = { min: 0, max: 100 }
 const compensationAmountOptions = { min: 0, max: 10000, integer: true }
 
-const compensationTypeOptions = {
-  items: [
-    { value: CompensationType.None, label: 'compensationTypeNone' },
-    { value: CompensationType.VolunteerAllowance, label: 'compensationTypeVolunteerAllowance' },
-    { value: CompensationType.TrainerAllowance, label: 'compensationTypeTrainerAllowance' },
-  ],
-}
-
-const isCompensationAmountRequired = (compensationType: string): boolean =>
-  compensationType !== '' && compensationType !== CompensationType.None
-
-const RequiredSubForms = {
+const SubForms = {
   organization: OrganizationForm,
   amountOfWork: NumberForm,
   workSinceDate: DateForm,
-  compensationType: SelectForm,
+  compensationAmount: NumberForm,
   responsibility: ShortTextForm,
   verification: ActivityVerificationForm,
-}
-
-const SubForms = {
-  ...RequiredSubForms,
-  compensationAmount: NumberForm,
 }
 
 type State = CompoundState<typeof SubForms>
@@ -81,26 +64,19 @@ const WorkAtOrganizationForm: Form<State, WorkAtOrganizationInput, AdditionalPro
   initialState: createCompoundInitialState(SubForms),
   getArrayBufferKeys: createCompoundGetArrayBufferKeys(SubForms),
   validate: state => {
-    const result = createCompoundValidate(RequiredSubForms, {
+    const result = createCompoundValidate(SubForms, {
       amountOfWork: amountOfWorkOptions,
-      compensationType: compensationTypeOptions,
+      compensationAmount: compensationAmountOptions,
       workSinceDate: { maximumDate: undefined },
     })(state)
-    const compensationAmountResult = isCompensationAmountRequired(
-      state.compensationType.selectedValue,
-    )
-      ? NumberForm.validate(state.compensationAmount, compensationAmountOptions)
-      : { type: 'valid' as const, value: null }
-    if (result.type === 'error' || compensationAmountResult.type === 'error') {
-      return { type: 'error' }
+    if (result.type === 'error') {
+      return result
     }
     const { organization, verification, ...activity } = result.value
     return {
       type: 'valid',
       value: {
         ...activity,
-        compensationType: result.value.compensationType.shortText as CompensationType,
-        compensationAmount: compensationAmountResult.value,
         organization: { ...organization, contact: verification.contact },
         certificate: verification.certificate,
         isAlreadyVerified: null,
@@ -115,7 +91,6 @@ const WorkAtOrganizationForm: Form<State, WorkAtOrganizationInput, AdditionalPro
     applicantName,
   }: FormComponentProps<State, AdditionalProps>) => {
     const { t } = useTranslation('application')
-    const setCompensationAmount = useUpdateStateCallback(setState, 'compensationAmount')
 
     return (
       <>
@@ -147,22 +122,12 @@ const WorkAtOrganizationForm: Form<State, WorkAtOrganizationInput, AdditionalPro
             />
           </div>
         </div>
-        <SubForms.compensationType.Component
-          state={state.compensationType}
-          setState={useUpdateStateCallback(setState, 'compensationType')}
-          label={t('compensationType')}
-          options={{
-            items: compensationTypeOptions.items.map(item => ({ ...item, label: t(item.label) })),
-          }}
+        <SubForms.compensationAmount.Component
+          label={t('compensationAmount')}
+          state={state.compensationAmount}
+          setState={useUpdateStateCallback(setState, 'compensationAmount')}
+          options={compensationAmountOptions}
         />
-        {isCompensationAmountRequired(state.compensationType.selectedValue) && (
-          <SubForms.compensationAmount.Component
-            label={t('compensationAmount')}
-            state={state.compensationAmount}
-            setState={setCompensationAmount}
-            options={compensationAmountOptions}
-          />
-        )}
         <SubForms.organization.Component
           state={state.organization}
           setState={useUpdateStateCallback(setState, 'organization')}
