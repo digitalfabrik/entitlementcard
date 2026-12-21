@@ -2,7 +2,7 @@ publiccodeYmlVersion: 0.7.0
 name: Berechtigungskarte
 url: https://github.com/digitalfabrik/entitlementcard.git
 landingURL: https://berechtigungskarte.app/
-softwareVersion: "2026.12.1"
+softwareVersion: "2026.12.2"
 releaseDate: "2026-12-21"
 logo: logo.svg
 platforms:
