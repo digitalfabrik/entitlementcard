@@ -2,7 +2,7 @@ docker:
   # https://playwright.dev/docs/ci#circleci
   # Keep the version in sync with @playwright/test (package-lock.json), so the browsers are already installed
   - image: mcr.microsoft.com/playwright:v1.64.1-noble
-  - image: postgis/postgis:17-3.5
+  - image: postgis/postgis:17-3.7
     environment:
       POSTGRES_DB: ehrenamtskarte
       POSTGRES_USER: postgres
