@@ -23,5 +23,13 @@ E-Mail: <a href="mailto:SHA@stadt.nuernberg.de">SHA@stadt.nuernberg.de</a></p>
 <br>
 <h4>Technische Umsetzung:</h4>
 <p>Tür an Tür - Digitalfabrik gemeinnützige GmbH<br>
-<a href="https://tuerantuer.de/digitalfabrik">https://tuerantuer.de/digitalfabrik</a></p>
+Wertachstraße 29<br>
+86153 Augsburg</p>
+<p>E-Mail: <a href="mailto:digitalfabrik@tuerantuer.de">digitalfabrik@tuerantuer.de</a></p>
+<p>Vertreten durch<br>
+Antonia Hauf und Daniel Kehne</p>
+<p>Handelsregister<br>
+HRB 30759</p>
+<p>Umsatzsteuer-Identifikationsnummer<br>
+DE307491397</p>
 `
