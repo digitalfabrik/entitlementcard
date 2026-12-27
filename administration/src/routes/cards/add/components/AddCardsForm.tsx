@@ -72,6 +72,7 @@ const AddCardsForm = ({
             <motion.div {...animationProperties} key={card.id.toString()}>
               <AddCardForm
                 card={card}
+                cardNumber={index + 1}
                 onRemove={() => removeCard(card)}
                 updateCard={updatedCard => updateCard(updatedCard, index)}
               />

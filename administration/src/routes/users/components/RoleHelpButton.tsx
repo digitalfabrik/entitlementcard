@@ -10,7 +10,10 @@ import roleToText from '../utils/roleToText'
 const RoleHelpButton = (): ReactElement => {
   const { t } = useTranslation('users')
   return (
-    <PopoverWrapper icon={<HelpOutlinedIcon color='inherit' fontSize='small' />}>
+    <PopoverWrapper
+      label={t('roleRightsHeading')}
+      icon={<HelpOutlinedIcon color='inherit' fontSize='small' />}
+    >
       <Box sx={{ padding: 2 }}>
         <Typography variant='h5' sx={{ textAlign: 'center' }}>
           {t('roleRightsHeading')}

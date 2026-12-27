@@ -1,5 +1,5 @@
 import { FormControl, InputLabel, MenuItem, Select } from '@mui/material'
-import { ReactElement } from 'react'
+import { ReactElement, useId } from 'react'
 import { useTranslation } from 'react-i18next'
 
 import { BavariaCardType as BavariaCardTypeEnum } from '../../card_pb'
@@ -22,13 +22,14 @@ const BavarianCardTypeForm = ({
 }: ExtensionComponentProps<BavariaCardTypeExtensionState>): ReactElement => {
   const { t } = useTranslation('extensions')
 
+  const labelId = useId()
   const items = [BAVARIA_CARD_TYPE_STANDARD, BAVARIA_CARD_TYPE_GOLD]
   return (
     <FormControl>
-      <InputLabel id='eak-card-type-select-label'>{t('bavariaCardTypeLabel')}</InputLabel>
+      <InputLabel id={labelId}>{t('bavariaCardTypeLabel')}</InputLabel>
       <Select
         size='small'
-        labelId='eak-card-type-select-label'
+        labelId={labelId}
         value={value.bavariaCardType}
         label={t('bavariaCardTypeLabel')}
         onChange={event =>

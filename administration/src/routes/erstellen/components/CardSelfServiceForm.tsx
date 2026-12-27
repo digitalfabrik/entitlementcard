@@ -79,6 +79,7 @@ const CardSelfServiceForm = ({
             sx: { paddingRight: 0 },
             endAdornment: (
               <ClearInputButton
+                label={t('firstNameLastName')}
                 viewportSmall={viewportSmall}
                 onClick={() => updateCard({ fullName: '' })}
                 input={card.fullName}

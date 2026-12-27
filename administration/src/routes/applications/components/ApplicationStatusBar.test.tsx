@@ -100,8 +100,8 @@ const applications: Application[] = [
 describe('ApplicationStatusBar', () => {
   const setActiveBarItem = vi.fn()
 
-  it('Should show the correct count for all applications', () => {
-    const { getByTestId } = renderWithOptions(
+  it('Should show the total count and label the status help button', () => {
+    const { getByTestId, getByRole } = renderWithOptions(
       <ApplicationStatusBar
         applications={applications}
         onSetActiveBarItem={setActiveBarItem}
@@ -110,6 +110,9 @@ describe('ApplicationStatusBar', () => {
       />,
       { translation: true },
     )
+    expect(
+      getByRole('button', { name: 'Welcher Status hat welche Bedeutung?' }),
+    ).toBeInTheDocument()
     const allApplicationsCount = getByTestId('status-Alle Anträge-count')
     expect(allApplicationsCount).toHaveTextContent('4')
   })

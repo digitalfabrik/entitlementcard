@@ -35,11 +35,11 @@ export class CardsAddPage {
   private readonly csvExportButton: Locator
 
   constructor(public readonly page: Page) {
-    this.nameInput = page.locator('#name-input')
+    this.nameInput = page.getByRole('textbox', { name: nuernberg.labels.name, exact: true })
     this.birthDateInput = this.dateInput(nuernberg.labels.birthDate)
     this.startDateInput = this.dateInput(nuernberg.labels.startDate)
     this.expiryDateInput = this.dateInput(nuernberg.labels.expiryDate)
-    this.passIdInput = page.locator('#nuernberg-pass-id-input')
+    this.passIdInput = page.getByRole('textbox', { name: nuernberg.labels.passId, exact: true })
     this.addCardButton = page.getByRole('button', { name: nuernberg.labels.addCard })
     this.printQrCodesButton = page.getByRole('button', { name: nuernberg.labels.printCards })
     this.csvExportButton = page.getByRole('button', { name: nuernberg.labels.csvExport })

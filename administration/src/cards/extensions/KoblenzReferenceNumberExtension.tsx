@@ -27,6 +27,7 @@ const KoblenzReferenceNumberExtensionForm = ({
   const { t } = useTranslation('extensions')
   const { viewportSmall } = useWindowDimensions()
   const { koblenzReferenceNumber } = value
+  const label = t('referenceNrLabel')
   const clearInput = () => setValue({ koblenzReferenceNumber: '' })
 
   const getErrorMessage = (): string | null => {
@@ -49,7 +50,7 @@ const KoblenzReferenceNumberExtensionForm = ({
     <CardTextField
       id='koblenz-reference-number-input'
       placeholder='5.031.025.281, 000D000001, 91459'
-      label={t('referenceNrLabel')}
+      label={label}
       forceError={forceError}
       value={koblenzReferenceNumber}
       onChange={koblenzReferenceNumber => setValue({ koblenzReferenceNumber })}
@@ -58,6 +59,7 @@ const KoblenzReferenceNumberExtensionForm = ({
         sx: { paddingRight: 0 },
         endAdornment: (
           <ClearInputButton
+            label={label}
             viewportSmall={viewportSmall}
             onClick={clearInput}
             input={koblenzReferenceNumber}
