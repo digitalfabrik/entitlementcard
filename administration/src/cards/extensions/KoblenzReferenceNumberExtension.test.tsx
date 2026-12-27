@@ -157,7 +157,7 @@ describe('KoblenzReferenceNumberExtension', () => {
         { translation: true },
       )
 
-      const clearButton = getByRole('button')
+      const clearButton = getByRole('button', { name: 'Aktenzeichen leeren' })
       fireEvent.click(clearButton)
       expect(mockSetValue).toHaveBeenCalledWith({ koblenzReferenceNumber: '' })
     })

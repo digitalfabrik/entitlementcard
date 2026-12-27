@@ -21,10 +21,12 @@ import FormAlert from '../../../../components/FormAlert'
 
 const AddCardForm = ({
   card,
+  cardNumber,
   onRemove,
   updateCard,
 }: {
   card: Card
+  cardNumber: number
   updateCard: (card: Partial<Card>) => void
   onRemove: () => void
 }): ReactElement => {
@@ -34,7 +36,13 @@ const AddCardForm = ({
   const showValidationDateError = !isExpirationDateValid(card) && interactedValidationDate
 
   return (
-    <MuiCard sx={{ width: '400px' }} variant='outlined' key={card.id}>
+    <MuiCard
+      sx={{ width: '400px' }}
+      variant='outlined'
+      key={card.id}
+      role='group'
+      aria-label={t('cardNumber', { number: cardNumber })}
+    >
       <Stack
         sx={{
           flexDirection: 'row',
@@ -42,14 +50,13 @@ const AddCardForm = ({
           justifyContent: 'flex-end',
         }}
       >
-        <IconButton onClick={() => onRemove()} data-testid='remove-card'>
+        <IconButton onClick={onRemove} aria-label={t('removeCard', { number: cardNumber })}>
           <Clear />
         </IconButton>
       </Stack>
       <CardContent>
         <Stack sx={{ gap: 2 }}>
           <CardTextField
-            id='name-input'
             label={t('name')}
             placeholder='Erika Musterfrau'
             autoFocus

@@ -28,6 +28,14 @@ describe('NavigationBar', () => {
       })
     })
 
+    it('names the user menu button', () => {
+      const { getByRole } = renderWithOptions(<NavigationBar />, {
+        ...mockBaseProvider,
+        projectConfig: bayernConfig,
+      })
+      expect(getByRole('button', { name: 'Benutzermenü' })).toHaveAttribute('aria-haspopup', 'menu')
+    })
+
     it('should render the correct NavBar items for bayern', async () => {
       const { getByText, queryByText } = renderWithOptions(<NavigationBar />, {
         ...mockBaseProvider,

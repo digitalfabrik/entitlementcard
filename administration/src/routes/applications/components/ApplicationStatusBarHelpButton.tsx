@@ -9,7 +9,7 @@ const ApplicationStatusHelpButton = (): ReactElement => {
   const { t } = useTranslation('applicationsOverview')
 
   return (
-    <PopoverWrapper icon={<HelpOutlinedIcon color='inherit' />}>
+    <PopoverWrapper label={t('whichStatusMeansWhat')} icon={<HelpOutlinedIcon color='inherit' />}>
       <Box sx={{ padding: 2 }}>
         <Typography variant='h5' sx={{ textAlign: 'center' }}>
           {t('whichStatusMeansWhat')}

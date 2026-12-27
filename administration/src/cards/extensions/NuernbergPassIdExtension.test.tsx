@@ -32,6 +32,17 @@ describe('NuernbergPassIdExtension', () => {
       expect(input).toHaveAttribute('placeholder', '12345678')
     })
 
+    it('labels each pass ID when adding two cards', () => {
+      const { getAllByRole } = renderWithOptions(
+        <>
+          <NuernbergPassIdExtension.Component {...defaultProps} />
+          <NuernbergPassIdExtension.Component {...defaultProps} />
+        </>,
+        { translation: true },
+      )
+      expect(getAllByRole('textbox', { name: 'Nürnberg-Pass-ID' })).toHaveLength(2)
+    })
+
     it('should allow entering valid numeric values', () => {
       const { getByLabelText } = renderWithOptions(
         <NuernbergPassIdExtension.Component {...defaultProps} />,
@@ -55,7 +66,7 @@ describe('NuernbergPassIdExtension', () => {
       const { getByRole } = renderWithOptions(<NuernbergPassIdExtension.Component {...props} />, {
         translation: true,
       })
-      const clearButton = getByRole('button')
+      const clearButton = getByRole('button', { name: 'Nürnberg-Pass-ID leeren' })
 
       fireEvent.click(clearButton)
 

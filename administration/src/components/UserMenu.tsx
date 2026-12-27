@@ -34,7 +34,14 @@ const UserMenu = (): ReactElement => {
         },
       })}
     >
-      <IconButton onClick={handleOpenUserMenu} sx={{ p: 0 }}>
+      <IconButton
+        aria-label={t('userMenu')}
+        aria-haspopup='menu'
+        aria-expanded={Boolean(anchorElUser)}
+        aria-controls={anchorElUser ? 'menu-appbar' : undefined}
+        onClick={handleOpenUserMenu}
+        sx={{ p: 0 }}
+      >
         <Avatar alt={email} />
       </IconButton>
       <Menu

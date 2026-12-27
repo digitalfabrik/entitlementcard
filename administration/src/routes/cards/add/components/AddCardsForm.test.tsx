@@ -2,7 +2,7 @@ import { act, fireEvent } from '@testing-library/react'
 import { describe, expect, it, vi } from 'vitest'
 
 import { mockRegion } from '../../../../cards/__mocks__/mockRegion'
-import { initializeCardFromCSV } from '../../../../cards/card'
+import { initializeCard, initializeCardFromCSV } from '../../../../cards/card'
 import { config } from '../../../../project-configs/bayern/config'
 import { CustomRenderOptions, renderWithOptions } from '../../../../testing/render'
 import AddCardsForm from './AddCardsForm'
@@ -44,13 +44,31 @@ describe('AddCardsForm', () => {
     expect(defaultProps.setCards).toHaveBeenCalled()
   })
 
+  it('associates each label and remove button with its own card', () => {
+    const first = initializeCard(config.card, mockRegion)
+    const second = initializeCard(config.card, mockRegion)
+    const { getAllByRole, getByRole } = renderWithOptions(
+      <AddCardsForm {...defaultProps} cards={[first, second]} />,
+      { ...mockBaseProvider, localization: true, projectConfig: config },
+    )
+
+    expect(getAllByRole('textbox', { name: 'Name' })).toHaveLength(2)
+    const selectors = getAllByRole('combobox', { name: 'Kartentyp' })
+    expect(selectors).toHaveLength(2)
+    expect(selectors[0].getAttribute('aria-labelledby')).not.toBe(
+      selectors[1].getAttribute('aria-labelledby'),
+    )
+    fireEvent.click(getByRole('button', { name: 'Karte 2 entfernen' }))
+    expect(defaultProps.setCards).toHaveBeenCalledWith([first])
+  })
+
   it('should remove card when clicking remove button', () => {
-    const { getByTestId } = renderWithOptions(<AddCardsForm {...defaultProps} cards={[card]} />, {
+    const { getByRole } = renderWithOptions(<AddCardsForm {...defaultProps} cards={[card]} />, {
       ...mockBaseProvider,
       localization: true,
     })
     act(() => {
-      fireEvent.click(getByTestId('remove-card'))
+      fireEvent.click(getByRole('button', { name: 'Karte 1 entfernen' }))
     })
     expect(defaultProps.setCards).toHaveBeenCalledWith([])
   })

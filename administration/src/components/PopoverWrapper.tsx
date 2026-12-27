@@ -3,10 +3,11 @@ import { ReactElement, useState } from 'react'
 
 type PopoverWrapperProps = {
   icon: ReactElement
+  label: string
   children: ReactElement
 }
 
-const PopoverWrapper = ({ children, icon }: PopoverWrapperProps): ReactElement => {
+const PopoverWrapper = ({ children, icon, label }: PopoverWrapperProps): ReactElement => {
   const [anchorElement, setAnchorElement] = useState<HTMLButtonElement | null>(null)
 
   const handleClick = (event: React.MouseEvent<HTMLButtonElement>) => {
@@ -33,7 +34,9 @@ const PopoverWrapper = ({ children, icon }: PopoverWrapperProps): ReactElement =
       >
         {children}
       </Popover>
-      <IconButton onClick={handleClick}>{icon}</IconButton>
+      <IconButton aria-label={label} aria-expanded={Boolean(anchorElement)} onClick={handleClick}>
+        {icon}
+      </IconButton>
     </>
   )
 }

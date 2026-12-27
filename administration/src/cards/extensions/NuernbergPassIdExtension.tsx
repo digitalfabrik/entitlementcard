@@ -21,13 +21,13 @@ const NuernbergPassIdForm = ({
   const { t } = useTranslation('extensions')
   const { viewportSmall } = useWindowDimensions()
   const { nuernbergPassId } = value
+  const label = t('nuernbergPassIdLabel')
   const clearInput = () => setValue({ nuernbergPassId: null })
 
   return (
     <CardTextField
-      id='nuernberg-pass-id-input'
       placeholder='12345678'
-      label='Nürnberg-Pass-ID'
+      label={label}
       value={value.nuernbergPassId?.toString() ?? ''}
       onChange={value => {
         if (value.length <= nuernbergPassIdLength) {
@@ -40,6 +40,7 @@ const NuernbergPassIdForm = ({
         sx: { paddingRight: 0 },
         endAdornment: (
           <ClearInputButton
+            label={label}
             viewportSmall={viewportSmall}
             onClick={clearInput}
             input={nuernbergPassId?.toString()}
