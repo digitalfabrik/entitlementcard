@@ -38,7 +38,7 @@ services:
       start_period: 10s
       start_interval: 1s
   reverse_proxy:
-    image: "nginx:1.31.10"
+    image: "nginx:1.31.11"
     ports:
       - 127.0.0.1:5002:80
     volumes:
@@ -50,7 +50,7 @@ services:
     networks:
       - network
   matomo_db:
-    image: "mariadb:13.0"
+    image: "mariadb:13.1"
     command: --max-allowed-packet=64MB
     volumes:
       - matomo_db_volume:/var/lib/mysql:Z
